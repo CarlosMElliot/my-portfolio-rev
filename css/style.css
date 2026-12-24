@@ -56,3 +56,14 @@
 @media(max-width:900px){.process-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.about-display.has-portrait{min-height:560px;max-width:600px;width:100%}.experience-row{grid-template-columns:120px 1fr}.experience-row p{grid-column:2}.contact-panel .hero-actions{max-width:none}}
 @media(max-width:560px){nav{gap:9px}nav a{font-size:11px}nav a:last-child{padding:7px 8px}.header-inner{gap:9px}.hero h1{font-size:clamp(50px,14.4vw,83px)}.hero .hero-role{font-size:14px}.about-display.has-portrait{min-height:420px;padding:22px}.discipline-grid,.process-grid{grid-template-columns:1fr}.discipline-card{min-height:auto;padding:22px}.motion-lab{min-height:245px;padding:22px}.process-card{padding:19px 0 8px}.process-step{margin-bottom:12px}.experience-row{grid-template-columns:1fr;gap:9px;padding:22px 0}.experience-row p{grid-column:auto}.experience-period{padding:0}.contact-panel .pill{padding:12px 15px;gap:6px;font-size:13px}.contact-email{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.motion-cube{transform:rotateX(-24deg) rotateY(30deg) rotateZ(-8deg)}}
+
+/* Creative case studies: show flat editorial assets without browser chrome. */
+.artwork-preview{width:86%;max-width:1080px;border-radius:10px;overflow:hidden;box-shadow:0 22px 58px #0009;border:1px solid #ffffff20;transition:transform .5s var(--ease);transform:rotateX(4deg) rotateY(-4deg)}
+.artwork-preview img{width:100%;height:auto;display:block}
+.project-card:hover .artwork-preview{transform:scale(1.035) rotateX(0deg) rotateY(0deg)}
+.case-cover .artwork-preview{width:100%;transform:none}
+.creative-gallery{display:grid;gap:22px}
+.creative-gallery figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.creative-gallery img{width:100%;height:auto}
+.creative-gallery figcaption{padding:18px 22px;color:var(--muted);font-size:15px;line-height:1.5}
+@media(prefers-reduced-motion:reduce){.artwork-preview{transition:none;transform:none}}

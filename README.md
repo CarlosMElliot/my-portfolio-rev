@@ -36,3 +36,6 @@ The original raw captures remain unchanged in the supplied RAR. Six ZING-affilia
 ## Revision 2
 The professional profile emphasizes web design, software development, AI automation, user adoption, creative strategy and motion. The CSS 3D motion study includes a pause control and honors reduced-motion preferences. The résumé is a tailored public copy, not the original uploaded document.
 Editable résumé text: `docs/resume.txt`; update the public PDF after editing.
+
+## Creative work
+For a visual identity or editorial design, set `category: "Creative"` and `kind: "creative"`. Add a cropped `cover.webp` and optional additional image files described in the `gallery` array (`file`, `alt`, `caption`). The gallery presents design excerpts without browser chrome. Verify client permission and redact personal contact information before committing.
