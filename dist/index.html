@@ -9,7 +9,39 @@
 <style>
   #content:empty { min-height: calc(100vh - 80px); min-height: calc(100svh - 80px); }
   #content:empty + .site-footer { display: none !important; }
+
+/* The branded curtain is independent of the app and its image/font requests. */
+.brand-intro { display:none; }
+html.intro-active .brand-intro {
+  display:grid; place-items:center; position:fixed; inset:0; z-index:2147483647;
+  isolation:isolate; overflow:hidden; background:#141614;
+  transition:opacity .3s cubic-bezier(.22,.61,.36,1) .16s, visibility 0s linear .46s;
+}
+.brand-intro::before {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(ellipse at center,rgba(227,255,121,.055),transparent 52%);
+}
+.brand-intro-scene { position:relative; width:min(78vw,470px); line-height:0; transition:opacity .16s ease-out, transform .16s ease-out; }
+.brand-intro-logo { width:100%; height:auto; overflow:visible; display:block; }
+.brand-intro-position { animation:intro-lockup .92s cubic-bezier(.22,1,.36,1) both; transform-origin:86px 75px; }
+.brand-intro-part-a,.brand-intro-part-b { transform-box:fill-box; transform-origin:center; }
+.brand-intro-part-a { animation:intro-assemble-a .55s cubic-bezier(.16,1,.3,1) both; }
+.brand-intro-part-b { animation:intro-assemble-b .55s cubic-bezier(.16,1,.3,1) both; }
+.brand-intro-letters path { opacity:0; animation:intro-letter .32s cubic-bezier(.16,1,.3,1) forwards; animation-delay:calc(.51s + var(--letter) * .032s); }
+.brand-intro-trace { position:absolute; left:50%; bottom:-12%; width:clamp(42px,16%,76px); height:1px; background:#e3ff79; transform:translateX(-50%) scaleX(0); opacity:0; animation:intro-trace 1.03s ease-in-out both; }
+html.intro-active.intro-exiting .brand-intro { opacity:0; visibility:hidden; pointer-events:none; }
+html.intro-exiting .brand-intro-scene { opacity:0; transform:translateY(-8px); }
+@keyframes intro-assemble-a { 0% { transform:translate(-38px,24px) rotate(-14deg); opacity:0; } 100% { transform:translate(0,0) rotate(0); opacity:1; } }
+@keyframes intro-assemble-b { 0% { transform:translate(38px,-24px) rotate(14deg); opacity:0; } 100% { transform:translate(0,0) rotate(0); opacity:1; } }
+@keyframes intro-lockup { 0%,38% { transform:translateX(456px) scale(1.65); } 100% { transform:translateX(0) scale(1); } }
+@keyframes intro-letter { from { opacity:0; } to { opacity:1; } }
+@keyframes intro-trace { 0%,24% { opacity:0; transform:translateX(-50%) scaleX(0); } 60% { opacity:.7; transform:translateX(-50%) scaleX(.45); } 88% { opacity:.45; transform:translateX(-50%) scaleX(1); } 100% { opacity:0; transform:translateX(-50%) scaleX(1); } }
+@media(prefers-reduced-motion:reduce) { html.intro-active .brand-intro { display:none !important; } }
 </style>
+<script>
+  // No JavaScript or a reduced-motion preference: leave the page unobstructed.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('intro-active');
+</script>
 <title>Carlos Mercado | Nexotrazo — Multidisciplinary Designer &amp; Developer</title>
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/wireframes.css">
@@ -38,6 +70,76 @@
 <script src="js/app.js" defer></script>
 </head>
 <body>
+<div class="brand-intro" aria-hidden="true">
+  <div class="brand-intro-scene">
+    <svg class="brand-intro-logo" xmlns="http://www.w3.org/2000/svg" width="1084" height="310" viewBox="0 -80 1084 310" focusable="false">
+      <g class="brand-intro-position">
+        <g fill="#e3ff79" transform="translate(0 4) scale(.602)">
+          <path class="brand-intro-part-a" d="M0 0h75l135 89v55L57 54v182H0z"/>
+          <path class="brand-intro-part-b" d="M229 0h57v236h-80L75 154V99l154 89z"/>
+        </g>
+      </g>
+      <g class="brand-intro-letters" fill="#f3f3e9" transform="translate(0 25)">
+<path style="--letter:0" transform="translate(205)" d="M0 0h24l45 62V0h23v100H68L23 39v61H0z"/>
+<path style="--letter:1" transform="translate(304)" d="M0 0h76v22H23v17h48v21H23v18h55v22H0z"/>
+<path style="--letter:2" transform="translate(389)" d="M0 0h27l18 30L64 0h26L59 49l32 51H64L45 68l-19 32H0l32-51z"/>
+<path style="--letter:3" transform="translate(485)" fill-rule="evenodd" d="M50-2a52 52 0 1 1 0 104 52 52 0 0 1 0-104zm0 23a29 29 0 1 0 0 58 29 29 0 0 0 0-58z"/>
+<path style="--letter:4" transform="translate(592)" d="M0 0h87v23H55v77H32V23H0z"/>
+<path style="--letter:5" transform="translate(686)" fill-rule="evenodd" d="M0 0h45c30 0 44 14 44 36 0 15-8 26-21 32l25 32H65L43 72H23v28H0zm23 21v30h20c15 0 22-5 22-15s-7-15-22-15z"/>
+<path style="--letter:6" transform="translate(783)" fill-rule="evenodd" d="M39 0h23l41 100H78l-9-23H30l-9 23H-3zm-1 56h23L50 26z"/>
+<path style="--letter:7" transform="translate(890)" d="M0 0h84v19L30 78h56v22H0V80l55-58H0z"/>
+<path style="--letter:8" transform="translate(983)" fill-rule="evenodd" d="M50-2a52 52 0 1 1 0 104 52 52 0 0 1 0-104zm0 23a29 29 0 1 0 0 58 29 29 0 0 0 0-58z"/>
+      </g>
+    </svg>
+    <span class="brand-intro-trace"></span>
+  </div>
+</div>
+<script>
+  (() => {
+    const html = document.documentElement;
+    if (!html.classList.contains('intro-active')) return;
+    const curtain = document.querySelector('.brand-intro');
+    const start = performance.now();
+    let exiting = false;
+    let cleaned = false;
+    let waitTimer;
+    let cleanupTimer;
+    function cleanup() {
+      if (cleaned) return;
+      cleaned = true;
+      clearTimeout(waitTimer);
+      clearTimeout(cleanupTimer);
+      clearTimeout(failsafe);
+      html.classList.remove('intro-active', 'intro-exiting');
+      curtain.remove();
+      window.removeEventListener('keydown', skip);
+      window.removeEventListener('pageshow', onPageShow);
+      motion.removeEventListener?.('change', onMotionChange);
+      delete window.nexotrazoIntroReady;
+    }
+    function finish() {
+      if (exiting || cleaned) return;
+      exiting = true;
+      clearTimeout(waitTimer);
+      html.classList.add('intro-exiting');
+      cleanupTimer = setTimeout(cleanup, 480);
+    }
+    function skip() { cleanup(); }
+    function onPageShow(event) { if (event.persisted) cleanup(); }
+    function onMotionChange(event) { if (event.matches) cleanup(); }
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const failsafe = setTimeout(finish, 3500);
+    window.nexotrazoIntroReady = () => {
+      if (!exiting && !cleaned) waitTimer = setTimeout(finish, Math.max(0, 1130 - (performance.now() - start)));
+    };
+    // A broken route must never leave a loading curtain over the portfolio.
+    document.addEventListener('DOMContentLoaded', () => window.nexotrazoIntroReady?.(), {once:true});
+    window.addEventListener('keydown', skip, {once:true});
+    window.addEventListener('pageshow', onPageShow);
+    curtain.addEventListener('pointerdown', skip, {once:true});
+    motion.addEventListener?.('change', onMotionChange);
+  })();
+</script>
 <a class="skip" href="#content">Skip to content</a>
 <header class="header">
   <div class="header-inner">

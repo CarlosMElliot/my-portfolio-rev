@@ -231,3 +231,4 @@ if(isReload&&!location.hash.startsWith('#project/')&&location.hash!=='#contact-s
  history.replaceState(history.state,'',location.pathname+location.search+'#home');
 }
 window.addEventListener('hashchange',route);route();
+window.nexotrazoIntroReady?.();
