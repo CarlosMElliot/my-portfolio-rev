@@ -20,8 +20,8 @@ function disciplineSection(){
 function toolkitSection(){
  const groups=window.PORTFOLIO_TOOL_GROUPS||[];
  if(!groups.length)return '';
- const icon=t=>'<span class="toolkit-icon" aria-hidden="true"><img src="assets/tools/'+esc(t.icon)+'" alt="" width="40" height="40" loading="lazy" decoding="async"></span>';
- return '<section id="tools" class="shell section toolkit-section" aria-labelledby="tools-title"><div class="section-head"><div><div class="kicker">My toolkit</div><h2 id="tools-title">Tools I work with.</h2></div><p>From early ideas and user insights to production, AI-assisted workflows and project delivery.</p></div><div class="toolkit-groups">'+groups.map(g=>'<article class="toolkit-group"><h3>'+esc(g.title)+'</h3><ul class="toolkit-items">'+g.tools.map(t=>'<li class="toolkit-item">'+icon(t)+'<span class="toolkit-text"><strong>'+esc(t.name)+'</strong><small>'+esc(t.use)+'</small></span></li>').join('')+'</ul></article>').join('')+'</div></section>';
+ const icon=t=>'<span class="toolkit-icon'+(t.icons?' paired':'')+'" aria-hidden="true">'+(t.icons||[t.icon]).map(file=>'<img src="assets/tools/'+esc(file)+'" alt="" width="40" height="40" loading="lazy" decoding="async">').join('')+'</span>';
+ return '<section id="tools" class="shell section toolkit-section" aria-labelledby="tools-title"><div class="section-head"><div><div class="kicker">My toolkit</div><h2 id="tools-title">Tools I work with.</h2></div><p>Tools I use and continue to explore across design, engineering, analytics, automation and project delivery.</p></div><div class="toolkit-groups">'+groups.map(g=>'<article class="toolkit-group"><h3>'+esc(g.title)+'</h3><ul class="toolkit-items">'+g.tools.map(t=>'<li class="toolkit-item">'+icon(t)+'<span class="toolkit-text"><strong>'+esc(t.name)+'</strong><small>'+esc(t.use)+'</small></span></li>').join('')+'</ul></article>').join('')+'</div></section>';
 }
 function processSection(){
  return '<section id="process" class="shell section"><div class="section-head"><div><div class="kicker">How I work</div><h2>Ideas into<br>impact.</h2></div><p>My process connects creative exploration with business strategy, technical implementation and continuous improvement.</p></div><div class="process-grid">'+profile.process.map((p,i)=>'<article class="process-card"><span class="process-step" aria-hidden="true">'+String(i+1).padStart(2,'0')+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.description)+'</p></article>').join('')+'</div></section>';
@@ -54,9 +54,9 @@ function home(){
  root.innerHTML='<section id="home" class="shell hero reveal"><div><div class="kicker">'+esc(profile.name)+' / '+esc(profile.location)+'</div><h1>Design with purpose.<br><em>Build with care.</em></h1><p class="hero-role">'+esc(profile.title)+'</p><p class="hero-focus">'+esc(profile.focusLine)+'</p><p>'+esc(profile.description)+'</p><div class="hero-actions"><a href="#work" class="pill">Explore selected work <span aria-hidden="true">↘</span></a><a class="text-link" href="'+esc(profile.resume)+'" download>Download résumé ↓</a></div></div><div class="hero-art" aria-label="Featured website projects"><span class="stack-label">Selected digital experiences</span><div class="orbit"></div><div class="orbit second"></div>'+top.map((p,i)=>mock(p,['one','two','three'][i])).join('')+'<span class="stack-foot">Explore a project ↗</span></div></section>'
  +'<section id="work" class="shell section"><div class="section-head"><div><div class="kicker">Selected work</div><h2>Built for real<br>businesses.</h2></div><p>Selected web experiences, visual identity projects and creative design across multiple industries.</p></div><div class="filters" role="group" aria-label="Filter projects">'+categories.map(c=>'<button type="button" class="filter" data-filter="'+esc(c)+'" aria-pressed="'+String(c===filter)+'">'+esc(c)+'</button>').join('')+'</div><p class="filter-status" id="filter-status" aria-live="polite"></p><div class="project-grid" aria-live="polite"></div>'+'</section>'
  +'<section id="about" class="shell section"><div class="section-head"><div><div class="kicker">About</div><h2>Design meets<br>problem-solving.</h2></div></div><div class="about-grid"><div class="about-display '+(profile.portrait?'has-portrait':'')+'">'+(profile.portrait?'<img src="'+esc(profile.portrait)+'" alt="'+esc(profile.name)+'" loading="lazy">':'')+'<div><strong>'+esc(profile.name)+'</strong><p>'+esc(profile.title)+'</p></div></div><div class="about-copy"><h3>'+esc(profile.about.heading)+'</h3>'+profile.about.paragraphs.map(p=>'<p>'+esc(p)+'</p>').join('')+'<a class="text-link" href="#disciplines">Explore my capabilities ↘</a></div></div></section>'
- +disciplineSection()+toolkitSection()+processSection()+experienceSection()
+ +positioningSection()+disciplineSection()+toolkitSection()+processSection()+experienceSection()
  +contactSection();
- updateGrid();wireContact();isHome=true;document.title=profile.name+' — '+profile.title;
+ updateGrid();wireContact();wirePositioning();isHome=true;document.title=profile.name+' — '+profile.title;
  const motion=root.querySelector('.motion-lab'),button=root.querySelector('.motion-toggle');
  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){motion.classList.add('paused');button.textContent='Motion disabled';button.disabled=true;}
  button.addEventListener('click',()=>{const paused=motion.classList.toggle('paused');button.setAttribute('aria-pressed',String(paused));button.textContent=paused?'Play motion':'Pause motion';});
@@ -253,7 +253,7 @@ function route(){
  }
  if(!isHome)home();
  if(hash==='contact-sent'){document.getElementById('contact').scrollIntoView({block:'start'});return;}
- const target=document.getElementById(hash==='lab'?'work':['home','work','about','disciplines','tools','process','experience','contact'].includes(hash)?hash:'home');
+ const target=document.getElementById(hash==='lab'?'work':['home','work','about','positioning','disciplines','tools','process','experience','contact'].includes(hash)?hash:'home');
  if(target)requestAnimationFrame(()=>target.scrollIntoView({block:'start',behavior:'instant'}));
 }
 root.addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(b){filter=b.dataset.filter;updateGrid()}});

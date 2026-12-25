@@ -1,7 +1,7 @@
 /* Tool repertoire — a deliberately compact, scannable extension of the capabilities section. */
 .toolkit-section{scroll-margin-top:80px}
 .toolkit-section .section-head{align-items:end}
-.toolkit-groups{display:grid;grid-template-columns:1.12fr 1fr 1fr;gap:14px;align-items:start}
+.toolkit-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
 .toolkit-group{border:1px solid var(--line);background:linear-gradient(145deg,#252922,#1d201c);padding:24px;border-radius:var(--radius);height:100%;min-width:0;position:relative;overflow:hidden}
 .toolkit-group h3{margin:0 0 20px;font-size:17px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
 .toolkit-items{display:grid;gap:4px;list-style:none;margin:0;padding:0}
@@ -10,9 +10,11 @@
 .toolkit-item:hover .toolkit-icon{box-shadow:0 0 0 1px var(--acid),0 0 22px #e3ff791d;transform:translateY(-2px)}
 .toolkit-icon{width:56px;height:56px;flex:0 0 56px;border-radius:10px;display:grid;place-items:center;overflow:hidden;background-color:#f7f7f2;box-shadow:0 0 0 1px #ffffff12;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
 .toolkit-icon img{width:38px;height:38px;max-width:100%;object-fit:contain;display:block}
+.toolkit-icon.paired{display:flex;gap:3px;align-items:center;justify-content:center}
+.toolkit-icon.paired img{width:24px;height:24px;max-width:24px}
 .toolkit-text{display:grid;min-width:0;gap:4px}
 .toolkit-text strong{font-size:16px;line-height:1.25;letter-spacing:-.02em}
 .toolkit-text small{font-size:13px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
-@media(max-width:1000px){.toolkit-groups{grid-template-columns:repeat(2,minmax(0,1fr))}.toolkit-group:last-child{grid-column:1/-1}.toolkit-group:last-child .toolkit-items{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
-@media(max-width:690px){.toolkit-section .section-head{align-items:start}.toolkit-groups{grid-template-columns:1fr}.toolkit-group{padding:20px}.toolkit-group:last-child{grid-column:auto}.toolkit-group:last-child .toolkit-items{grid-template-columns:1fr;gap:4px}}
+@media(max-width:1000px){.toolkit-groups{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:690px){.toolkit-section .section-head{align-items:start}.toolkit-groups{grid-template-columns:1fr}.toolkit-group{padding:20px}}
 @media(prefers-reduced-motion:reduce){.toolkit-item,.toolkit-icon{transition:none}.toolkit-item:hover,.toolkit-item:hover .toolkit-icon{transform:none}}
