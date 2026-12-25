@@ -28,11 +28,18 @@ window.PORTFOLIO_PROJECTS = [
         "Content structure",
         "Technical services"
       ],
-      "challenge": "The original website needed to communicate a complex engineering service portfolio without overwhelming a first-time visitor. The redesign had to convey technical credibility, make critical infrastructure offerings understandable, and give prospective customers a clear next step.",
-      "approach": "I structured the experience around the company identity, its services and project evidence. The pages use a restrained blue-and-dark visual system, engineering photography, service categories, partner logos and certifications to make the brand feel more cohesive. A diagnostic CTA makes the next action more specific than a generic contact button.",
-      "validation": "The revision process included checking navigation consistency, mobile layouts, typography, FAQ readability and the contact journey. Feedback informed adjustments to the hero, spacing and responsive hierarchy. I distinguish these design and usability checks from commercial performance measurement.",
-      "outcome": "A redesigned multi-page corporate experience was produced with clearer service discovery and a defined inquiry path. A customer acquisition or revenue improvement is not claimed because verified before-and-after analytics are unavailable.",
-      "next": "After launch, I would establish a search and analytics baseline, measure diagnostic inquiries, evaluate service-page engagement and prioritize improvements from the data. Continued optimization is a separate engagement, not a completed outcome."
+      "challenge": "WORKCORP does technically complex work, from data centers and telecommunications to critical infrastructure. The challenge was explaining that expertise to a potential customer without drowning them in technical information. The existing website needed a stronger identity and a more obvious path to its services.",
+      "approach": "I reorganized the experience around the brand, services and real project evidence. I chose a dark, restrained visual system with blue accents, engineering imagery and animated details, then made the free diagnostic the primary next step. The idea was to make the company feel credible before asking someone to contact it.",
+      "validation": "I went through several rounds of revisions to the navigation, responsive layouts, headings, mobile spacing and FAQ. The focus was on making the experience consistent and readable on different screens, not adding animation for the sake of it.",
+      "outcome": "The result was a redesigned corporate website with a more coherent identity, organized service content and a clearer inquiry journey. It gives WORKCORP a stronger way to present its engineering capabilities. I do not have verified before-and-after conversion data.",
+      "next": "If I took this further, I would establish an SEO and analytics baseline, track diagnostic inquiries and use actual service-page engagement to decide which parts of the journey to improve.",
+      "storyTitle": "Making a complex company easier to understand.",
+      "timelineTitles": [
+        "A technical company needed a clearer story",
+        "Build the experience around credibility",
+        "Refine the details across devices",
+        "A clearer way to explore and get in touch"
+      ]
     },
     "showcase": [
       {
@@ -115,12 +122,19 @@ window.PORTFOLIO_PROJECTS = [
         "Service hierarchy",
         "Inquiry design"
       ],
-      "challenge": "The studio needed a distinctive online presence that could introduce loc and braid services and help potential clients decide whether the style and expertise were right for them. The challenge was to make a compact, affordable site feel personal rather than like a generic service template.",
-      "approach": "I used expressive portrait photography as the visual foundation, warm colors, large headings and alternating image-and-text sections. The service and review areas support discovery while inquiry links give a visitor a natural next step. The layout balances the studio’s personality with the practical information customers need.",
-      "validation": "The first-stage review focused on whether a visitor could understand the offerings, find relevant appointment information and reach a contact action. This was an early website-delivery project, not an extended experiment with multiple versions or attribution reporting.",
-      "outcome": "The website provides a digital introduction to the studio, its specialist services and a route to contact. This is part of a series of initial business-presence projects, some of which received early inquiries. No project-specific lead count or sustained conversion improvement is available.",
-      "next": "I would shorten repeated content, verify the mobile appointment flow, review local-search visibility and use actual customer questions to improve service copy. Ongoing SEO and journey optimization were outside the initial delivery scope.",
-      "engagement": "For this series of small-business engagements, the initial goal was an affordable online presence rather than an extended sales-optimization program. We tested the early inquiry experience; some clients received leads. Several chose to purchase and retain their designs instead of continuing with SEO, analytics-led UX and conversion optimization. Individual lead counts and attribution are not documented."
+      "challenge": "People choosing a loc or braid specialist want to see what the studio can do and whether its style feels right for them. With a modest website budget, I needed to make the experience feel personal and expressive instead of looking like another generic salon template.",
+      "approach": "I built the page around strong portraits, warm colors and oversized headings. The alternating editorial sections let the studio’s personality come through while the service descriptions, reviews and appointment calls to action give visitors useful information.",
+      "validation": "For the initial delivery, I focused on the basics: can someone identify the service they want and find a clear way to reach the studio? That was more important than building an elaborate booking funnel at this stage.",
+      "outcome": "The studio received a distinctive website that introduces its work and makes it easy to find the next step. It was an affordable first presence; project-specific booking and lead figures were not retained.",
+      "next": "I would use real customer questions to tighten service copy, verify the appointment path on mobile and assess where local search traffic could be improved.",
+      "engagement": "These small-business projects started with a budget-conscious goal: establish an online presence and make inquiries possible. We tested the early experience, and some sites received leads. Several clients chose to retain their designs rather than continue with SEO and conversion optimization; individual lead counts are not retained.",
+      "storyTitle": "A salon website that feels like the people behind it.",
+      "timelineTitles": [
+        "Find the personality behind the service",
+        "Let the imagery lead",
+        "Check the appointment journey",
+        "Give the studio a useful first presence"
+      ]
     },
     "showcase": [
       {
@@ -208,12 +222,19 @@ window.PORTFOLIO_PROJECTS = [
         "Content organization",
         "Conversion paths"
       ],
-      "challenge": "A wellness practitioner needed an online space that could convey a personal brand and describe several offerings that can be difficult to explain briefly. The challenge was balancing a rich, expressive story with a clear path for an interested visitor to explore the services.",
-      "approach": "I organized the long-form experience with atmospheric imagery, a dark editorial palette and repeating content patterns that let distinct offerings have their own visual moments. Service-specific calls to action link the story to inquiry and booking information instead of relying on a single contact page.",
-      "validation": "The first-stage review emphasized whether visitors could understand the practitioner’s offering and identify the next available step. The lengthy narrative was a design trade-off; evaluating whether people complete the journey would require scroll and click data.",
-      "outcome": "The delivered design establishes a distinctive personal-brand presence and makes the service offering accessible online. It reflects the initial design and inquiry objectives, not a verified increase in appointments or wellness outcomes.",
-      "next": "If continued, I would use analytics to identify high-exit sections, simplify repetitive copy, group offerings by intent and test a shorter path to consultations. This kind of iterative CRO and ongoing SEO was not part of the documented original scope.",
-      "engagement": "For this series of small-business engagements, the initial goal was an affordable online presence rather than an extended sales-optimization program. We tested the early inquiry experience; some clients received leads. Several chose to purchase and retain their designs instead of continuing with SEO, analytics-led UX and conversion optimization. Individual lead counts and attribution are not documented."
+      "challenge": "Barry’s work is deeply personal, and describing several wellness offerings briefly is not easy. I wanted to create an experience that could communicate his perspective without making a new visitor feel lost.",
+      "approach": "I chose an atmospheric, dark editorial direction with expressive imagery and generous scrolling sections. Each service gets its own visual moment, with a relevant inquiry action nearby. It was a deliberate balance between storytelling and practical navigation.",
+      "validation": "The initial review looked at whether a first-time visitor could understand the offerings and find a next step. The longer page was a trade-off: it gave the story room to breathe, but I would want scroll and click data before claiming that every visitor followed it.",
+      "outcome": "The site establishes a recognizable personal brand and makes several different offerings accessible online. It meets the initial design goal of giving the practitioner a distinctive presence, rather than claiming an increase in appointments.",
+      "next": "I would test which sections visitors actually engage with, shorten repeated copy and make consultation paths clearer based on those findings.",
+      "engagement": "These small-business projects started with a budget-conscious goal: establish an online presence and make inquiries possible. We tested the early experience, and some sites received leads. Several clients chose to retain their designs rather than continue with SEO and conversion optimization; individual lead counts are not retained.",
+      "storyTitle": "Turning a personal philosophy into a digital experience.",
+      "timelineTitles": [
+        "Translate a complex personal brand",
+        "Build a visual narrative",
+        "Balance storytelling with usability",
+        "Deliver a distinctive online identity"
+      ]
     },
     "showcase": [
       {
@@ -321,12 +342,19 @@ window.PORTFOLIO_PROJECTS = [
         "Service taxonomy",
         "Quote journey"
       ],
-      "challenge": "A fencing contractor needed an affordable professional web presence that explains its materials and installation options to homeowners and commercial customers. The central UX problem was helping customers compare the services before asking for an estimate, while building trust without a complicated sales funnel.",
-      "approach": "I brought the actual service imagery forward and organized the page around the company introduction, reasons to choose it, fencing solutions, warranty information, frequently asked questions and contact. Clear quote buttons give visitors a direct route from discovery to inquiry. Monochrome typography and the natural color of the fencing imagery reinforce the practical brand.",
-      "validation": "The intended early test was the customer journey from the hero to a relevant fencing option and then the quote/contact section. The original page is evidence of that journey, rather than evidence of a particular measured conversion rate. The wider client-delivery program included initial inquiry testing.",
-      "outcome": "The result is a complete lead-oriented presence the company could use independently after the initial engagement. The service content and quote path are the design deliverables; the exact number of inquiries or sales attributable to this site is not documented.",
-      "next": "With an extended engagement, I would track quote-button and form events, compare service-page search queries, test CTA placement, validate the reviews widget and refine the mobile conversion path. These are improvement opportunities rather than completed optimization claims.",
-      "engagement": "For this series of small-business engagements, the initial goal was an affordable online presence rather than an extended sales-optimization program. We tested the early inquiry experience; some clients received leads. Several chose to purchase and retain their designs instead of continuing with SEO, analytics-led UX and conversion optimization. Individual lead counts and attribution are not documented."
+      "challenge": "A customer looking for fencing usually wants to know what materials are available, how the installation works and whether the contractor is trustworthy. The business needed an affordable way to answer those questions before the first call.",
+      "approach": "I organized the page around fencing options, real service imagery, warranty information, frequently asked questions and contact. I kept the typography simple and placed quote actions where a customer would naturally be ready to ask for an estimate.",
+      "validation": "I reviewed the path from the introduction through a relevant service to the contact section. The goal was to remove obvious friction in that first inquiry journey, not to claim a measured conversion lift without the data.",
+      "outcome": "The delivered website explains the company’s services and provides a clear path to an estimate. The business could retain the design and use it independently. Exact inquiries or sales attributable to the website are not documented.",
+      "next": "I would track quote and form events, review service-related search queries, verify testimonials and test how different calls to action perform on mobile.",
+      "engagement": "These small-business projects started with a budget-conscious goal: establish an online presence and make inquiries possible. We tested the early experience, and some sites received leads. Several clients chose to retain their designs rather than continue with SEO and conversion optimization; individual lead counts are not retained.",
+      "storyTitle": "Helping customers move from browsing to requesting a quote.",
+      "timelineTitles": [
+        "Understand how customers choose a fence",
+        "Organize options around the decision",
+        "Check the quote path",
+        "Hand off a service-focused website"
+      ]
     },
     "showcase": [
       {
@@ -419,12 +447,19 @@ window.PORTFOLIO_PROJECTS = [
         "Booking journey",
         "Responsive layout"
       ],
-      "challenge": "The massage practice needed an accessible online presence to introduce its treatment options and encourage prospective clients to make an appointment. A budget-conscious one-page experience needed to explain several treatment types without adding the friction of a complex booking system.",
-      "approach": "I built the visual hierarchy around a calm, light palette, wellness photography and service-specific descriptions. Treatment cards provide a consistent pattern for scanning options, while repeated booking actions and a contact section create a familiar next step. The site places the practice and treatments ahead of technical complexity.",
-      "validation": "Initial validation focused on discovery and inquiry: could a prospective client identify a relevant treatment and reach contact or booking information? A fully measured appointment funnel or booking-system integration is not documented as part of this delivery.",
-      "outcome": "The business received a usable service presentation and straightforward appointment inquiry route. The design supports the initial objective of establishing a web presence; verified bookings, revenue and conversion improvements are not available for this case.",
-      "next": "I would review the treatment descriptions for clarity, measure clicks to booking and contact, reduce repetition and assess whether a dedicated booking integration would be worthwhile. Those longer-term optimizations would be a separate scope agreed with the owner.",
-      "engagement": "For this series of small-business engagements, the initial goal was an affordable online presence rather than an extended sales-optimization program. We tested the early inquiry experience; some clients received leads. Several chose to purchase and retain their designs instead of continuing with SEO, analytics-led UX and conversion optimization. Individual lead counts and attribution are not documented."
+      "challenge": "Choosing a massage treatment can be unfamiliar to someone visiting for the first time. The practice needed to explain several options and invite people to reach out, without an expensive or complicated booking platform.",
+      "approach": "I used a soft visual palette, treatment photography and consistent service cards. Each option has enough context to help someone understand it, and recurring appointment actions make it easier to know where to go next.",
+      "validation": "The first review tested the basic discovery and inquiry flow: whether someone could understand the treatments and reach the appointment or contact information. A measured booking funnel was outside the documented initial engagement.",
+      "outcome": "The practice received a calm, approachable site that introduces its treatment offering and provides a direct inquiry route. I can show the design and its journey; I cannot verify how many appointments resulted from it.",
+      "next": "I would refine treatments around clients’ actual questions, measure booking clicks and evaluate whether a dedicated appointment integration would be worth the additional investment.",
+      "engagement": "These small-business projects started with a budget-conscious goal: establish an online presence and make inquiries possible. We tested the early experience, and some sites received leads. Several clients chose to retain their designs rather than continue with SEO and conversion optimization; individual lead counts are not retained.",
+      "storyTitle": "Making the first appointment feel less complicated.",
+      "timelineTitles": [
+        "Understand what a prospective client needs",
+        "Design a calm treatment catalog",
+        "Review the booking path",
+        "Deliver an approachable service presence"
+      ]
     },
     "showcase": [
       {
@@ -507,11 +542,18 @@ window.PORTFOLIO_PROJECTS = [
         "Design collaboration",
         "Automotive UX"
       ],
-      "challenge": "Premium automotive protection services require a digital experience that communicates specialist expertise to customers who may not understand how paint protection film, coatings and surface correction differ. The design had to feel high-end while giving technical services a clear hierarchy.",
-      "approach": "I contributed to the design direction within a collaborative project. The original site pairs dark, high-contrast automotive photography with concise headings, a prominent inquiry action and a service catalog that introduces the different forms of vehicle protection. My case study focuses on those visual and UX decisions, not ownership of the underlying platform or every component.",
-      "validation": "The design can be reviewed in terms of visual hierarchy, service discoverability and movement from introduction to a quote or appointment action. I do not have project-specific analytics or evidence that my contribution independently changed inquiry performance.",
-      "outcome": "The original published design is shown with permission as evidence of collaborative design work. Credit remains with Design On My Mind, the creator named on the website. I do not claim sole authorship, the implementation of the entire site, or a measurable sales outcome.",
-      "next": "An extended engagement could assess mobile inquiry paths, readability of muted text, service-specific search intent and actual quote completion events. These opportunities are recommendations, not changes made to the original client design."
+      "challenge": "Luxury automotive protection needs a website that communicates quality while helping customers understand the difference between coatings, paint protection film and other specialist services. The experience needed to feel premium without hiding the practical information.",
+      "approach": "I contributed to the design direction in a collaborative project. The existing experience uses dark, high-contrast vehicle photography, clean headings and organized service sections to build confidence and lead a visitor toward an inquiry.",
+      "validation": "The work can be reviewed through its visual hierarchy, service discoverability and inquiry layout. I do not have analytics that isolate the effect of my design contribution, so I keep the evaluation focused on the experience itself.",
+      "outcome": "I am presenting the original design with permission as evidence of collaborative creative work. Design On My Mind retains its original website credit; my role was a design contribution rather than sole development or ownership.",
+      "next": "I would explore mobile readability, service-specific search intent and quote completion data if the client wanted an additional iteration.",
+      "storyTitle": "Presenting specialist automotive services with clarity.",
+      "timelineTitles": [
+        "Understand a premium service audience",
+        "Contribute to a high-end visual direction",
+        "Review how the services are discovered",
+        "Showcase the collaborative design"
+      ]
     },
     "showcase": [
       {
@@ -609,12 +651,19 @@ window.PORTFOLIO_PROJECTS = [
         "Service catalog",
         "Lead-generation UX"
       ],
-      "challenge": "A local automotive detailing service needed an online presence that introduced its capabilities and made vehicle care easy to understand. With a limited budget and an initial presence as the priority, the design had to combine a bold automotive feel with service and quote information in a compact site.",
-      "approach": "I used an energetic visual direction, automotive photography and strong calls to action. Service groupings and pricing information support initial comparison, while the contact and quote sections provide the basic inquiry path. The original delivery is preserved rather than replacing it with a later design concept.",
-      "validation": "The useful first-stage test is whether someone can understand the detailing offering, locate an appropriate service and access an inquiry action. The design series included initial website and lead testing, but there is no verified count available for this particular business.",
-      "outcome": "The project produced an original service website that introduced the business and helped establish its online presence. The website design and initial delivery were the agreed value of the engagement; an ongoing sales-optimization program is not claimed.",
-      "next": "With more time and approval, I would refine placeholder or repetitive messaging, verify prices and review content, clarify service categories, add inquiry event measurement and test the mobile path. These improvements remain separate from the original design presented here.",
-      "engagement": "For this series of small-business engagements, the initial goal was an affordable online presence rather than an extended sales-optimization program. We tested the early inquiry experience; some clients received leads. Several chose to purchase and retain their designs instead of continuing with SEO, analytics-led UX and conversion optimization. Individual lead counts and attribution are not documented."
+      "challenge": "The business needed a website that made its auto wash and detailing services easy to understand. Its priority was an affordable online presence, so I had to communicate the offering, the atmosphere of the brand and a way to request a quote in a focused page.",
+      "approach": "I used an energetic automotive visual direction, strong imagery, clear service groupings and pricing information. The orange car and mountain scene gives the brand a memorable first impression; quote and contact actions connect that visual experience to practical intent.",
+      "validation": "I focused the initial review on whether visitors could find the detailing service they wanted and reach an inquiry action. The wider delivery program included early lead testing, but I do not have a verified lead count for this particular site.",
+      "outcome": "The business received the original service website to establish its digital presence. Delivering the design and making the service offering accessible were the agreed priorities, rather than a long-term sales optimization program.",
+      "next": "I would verify service pricing and testimonials, refine repetitive copy, measure inquiry events and test the customer journey on mobile.",
+      "engagement": "These small-business projects started with a budget-conscious goal: establish an online presence and make inquiries possible. We tested the early experience, and some sites received leads. Several clients chose to retain their designs rather than continue with SEO and conversion optimization; individual lead counts are not retained.",
+      "storyTitle": "Giving an independent detailing business a stronger first impression.",
+      "timelineTitles": [
+        "Start with the essential business needs",
+        "Give the service a bold visual identity",
+        "Review service discovery and contact",
+        "Deliver the original website"
+      ]
     },
     "showcase": [
       {
@@ -697,12 +746,19 @@ window.PORTFOLIO_PROJECTS = [
         "Local business UX",
         "Inquiry flow"
       ],
-      "challenge": "A tree-care and landscaping business needed a practical online introduction covering many different outdoor services. The constraint was a limited initial web-design engagement: make the business findable and explain the range of work without a large ongoing marketing budget.",
-      "approach": "I used outdoor service photography, a green visual direction and a catalog of service cards. The layout gives visitors an immediate view of the work, from tree removal and trimming to landscaping, and uses quote/contact actions for customers ready to discuss a job.",
-      "validation": "The early review focused on finding the right type of service and identifying the next inquiry step. More rigorous assessment would require service-specific click and lead data. The source design is preserved as delivered, not recast as a later concept.",
-      "outcome": "The business received a website presenting its identity and service breadth. The delivery addressed the initial digital-presence objective; the archived material does not establish project-level lead numbers or long-term commercial performance.",
-      "next": "I would validate all testimonial copy, group services into clearer categories, strengthen readability and use local-search and inquiry analytics to prioritize changes. This is the next iteration I would propose if the client wanted to move from online presence toward ongoing lead optimization.",
-      "engagement": "For this series of small-business engagements, the initial goal was an affordable online presence rather than an extended sales-optimization program. We tested the early inquiry experience; some clients received leads. Several chose to purchase and retain their designs instead of continuing with SEO, analytics-led UX and conversion optimization. Individual lead counts and attribution are not documented."
+      "challenge": "Tree care and landscaping cover a surprisingly wide range of services. The business needed an affordable way to show what it did and help customers identify the right service without requiring a lengthy conversation first.",
+      "approach": "I built the page around green accents, outdoor imagery and a visual service catalog. Clear groupings make activities such as removal, trimming and landscaping easier to find, with quote buttons available when a customer is ready to discuss the job.",
+      "validation": "The initial review was about service discovery and contact: can a customer identify the work they need and find the next step? A deeper lead-generation program would require continued analytics and iteration.",
+      "outcome": "The site gave the business a practical digital identity and a way to explain the breadth of its services. The original design is preserved here; sustained commercial results are not available.",
+      "next": "I would verify testimonial content, improve service taxonomy and readability, and use local-search and inquiry data to identify high-priority improvements.",
+      "engagement": "These small-business projects started with a budget-conscious goal: establish an online presence and make inquiries possible. We tested the early experience, and some sites received leads. Several clients chose to retain their designs rather than continue with SEO and conversion optimization; individual lead counts are not retained.",
+      "storyTitle": "Making a broad service catalog easy to explore.",
+      "timelineTitles": [
+        "Find a simpler way to explain the services",
+        "Let the outdoor imagery communicate the work",
+        "Review the discovery-to-quote journey",
+        "Deliver a practical business presence"
+      ]
     },
     "showcase": [
       {
@@ -847,11 +903,18 @@ window.PORTFOLIO_PROJECTS = [
         "Editorial typography",
         "Portfolio storytelling"
       ],
-      "challenge": "The client needed a portfolio presentation that represented her identity, range of creative work and experience in a distinctive way. The visual challenge was to establish a recognizable brand while allowing the client’s actual artwork and narrative to remain the focus.",
-      "approach": "I redesigned the visual presentation in Figma using a monochrome portrait, saturated purple and orange, oversized typography and expressive illustrated accents. A continuous editorial system connects the personal introduction, creative capabilities, software-specific work, social media design, photography and closing contact layout.",
-      "validation": "The design review centered on hierarchy, readability, consistency and whether the layouts communicate the intended personal identity. The work was a design collaboration rather than the independent programming of a complete production application.",
-      "outcome": "The complete visual sequence is presented from the original redesign: introduction, capabilities, software and project showcases, social media design, photography and the closing composition. The presentation design is my contribution; the artwork, credentials and experience are María’s.",
-      "next": "A potential next phase would adapt the selected spreads to a responsive web experience, establish shared typography and components, refine mobile reading order and validate the experience with the audience. This would be additional scope beyond my design contribution."
+      "challenge": "María already had creative work, skills and a story of her own. The challenge was giving those elements a recognizable visual identity without making her portfolio feel like a résumé or letting the layout compete with the work itself.",
+      "approach": "I redesigned the presentation in Figma around a monochrome portrait, expressive typography, purple and orange accents and illustrated details. The same editorial language carries through her introduction, capabilities, software-specific work, social designs and photography.",
+      "validation": "I considered the flow of the presentation, the hierarchy of each spread and how consistently her identity came through. This was a design collaboration, not the independent development of a production website.",
+      "outcome": "The original visual sequence is shown in full, from introduction to the project showcases and closing composition. My contribution was the presentation design; the artwork, credentials and personal story are María’s.",
+      "next": "A future phase could translate the editorial system into a responsive web experience with reusable components and a reading order adapted for mobile.",
+      "storyTitle": "Designing a personal brand that feels like the person.",
+      "timelineTitles": [
+        "Understand the story the portfolio needed to tell",
+        "Build an expressive editorial system",
+        "Review the overall visual journey",
+        "Deliver the complete design concept"
+      ]
     },
     "technologies": [
       {

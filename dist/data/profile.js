@@ -2,19 +2,19 @@ window.PORTFOLIO_PROFILE = {
   "name": "Carlos Mercado",
   "location": "Managua, Nicaragua",
   "headline": "Design with purpose. Build with care.",
-  "title": "Multidisciplinary Web Designer & Full-Stack Developer",
-  "description": "I turn business ideas into memorable digital experiences, combining design, software engineering, AI automation and strategic problem-solving.",
+  "title": "Multidisciplinary Designer & Developer",
+  "description": "I turn business ideas into useful digital experiences. I connect design, technology and strategy to help people understand an idea, use it and bring it to market.",
   "github": "https://github.com/CarlosMElliot",
   "email": "portfolio@example.invalid",
   "linkedin": "https://www.linkedin.com/in/carlos-josue-mercado-obando-aba610222/",
   "portrait": "assets/carlos-portrait.webp",
   "resume": "assets/Carlos_Mercado_Resume.pdf",
   "about": {
-    "heading": "Creative thinking. Technical execution.",
+    "heading": "I like connecting the dots.",
     "paragraphs": [
-      "I work at the intersection of design, software and business. I enjoy figuring out what an idea needs to become useful, credible and marketable — and then building the experience around it.",
-      "My background spans web design, full-stack application delivery, user adoption and applied AI. At Orders In Seconds, my user adoption work connects customer needs, technical investigation and collaboration with the development team.",
-      "I approach every project as a problem to understand, not just a screen to decorate. From brainstorming and positioning to interface design, implementation and feedback, I care about how the solution works for the people using it."
+      "I started with the simple idea that a good website should do more than look good. It should help people understand a business, find what they need and know what to do next. That is what drew me to the connection between design, software and strategy.",
+      "At Orders In Seconds, my user adoption work has taught me to listen to customers, investigate technical problems and turn feedback into requirements the development team can act on. Building websites taught me the other side of the equation: how to translate a business idea into an experience people can actually use.",
+      "Today I bring those perspectives together. I enjoy brainstorming, working through difficult requirements and finding practical ways to build and improve a solution. I am especially interested in how thoughtful interfaces, automation and emerging technology can make a business idea easier to understand and use."
     ]
   },
   "disciplines": [
@@ -112,6 +112,24 @@ window.PORTFOLIO_PROFILE = {
       "focus": "Software engineering",
       "description": "Web and mobile applications, API integration, data workflows, testing and technical documentation.",
       "period": "2021–2023"
+    }
+  ],
+  "focusLine": "UX/UI · Full-Stack Development · AI Automation · Digital Strategy",
+  "creativeDrafts": [
+    {
+      "name": "Maryland DFT",
+      "type": "Website redesign",
+      "role": "Freelance design work · Figma"
+    },
+    {
+      "name": "Sedra",
+      "type": "Landing page design",
+      "role": "Freelance design work · Figma"
+    },
+    {
+      "name": "SADINT",
+      "type": "Redesign concept",
+      "role": "Collaborative redesign concept · Figma"
     }
   ]
 };

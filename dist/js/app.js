@@ -1,6 +1,7 @@
 'use strict';
 const projects=window.PORTFOLIO_PROJECTS||[],profile=window.PORTFOLIO_PROFILE||{};
 const root=document.querySelector('main');
+let storyObserver=null;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const img=(p,file='cover.webp')=>'assets/projects/'+encodeURIComponent(p.slug)+'/'+file;
 const demoUrl=(p,embed=false)=>p.originalArchive?'originals/'+encodeURIComponent(p.slug)+'/index.html':'demos/index.html?project='+encodeURIComponent(p.slug)+(embed?'&embed=1':'');
@@ -26,11 +27,16 @@ function composeEmail(){return 'https://mail.google.com/mail/?view=cm&fs=1&to='+
 function contactLinks(){return (profile.email?'<a class="pill" href="'+esc(composeEmail())+'" target="_blank" rel="noopener noreferrer">Email me ↗</a>':'')+(profile.linkedin?'<a class="pill" href="'+esc(profile.linkedin)+'" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>':'')+(profile.github?'<a class="pill" href="'+esc(profile.github)+'" target="_blank" rel="noopener noreferrer">GitHub ↗</a>':'')+(profile.resume?'<a class="pill" href="'+esc(profile.resume)+'" download>Résumé ↓</a>':'');}
 
 function filtered(){return clientProjects.filter(p=>!filter||p.category===filter)}
+function draftSection(){
+ const entries=profile.creativeDrafts||[];
+ return entries.length?'<section class="creative-drafts" id="creative-drafts" aria-label="Freelance design concepts awaiting preview"><div class="draft-heading"><h3>Freelance design concepts</h3><p>Original design previews pending export.</p></div><div class="draft-grid">'+entries.map(d=>'<article class="draft-card"><span class="draft-role">'+esc(d.role)+'</span><h4>'+esc(d.name)+'</h4><p>'+esc(d.type)+'</p><span class="draft-status">Preview pending</span></article>').join('')+'</div></section>':'';
+}
 function updateGrid(){
  const grid=document.querySelector('.project-grid');
  if(!grid)return;
  grid.innerHTML=filtered().map(card).join('')||'<p>No projects match this filter.</p>';
  document.querySelectorAll('.filter[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===filter)));
+ const draft=document.querySelector('#creative-drafts');if(draft)draft.hidden=!!filter&&filter!=='Creative';
  const status=document.querySelector('#filter-status');if(status)status.textContent=filter?filtered().length+' '+(filtered().length===1?'project':'projects')+' · '+filter:clientProjects.length+' projects';
 }
 function contactSection(){
@@ -41,14 +47,15 @@ function wireContact(){
  copy?.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(profile.email);status.textContent='Email address copied.'}catch{status.textContent='Copy this email address manually: '+profile.email}});
 }
 function home(){
+ storyObserver?.disconnect();storyObserver=null;
  disposeWebsite?.();disposeWebsite=null;
  const top=projects.filter(p=>p.featured).slice(0,3);
- root.innerHTML='<section id="home" class="shell hero reveal"><div><div class="kicker">'+esc(profile.name)+' / '+esc(profile.location)+'</div><h1>Design with purpose.<br><em>Build with care.</em></h1><p class="hero-role">'+esc(profile.title)+'</p><p>'+esc(profile.description)+'</p><div class="hero-actions"><a href="#work" class="pill">Explore selected work <span aria-hidden="true">↘</span></a><a class="text-link" href="'+esc(profile.resume)+'" download>Download résumé ↓</a></div></div><div class="hero-art" aria-label="Featured website projects"><span class="stack-label">Selected digital experiences</span><div class="orbit"></div><div class="orbit second"></div>'+top.map((p,i)=>mock(p,['one','two','three'][i])).join('')+'<span class="stack-foot">Explore a project ↗</span></div></section>'
- +'<section id="work" class="shell section"><div class="section-head"><div><div class="kicker">Selected work</div><h2>Built for real<br>businesses.</h2></div><p>Selected web experiences, visual identity projects and creative design across multiple industries.</p></div><div class="filters" role="group" aria-label="Filter projects">'+categories.map(c=>'<button type="button" class="filter" data-filter="'+esc(c)+'" aria-pressed="'+String(c===filter)+'">'+esc(c)+'</button>').join('')+'</div><p class="filter-status" id="filter-status" aria-live="polite"></p><div class="project-grid" aria-live="polite"></div></section>'
+ root.innerHTML='<section id="home" class="shell hero reveal"><div><div class="kicker">'+esc(profile.name)+' / '+esc(profile.location)+'</div><h1>Design with purpose.<br><em>Build with care.</em></h1><p class="hero-role">'+esc(profile.title)+'</p><p class="hero-focus">'+esc(profile.focusLine)+'</p><p>'+esc(profile.description)+'</p><div class="hero-actions"><a href="#work" class="pill">Explore selected work <span aria-hidden="true">↘</span></a><a class="text-link" href="'+esc(profile.resume)+'" download>Download résumé ↓</a></div></div><div class="hero-art" aria-label="Featured website projects"><span class="stack-label">Selected digital experiences</span><div class="orbit"></div><div class="orbit second"></div>'+top.map((p,i)=>mock(p,['one','two','three'][i])).join('')+'<span class="stack-foot">Explore a project ↗</span></div></section>'
+ +'<section id="work" class="shell section"><div class="section-head"><div><div class="kicker">Selected work</div><h2>Built for real<br>businesses.</h2></div><p>Selected web experiences, visual identity projects and creative design across multiple industries.</p></div><div class="filters" role="group" aria-label="Filter projects">'+categories.map(c=>'<button type="button" class="filter" data-filter="'+esc(c)+'" aria-pressed="'+String(c===filter)+'">'+esc(c)+'</button>').join('')+'</div><p class="filter-status" id="filter-status" aria-live="polite"></p><div class="project-grid" aria-live="polite"></div>'+draftSection()+'</section>'
  +'<section id="about" class="shell section"><div class="section-head"><div><div class="kicker">About</div><h2>Design meets<br>problem-solving.</h2></div></div><div class="about-grid"><div class="about-display '+(profile.portrait?'has-portrait':'')+'">'+(profile.portrait?'<img src="'+esc(profile.portrait)+'" alt="'+esc(profile.name)+'" loading="lazy">':'')+'<div><strong>'+esc(profile.name)+'</strong><p>'+esc(profile.title)+'</p></div></div><div class="about-copy"><h3>'+esc(profile.about.heading)+'</h3>'+profile.about.paragraphs.map(p=>'<p>'+esc(p)+'</p>').join('')+'<a class="text-link" href="#disciplines">Explore my capabilities ↘</a></div></div></section>'
  +disciplineSection()+processSection()+experienceSection()
  +contactSection();
- updateGrid();wireContact();isHome=true;document.title=profile.name+' — Web Design, Full-Stack Development & AI';
+ updateGrid();wireContact();isHome=true;document.title=profile.name+' — '+profile.title;
  const motion=root.querySelector('.motion-lab'),button=root.querySelector('.motion-toggle');
  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){motion.classList.add('paused');button.textContent='Motion disabled';button.disabled=true;}
  button.addEventListener('click',()=>{const paused=motion.classList.toggle('paused');button.setAttribute('aria-pressed',String(paused));button.textContent=paused?'Play motion':'Pause motion';});
@@ -189,7 +196,16 @@ function caseStudy(p){
  const d=p.caseStudy;
  const part=(title,body,extra='')=>'<article class="study-part '+extra+'"><h3>'+esc(title)+'</h3><p>'+esc(body)+'</p></article>';
  const decisions=p.decisions.map(d=>'<div class="decision">'+esc(d)+'</div>').join('');
- return '<section id="case-study" class="case-story" aria-label="Case study"><div class="study-heading"><div><span class="kicker">Case study</span><h2>From challenge<br>to delivery.</h2></div><div class="study-tools"><h3>Focus & capabilities</h3>'+chips(d.tools)+'</div></div><div class="study-grid">'+part('The business challenge',d.challenge)+part('Approach & execution',d.approach)+'</div><div class="case-details study-decisions"><h2>Key design decisions</h2><div class="decisions">'+decisions+'</div></div><div class="study-grid">'+part('Testing & validation',d.validation)+part('Completion & handoff',d.outcome,'study-outcome')+'</div>'+(d.engagement?'<aside class="engagement-note"><h3>Engagement model</h3><p>'+esc(d.engagement)+'</p></aside>':'')+'<div class="study-grid study-future">'+part('What I would improve next',d.next)+part('My role & attribution',p.roleNote)+'</div></section>';
+ const phases=p.kind==='creative'?['Brief','Design','Review','Design handoff']:['Brief','Design & implementation','Review & refinement','Delivery'];
+ const text=[d.challenge,d.approach,d.validation,d.outcome];
+ const timeline='<section class="project-journey" aria-label="Project journey"><h3>Project journey</h3><ol class="story-timeline">'+phases.map((phase,i)=>'<li class="story-step"><div class="story-phase"><span>'+esc(phase)+'</span></div><div class="story-content"><h4>'+esc(d.timelineTitles?.[i]||phase)+'</h4><p>'+esc(text[i])+'</p></div></li>').join('')+'</ol></section>';
+ return '<section id="case-study" class="case-story" aria-label="Case study"><div class="study-heading"><div><span class="kicker">Case study</span><h2>'+esc(d.storyTitle||'From challenge to delivery.')+'</h2></div><div class="study-tools"><h3>Focus & capabilities</h3>'+chips(d.tools)+'</div></div>'+timeline+'<div class="case-details study-decisions"><h2>Key design decisions</h2><div class="decisions">'+decisions+'</div></div>'+(d.engagement?'<aside class="engagement-note"><h3>Working within the original scope</h3><p>'+esc(d.engagement)+'</p></aside>':'')+'<div class="study-grid study-future">'+part('What I would improve next',d.next)+part('My role & attribution',p.roleNote)+'</div></section>';
+}
+function wireStory(){
+ storyObserver?.disconnect();storyObserver=null;
+ if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ storyObserver=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){entry.target.classList.add('story-in-view');storyObserver?.unobserve(entry.target)}}},{threshold:0.18});
+ root.querySelectorAll('.story-step').forEach(el=>storyObserver.observe(el));
 }
 function showCase(p){
  disposeWebsite?.();disposeWebsite=null;
@@ -199,6 +215,7 @@ function showCase(p){
  document.title=p.name+' — '+profile.name;
  root.querySelector('#read-study').addEventListener('click',()=>root.querySelector('#case-study').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'}));
  wireWebsiteMode(p);
+ wireStory();
  window.scrollTo({top:0,behavior:'instant'});
 }
 function route(){
