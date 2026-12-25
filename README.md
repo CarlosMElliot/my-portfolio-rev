@@ -4,7 +4,7 @@
 
 > Design with purpose. Build with care.
 
-**Development journal:** December 24–25, 2026 (Managua / UTC−06:00). **Current hosted checkpoint:** v35, December 25, 2026. **Status:** active work in progress, not final release.
+**Development journal:** December 24–25, 2026 (Managua / UTC−06:00). **Current hosted checkpoint:** v36, December 25, 2026. **Status:** active work in progress, not final release.
 
 [View the owner-private hosted portfolio](https://carlos-mercado-portfolio.tiledcrane512.chatgpt.site) · [Public-safe version archive](https://github.com/CarlosMElliot/my-portfolio-rev/tree/archive/portfolio-source-v01-v35) · [UX case study for this portfolio](docs/portfolio-history/PORTFOLIO-UX.md) · [Implementation handbook](docs/portfolio-history/IMPLEMENTATION.md) · [Feedback & decision ledger](docs/portfolio-history/FEEDBACK.md) · [Project design system index](docs/portfolio-history/PROJECT-SYSTEMS.md)
 
@@ -16,9 +16,9 @@ This README is a living engineering and design record. It documents what was ask
 
 ### Evidence and privacy
 
-- The 35-version timeline below is anchored to **actual source Git commits** and matching archived deployment outputs. Commit timestamps are from local Git history, shown in UTC−06:00. Git's generic historical commit subject was “Update Site source”; the readable titles below are retrospective descriptions of the diffs.
+- The initial 35-version timeline below is anchored to **actual source Git commits** and matching archived deployment outputs. Commit timestamps are from local Git history, shown in UTC−06:00. Git's generic historical commit subject was “Update Site source”; the readable titles below are retrospective descriptions of the diffs.
 - Feedback notes are a normalized reconstruction of the available project conversation and implemented changes. Earlier full assistant replies and some exact historical design evidence are not available as verbatim transcripts. Do not mistake paraphrased discussion, inferred rationale, or proposed personas for an independently recorded transcript or validated research. No fabricated timestamps or conversion outcomes.
-- The initial public GitHub repository contained early v2 material. This documentation update keeps that branch's existing website files intact. The owner-private hosted site is the actual v35 experience. The separate `archive/portfolio-source-v01-v35` branch contains chronological public-safe source snapshots, **not original Git SHA-identical mirrors**. The historical source SHA and new archive SHA are mapped in the release index.
+- The initial public GitHub repository contained early v2 material. This documentation update keeps that branch's existing website files intact. The owner-private hosted site was v35 at the initial documentation milestone; it is now v36. The separate `archive/portfolio-source-v01-v35` branch contains chronological public-safe source snapshots, **not original Git SHA-identical mirrors**. The historical source SHA and new archive SHA are mapped in the release index.
 - The full original 35-commit Git history (including superseded raw captures and image assets) was verified and preserved privately in `Nexotrazo_Private_Source_History_v01-v35.zip`. It is not published to this public repository. Ask Carlos for access to the private recovery bundle rather than redistributing client material. No NDA-restricted work, unredacted client exports, private contact data, or live contact/test submissions are included in the public archive.
 - v1–v35 were site source checkpoints, not formal semantic releases. Historical external forms and original customer sites are intentionally not presumed to function or remain safe to use.
 
@@ -28,7 +28,7 @@ This README is a living engineering and design record. It documents what was ask
 
 The home experience is an original editorial portfolio with a dark field, lime identity, large typography, and a layered project scene. It remains a cohesive scrolling landing page. Project categories are Corporate (default), Lifestyle, Services, and Creative; visitors can choose a card, examine the design locally, read the challenge and response, and optionally expand the deeper evidence. The portfolio's own motion is separate from the historical websites' captured visual content.
 
-### Current surface at v35
+### Current surface at v36
 
 | Layer | Outcome |
 |---|---|
@@ -371,6 +371,14 @@ Add a short original CSS/SVG logo introduction: two mark shapes assemble, wordma
 Restore interactive hero stack after responsive CSS overrode hover transforms. Separate continuous translation/rotation from responsive placement; pointer tilt, fan and focus, pause/resume, visibility-aware animation. Check links and preserve layout. No original client site animations were re-enabled by this change.
 
 
+## Continuing development — v36
+
+**v36 · Hero-only homepage previews — December 25, 2026, 14:09:31 (UTC−06:00).** User noticed strips of the next website section at the bottom of stacked hero cards and Selected Work thumbnails. Measured hero boundary pixels for ten website/concept previews; added a proportional, overflow-hidden CSS crop that keeps full-width source content, navigation and calls to action. No bitmap edits, case-study capture changes, contact changes or motion redesign. Desktop browser preview verified all four category filters and crop geometry; published privately. Compact-device visual QA remains pending.
+
+- Original hosted source: `a26b44122d9aa38f132e7b06b2a0df25f51b59b8`.
+- [Public-safe v36 source checkpoint](https://github.com/CarlosMElliot/my-portfolio-rev/commit/e25d208d493a941097a1f3aca80911513444f957) · [Continuing archive branch](https://github.com/CarlosMElliot/my-portfolio-rev/tree/archive/portfolio-source-current).
+- The previous v01–v35 archive branch and original v01–v35 private recovery bundle are unchanged.
+
 ## Lessons, bugs and rollbacks worth remembering
 
 | Finding | Why it mattered | Decision / lesson |
@@ -424,7 +432,7 @@ The portfolio is static and avoids server-side forms, account systems and data s
 |---|---|
 | [SECURITY.md](SECURITY.md) | Reporting policy and responsible handling |
 | [SECURITY-AUDIT.md](docs/portfolio-history/SECURITY-AUDIT.md) | Threat model, current safeguards, findings, proposed controls and security release checklist |
-| [VERSIONS.md](docs/portfolio-history/VERSIONS.md) | All 35 source SHA / archive SHA pairs, timestamp, observed file changes, rollback and version rationale |
+| [VERSIONS.md](docs/portfolio-history/VERSIONS.md) | All 36 source SHA / archive SHA pairs, timestamp, observed file changes, rollback and version rationale |
 | [version-index.json](docs/portfolio-history/version-index.json) | Machine-readable version mapping |
 | [FEEDBACK.md](docs/portfolio-history/FEEDBACK.md) | Chronological development conversation, feedback, decisions, accepted/rejected suggestions and unresolved questions |
 | [PORTFOLIO-UX.md](docs/portfolio-history/PORTFOLIO-UX.md) | The portfolio's own UX case study, personas, journeys, hypotheses and validation plan |
@@ -523,4 +531,6 @@ Below is the ordered feedback record for the available project conversation. Thi
 | 78 | When loading, animate logo with motion graphics. | v34 original mark assembles in center, wordmark reveals and dissolves, about 1.6 seconds. Built-in reduced-motion skip and timeout prevent obstruction. Verified normal load, removal and ready hero. |
 | 79 | Why isn't hero project card animated? Screenshot of three previews. | v35 responsive CSS overrode earlier hover transforms; restore hover fan/tilt, independent float, small pause control. Verified animation states and direct visual click; no client interactions changed. |
 | 80 | Document this entire design process in README, timeline, all comments/version mistakes/rollbacks, personas/ideation/journey, wireframes images, code syntax, step-by-step, palette/type/responsive and archive versions to GitHub. | Current documentation milestone. 35 exact original commits recovered; 35 public-safe archived source snapshots, private complete recovery bundle, four portfolio-specific wireframes and detailed technical/UX documentation. Keep updating after v35. |
+| 81 | How about the security aspect? | Security source and privacy audit documented separately from deployment; limitations and proposed hardening recorded. No site change made. |
+| 82 | Hero stack and Built for real businesses preview frames show unwanted lines of the next section; show the hero artwork only. | v36 measured responsive crop windows in the two homepage surfaces. Original source screenshots remain intact. Tested desktop gallery filters, privately deployed, archived two source changes. |
 

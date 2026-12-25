@@ -2,7 +2,7 @@
 
 [Back to README](../../README.md) · [Archive branch](https://github.com/CarlosMElliot/my-portfolio-rev/tree/archive/portfolio-source-v01-v35) · [Feedback ledger](FEEDBACK.md) · [Machine-readable index](version-index.json)
 
-This is the complete 35-checkpoint source ledger dated December 24–25, 2026. The original commit IDs and timestamps are from the verified private Git bundle. The public archive was replayed in chronological order on top of the early public repository, preserving portfolio-authored text source and approved vector identity assets while withholding private or client-owned files. Archive IDs are therefore different from the original IDs. Readable titles and interpretation were written retrospectively; they are not the original generic Git subjects. A changed-file count does not prove deployment, production conversion or approval.
+This begins with the complete 35-checkpoint historical source ledger dated December 24–25, 2026. The original commit IDs and timestamps are from the verified private Git bundle. The public archive was replayed in chronological order on top of the early public repository, preserving portfolio-authored text source and approved vector identity assets while withholding private or client-owned files. Archive IDs are therefore different from the original IDs. Readable titles and interpretation were written retrospectively; they are not the original generic Git subjects. A changed-file count does not prove deployment, production conversion or approval.
 
 ## Version map
 
@@ -614,3 +614,17 @@ Restore interactive hero stack after responsive CSS overrode hover transforms. S
   - `M dist/js/app.js`
 - Withheld changed files by classification: none recorded.
 
+
+## Continuing development
+
+### v36 — Hero-only homepage previews
+
+User noticed strips of the next website section at the bottom of stacked hero cards and Selected Work thumbnails. Measured hero boundary pixels for ten website/concept previews; added a proportional, overflow-hidden CSS crop that keeps full-width source content, navigation and calls to action. No bitmap edits, case-study capture changes, contact changes or motion redesign. Desktop browser preview verified all four category filters and crop geometry; published privately. Compact-device visual QA remains pending.
+
+- Original SHA: `a26b44122d9aa38f132e7b06b2a0df25f51b59b8`
+- Archive SHA: [`e25d208d493a941097a1f3aca80911513444f957`](https://github.com/CarlosMElliot/my-portfolio-rev/commit/e25d208d493a941097a1f3aca80911513444f957)
+- Original timestamp: 2026-12-25 14:09:31 -0600
+- Original version archive size: 89,675,004 bytes
+- Observed source changes: `M dist/js/app.js`, `M dist/css/hero-responsive.css`
+- No changed or newly published client image files.
+- The continuing public-safe source branch is [archive/portfolio-source-current](https://github.com/CarlosMElliot/my-portfolio-rev/tree/archive/portfolio-source-current); the v01–v35 archive remains pinned. The private v36 source is preserved by the hosting repository, not included in the previously saved v01–v35 bundle.

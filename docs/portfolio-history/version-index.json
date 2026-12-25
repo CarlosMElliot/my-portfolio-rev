@@ -707,5 +707,21 @@
     "archive_bytes": 89675177,
     "archive_sha": "26c87901287390d1c6f86ebb56bfe3c6edf37f43",
     "archive_url": "https://github.com/CarlosMElliot/my-portfolio-rev/commit/26c87901287390d1c6f86ebb56bfe3c6edf37f43"
+  },
+  {
+    "version": 36,
+    "sha": "a26b44122d9aa38f132e7b06b2a0df25f51b59b8",
+    "timestamp": "2026-12-25 14:09:31 -0600",
+    "title": "Hero-only homepage previews",
+    "details": "User noticed strips of the next website section at the bottom of stacked hero cards and Selected Work thumbnails. Measured hero boundary pixels for ten website/concept previews; added a proportional, overflow-hidden CSS crop that keeps full-width source content, navigation and calls to action. No bitmap edits, case-study capture changes, contact changes or motion redesign. Desktop browser preview verified all four category filters and crop geometry; published privately. Compact-device visual QA remains pending.",
+    "source_files": 48,
+    "changed_source": [
+      "M dist/css/hero-responsive.css",
+      "M dist/js/app.js"
+    ],
+    "withheld_changes": {},
+    "archive_bytes": 89675004,
+    "archive_sha": "e25d208d493a941097a1f3aca80911513444f957",
+    "archive_url": "https://github.com/CarlosMElliot/my-portfolio-rev/commit/e25d208d493a941097a1f3aca80911513444f957"
   }
 ]
