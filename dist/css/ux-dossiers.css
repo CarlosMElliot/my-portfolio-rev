@@ -44,3 +44,6 @@
 @media(max-width:720px){.ux-heading{grid-template-columns:1fr;gap:12px}.ux-person-card{grid-template-columns:1fr;gap:20px}.ux-palette-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.ux-swatch-color{min-height:88px;padding:10px}.ux-swatch-label{padding:10px}.ux-dossier{margin:44px 0}}
 @media(max-width:480px){.ux-palette-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ux-journey{grid-template-columns:1fr;gap:20px}.ux-journey-step:not(:last-child):after,.ux-journey-step:nth-child(2):after{display:block;content:"↓";top:auto;bottom:-21px;right:auto;left:50%;transform:translateX(-50%)}.ux-persona-switch button{width:100%;text-align:left}.ux-person-mark{width:43px;height:43px}.ux-person-intro{gap:11px}}
 @media(prefers-reduced-motion:reduce){.ux-swatch,.ux-persona-switch button{transition:none}.ux-swatch:hover{transform:none}}
+.ux-palette-grid.ux-palette-redesign{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media(max-width:1050px){.ux-palette-grid.ux-palette-redesign{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.ux-palette-grid.ux-palette-redesign{grid-template-columns:repeat(2,minmax(0,1fr))}}

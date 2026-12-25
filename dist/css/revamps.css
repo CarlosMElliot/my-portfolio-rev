@@ -28,3 +28,17 @@
 .rv-open-full:hover{background:#f1ffac}
 @media(max-width:800px){.rv-audit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rv-full-preview iframe{height:620px}.rv-demo-label{align-items:start}}
 @media(max-width:600px){.rv-study{margin:46px 0}.rv-heading,.rv-trend,.rv-validation{grid-template-columns:1fr;gap:13px}.rv-sources{border-left:0;border-top:1px solid var(--line);padding:16px 0 0}.rv-audit-grid{grid-template-columns:1fr}.rv-preview-actions{width:100%;display:grid;grid-template-columns:1fr;gap:9px}.rv-open-full{width:100%}.rv-full-preview iframe{height:560px}.rv-browser-chrome>span:last-child{display:none}}
+
+/* Explicitly distinguish historical deliverables and independent new concepts. */
+.redesign-card-label{display:block!important;color:var(--acid)!important;font-size:13px!important;margin-top:5px}
+.redesign-scope{border:1px solid var(--line);border-left:3px solid var(--acid);background:var(--panel);border-radius:14px;padding:22px 24px;display:flex;justify-content:space-between;gap:24px;align-items:center;margin:0 0 32px}
+.redesign-scope strong{color:var(--acid);font-size:19px;letter-spacing:-.02em}
+.redesign-scope p{margin:6px 0 0;color:var(--muted);font-size:15px;line-height:1.55;max-width:72ch}
+.redesign-scope .pill{white-space:nowrap;flex:none}
+.rv-audit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rv-audit-card h4{font-size:18px;line-height:1.4}
+.rv-response,.rv-impact{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.rv-response span,.rv-impact span{display:block;color:var(--acid);font-size:13px;font-weight:700;margin-bottom:5px}
+.rv-audit-card .rv-response p,.rv-audit-card .rv-impact p{border:0;padding:0;font-size:15px;line-height:1.6}
+.rv-impact span{color:#d3d6c5}
+@media(max-width:650px){.redesign-scope{align-items:start;flex-direction:column;gap:14px;padding:18px}.rv-audit-grid{grid-template-columns:1fr}}

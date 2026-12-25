@@ -31,7 +31,7 @@
     return '<section class="wf-study" id="wireframe-study" aria-labelledby="wf-title"><div class="wf-head"><div><span class="kicker">UX design rationale</span><h3 id="wf-title">From structure to experience.</h3></div><p>Retrospective wireframes reconstructed from the original design. These are explanatory sketches, not archived pre-design artifacts.</p></div>'+
       '<div class="wf-switch" aria-label="Choose a wireframe"><button type="button" data-wf-view="entry" aria-controls="wf-panel" aria-pressed="true">Entry sketch</button><button type="button" data-wf-view="detail" aria-controls="wf-panel" aria-pressed="false">Key section sketch</button></div>'+
       '<div id="wf-panel" class="wf-panel">'+panel(p,study.entry,true)+'</div>'+
-      '<div class="wf-journey"><h4>Intended user journey</h4><ol>'+study.journey.map(s=>'<li>'+html(s)+'</li>').join('')+'</ol></div></section>';
+      '<div class="wf-journey"><h4>Intended journey of the earlier design</h4><ol>'+study.journey.map(s=>'<li>'+html(s)+'</li>').join('')+'</ol></div></section>';
   };
   window.wireWireframe = p => {
     const study=window.WIREFRAME_STUDIES[p.slug], section=document.querySelector('#wireframe-study');
