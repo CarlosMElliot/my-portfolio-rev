@@ -211,3 +211,17 @@
 .draft-card p{font-size:14px;color:#c4c9bd;margin:0 0 16px}
 .draft-status{font-size:12px;padding:4px 8px;border:1px solid #74795c;border-radius:5px;color:#d4d8aa}
 @media(prefers-reduced-motion:reduce){.story-step.story-in-view .story-content{animation:none!important}}
+
+/* Browsable original design frames — isolated from website and María showcases. */
+.design-experience{margin:0 0 50px}
+.design-heading{margin:0 0 20px}
+.design-heading h2{font-size:clamp(24px,3vw,36px);letter-spacing:-.04em;margin:0 0 8px}
+.design-heading .case-note{margin:0;max-width:75ch}
+.design-navigation{position:sticky;top:78px;z-index:5;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 0;margin-bottom:12px;background:#141614;scroll-margin-top:78px}
+.design-view-button{white-space:nowrap;min-height:42px}
+.design-view-button:focus-visible{outline:2px solid var(--acid);outline-offset:3px}
+.design-page{background:#141614}
+.design-frame{display:block;width:100%;height:auto;max-width:none;object-fit:contain;image-rendering:auto}
+.design-component-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.design-component-grid .design-frame{border:1px solid var(--line);border-radius:12px;background:#fff;max-height:580px;object-fit:contain;padding:12px;box-sizing:border-box}
+@media(max-width:700px){.design-navigation{top:64px;scroll-margin-top:64px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;overscroll-behavior-inline:contain;padding:10px 3px}.design-component-grid{grid-template-columns:minmax(0,1fr);gap:12px}.design-component-grid .design-frame{max-height:500px}}

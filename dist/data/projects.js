@@ -927,5 +927,530 @@ window.PORTFOLIO_PROJECTS = [
         "summary": true
       }
     ]
+  },
+  {
+    "slug": "maryland-dtf",
+    "name": "Maryland DTF",
+    "type": "E-commerce & print services",
+    "category": "Creative",
+    "featured": false,
+    "color": "#ec168e",
+    "tag": "Freelance redesign · Figma",
+    "headline": "Making custom printing easier to understand, explore and order.",
+    "context": "A print-service storefront concept focused on the choice between building and uploading custom artwork.",
+    "decisions": [
+      "Put the two main ordering paths side by side in the hero: create a gang sheet or upload a prepared design.",
+      "Retain the print brand’s cyan, magenta and yellow accents while giving photography and typography more breathing room.",
+      "Group services, product examples, print advantages and FAQs into distinct sections so visitors can find the next step."
+    ],
+    "mobile": false,
+    "roleNote": "Freelance redesign contribution in Figma. The compact storefront is included as a design reference, not a claim of original authorship. No production checkout, integrations or business outcomes are claimed.",
+    "kind": "creative",
+    "designViews": [
+      {
+        "id": "expanded",
+        "label": "Expanded redesign",
+        "kind": "page",
+        "frames": [
+          {
+            "file": "expanded-02-00.webp",
+            "width": 1920,
+            "height": 2100,
+            "alt": "Maryland DTF expanded redesign"
+          },
+          {
+            "file": "expanded-02-01.webp",
+            "width": 1920,
+            "height": 2100,
+            "alt": "Maryland DTF expanded redesign — continued"
+          },
+          {
+            "file": "expanded-02-02.webp",
+            "width": 1920,
+            "height": 2100,
+            "alt": "Maryland DTF expanded redesign — continued"
+          },
+          {
+            "file": "expanded-02-03.webp",
+            "width": 1920,
+            "height": 2100,
+            "alt": "Maryland DTF expanded redesign — continued"
+          },
+          {
+            "file": "expanded-02-04.webp",
+            "width": 1920,
+            "height": 2100,
+            "alt": "Maryland DTF expanded redesign — continued"
+          },
+          {
+            "file": "expanded-02-05.webp",
+            "width": 1920,
+            "height": 2100,
+            "alt": "Maryland DTF expanded redesign — continued"
+          },
+          {
+            "file": "expanded-02-06.webp",
+            "width": 1920,
+            "height": 2100,
+            "alt": "Maryland DTF expanded redesign — continued"
+          },
+          {
+            "file": "expanded-02-07.webp",
+            "width": 1920,
+            "height": 2100,
+            "alt": "Maryland DTF expanded redesign — continued"
+          },
+          {
+            "file": "expanded-02-08.webp",
+            "width": 1920,
+            "height": 1293,
+            "alt": "Maryland DTF expanded redesign — continued"
+          }
+        ]
+      },
+      {
+        "id": "compact",
+        "label": "Compact storefront",
+        "kind": "page",
+        "frames": [
+          {
+            "file": "compact-01-00.webp",
+            "width": 1920,
+            "height": 2100,
+            "alt": "Maryland DTF compact storefront layout"
+          },
+          {
+            "file": "compact-01-01.webp",
+            "width": 1920,
+            "height": 2100,
+            "alt": "Maryland DTF compact storefront layout — continued"
+          },
+          {
+            "file": "compact-01-02.webp",
+            "width": 1920,
+            "height": 2100,
+            "alt": "Maryland DTF compact storefront layout — continued"
+          },
+          {
+            "file": "compact-01-03.webp",
+            "width": 1920,
+            "height": 912,
+            "alt": "Maryland DTF compact storefront layout — continued"
+          }
+        ]
+      }
+    ],
+    "previewNote": "Original Figma storefront frames, presented as static designs. Pricing, reviews and offers visible in the mockups are design content, not verified results or active checkout links.",
+    "caseStudy": {
+      "role": "Freelance UI/UX redesign",
+      "scope": "E-commerce storefront concept",
+      "tools": [
+        "Figma",
+        "Information architecture",
+        "E-commerce UI",
+        "Conversion-focused design"
+      ],
+      "storyTitle": "Making the ordering journey feel less complicated.",
+      "timelineTitles": [
+        "Understand the two main ordering paths",
+        "Let the print product tell the story",
+        "Compare the visual approaches",
+        "Present the redesign concept"
+      ],
+      "challenge": "Custom printing is a fairly technical purchase. I wanted to make it clear that visitors could either build their own gang sheet or upload artwork they already had. With several print methods and rush-order options, the experience needed a hierarchy that helped people make decisions without sending them through a maze of services.",
+      "approach": "I explored a more editorial storefront layout with a full-width product hero, prominent ordering actions, an easier-to-scan navigation and stronger use of photography. The brand colors remain recognizable, but they are used to guide the eye instead of dominating every section.",
+      "validation": "The export contains two full-length layouts. Comparing them reveals a different hierarchy: the compact storefront lists printing options early, while the expanded direction builds a more guided story around the service, its benefits and ordering paths. The distinction can be explored directly in the design presentation.",
+      "outcome": "The Figma file captures both visual directions and an extended redesign proposal. My contribution is the redesign and interface thinking; the export does not establish that I implemented a storefront, integrated checkout or measured conversions.",
+      "next": "I would shorten the expanded landing page, validate the mobile ordering flow and test whether visitors can identify the difference between creating and uploading a gang sheet. I would also check promotional copy, pricing and testimonials against client-approved content."
+    },
+    "technologies": [
+      {
+        "id": "figma",
+        "name": "Figma",
+        "mark": "FIG",
+        "role": "Design & prototyping",
+        "description": "Storefront layout exploration, visual hierarchy and user-flow design.",
+        "accent": "#b8a2ff",
+        "summary": true
+      }
+    ]
+  },
+  {
+    "slug": "sedra-landing",
+    "name": "Sedra — Developer portfolio",
+    "type": "Personal branding & digital design",
+    "category": "Creative",
+    "featured": false,
+    "color": "#7a9ee4",
+    "tag": "Freelance landing design · Figma",
+    "headline": "A developer’s portfolio with a personality of its own.",
+    "context": "A personal portfolio concept for Yara Alharbi that blends a technical identity with illustrated character-driven direction.",
+    "decisions": [
+      "Use a dark technical palette, illustrated avatars and a connected storyline to make a developer portfolio visually memorable.",
+      "Make the primary hiring action clear in the introduction, then bring readers through personality, skills and a GitHub call to action.",
+      "Create component variants for buttons, social links, labels and skill cards so the visual system can be extended."
+    ],
+    "mobile": false,
+    "roleNote": "Freelance design contribution. The portfolio identity, qualifications and experience shown belong to Yara Alharbi. Illustrations are shown as part of the supplied design; their original authorship is not claimed.",
+    "kind": "creative",
+    "designViews": [
+      {
+        "id": "landing",
+        "label": "Landing page",
+        "kind": "page",
+        "frames": [
+          {
+            "file": "landing-01-00.webp",
+            "width": 1920,
+            "height": 2100,
+            "alt": "Sedra — Yara Alharbi developer portfolio landing page"
+          },
+          {
+            "file": "landing-01-01.webp",
+            "width": 1920,
+            "height": 2100,
+            "alt": "Sedra — Yara Alharbi developer portfolio landing page — continued"
+          },
+          {
+            "file": "landing-01-02.webp",
+            "width": 1920,
+            "height": 1281,
+            "alt": "Sedra — Yara Alharbi developer portfolio landing page — continued"
+          }
+        ]
+      },
+      {
+        "id": "components",
+        "label": "Component studies",
+        "kind": "grid",
+        "frames": [
+          {
+            "file": "components-07-00.webp",
+            "width": 1440,
+            "height": 997,
+            "alt": "Avatar composition"
+          },
+          {
+            "file": "components-08-00.webp",
+            "width": 1440,
+            "height": 590,
+            "alt": "Technology icon library"
+          },
+          {
+            "file": "components-09-00.webp",
+            "width": 578,
+            "height": 926,
+            "alt": "Skill-card variants"
+          },
+          {
+            "file": "components-15-00.webp",
+            "width": 898,
+            "height": 682,
+            "alt": "Primary call-to-action variants"
+          },
+          {
+            "file": "components-17-00.webp",
+            "width": 552,
+            "height": 602,
+            "alt": "Social icon treatments"
+          },
+          {
+            "file": "components-20-00.webp",
+            "width": 898,
+            "height": 682,
+            "alt": "Secondary button variants"
+          },
+          {
+            "file": "components-16-00.webp",
+            "width": 1168,
+            "height": 398,
+            "alt": "Role typography"
+          },
+          {
+            "file": "components-23-00.webp",
+            "width": 1168,
+            "height": 398,
+            "alt": "Personality label"
+          },
+          {
+            "file": "components-24-00.webp",
+            "width": 1168,
+            "height": 398,
+            "alt": "Value label"
+          },
+          {
+            "file": "components-25-00.webp",
+            "width": 1168,
+            "height": 398,
+            "alt": "Adaptability label"
+          }
+        ]
+      }
+    ],
+    "previewNote": "Original Figma landing page and selected component studies. The developer’s profile and skills are hers, not mine. These are static design frames.",
+    "caseStudy": {
+      "role": "Freelance landing-page and component design",
+      "scope": "Personal portfolio concept",
+      "tools": [
+        "Figma",
+        "Personal branding",
+        "Visual storytelling",
+        "Component variants"
+      ],
+      "storyTitle": "Give technical experience a recognizable personality.",
+      "timelineTitles": [
+        "Define the identity behind the portfolio",
+        "Connect the visual story",
+        "Explore reusable UI components",
+        "Prepare the landing-page concept"
+      ],
+      "challenge": "A developer portfolio needs more than a list of programming languages. I wanted to create a landing page that could communicate technical capability and individual personality together, with a clear path for someone interested in hiring the developer.",
+      "approach": "The design uses a dark background, a geometric dot pattern and illustrated characters as recurring visual anchors. A connected path carries the viewer from the introduction through personal qualities, a skills overview and a GitHub invitation. The idea was to let the visual narrative support the professional message.",
+      "validation": "Alongside the full landing page, the original Figma export includes icon treatments, avatar compositions, button variants and skill-card explorations. These show the design thinking at component level, rather than only the finished page.",
+      "outcome": "The concept presents an individual developer brand and a reusable set of UI treatments. This is design work, not a claim that I built the developer’s website or possess the qualifications shown on her page.",
+      "next": "I would improve readability at smaller sizes, replace subjective percentage bars with evidence-based skill examples, check contrast and verify the portfolio and illustrated assets are approved for the intended audience."
+    },
+    "technologies": [
+      {
+        "id": "figma",
+        "name": "Figma",
+        "mark": "FIG",
+        "role": "Design & prototyping",
+        "description": "Personal-brand design, landing-page composition and UI component exploration.",
+        "accent": "#b8a2ff",
+        "summary": true
+      }
+    ]
+  },
+  {
+    "slug": "sadint",
+    "name": "SADINT — Redesign concept",
+    "type": "Corporate & logistics",
+    "category": "Creative",
+    "featured": false,
+    "color": "#2697da",
+    "tag": "Collaborative redesign · Figma",
+    "headline": "Making a complicated customs-service journey easier to navigate.",
+    "context": "A collaborative corporate redesign concept for a customs and international trade service business, with distinct service, document and quotation journeys.",
+    "decisions": [
+      "Separate the service catalog from document requirements so customers can understand the process and prepare information.",
+      "Use logistics photography, blue accents and consistent cards to give the corporate experience a coherent visual language.",
+      "Create dedicated quotation and contact screens, along with reusable button and navigation states, to support a clearer inquiry journey."
+    ],
+    "mobile": false,
+    "roleNote": "My contribution was to a collaborative redesign concept only. The original footer credits Daniel Francisco Mercado as developer; that attribution has been preserved. I do not claim to have programmed the underlying site.",
+    "kind": "creative",
+    "designViews": [
+      {
+        "id": "home",
+        "label": "Home",
+        "kind": "page",
+        "frames": [
+          {
+            "file": "home-15-00.webp",
+            "width": 1920,
+            "height": 2100,
+            "alt": "SADINT home concept"
+          },
+          {
+            "file": "home-15-01.webp",
+            "width": 1920,
+            "height": 2100,
+            "alt": "SADINT home concept — continued"
+          },
+          {
+            "file": "home-15-02.webp",
+            "width": 1920,
+            "height": 97,
+            "alt": "SADINT home concept — continued"
+          }
+        ]
+      },
+      {
+        "id": "about",
+        "label": "About",
+        "kind": "page",
+        "frames": [
+          {
+            "file": "about-16-00.webp",
+            "width": 1920,
+            "height": 2100,
+            "alt": "SADINT about page concept"
+          },
+          {
+            "file": "about-16-01.webp",
+            "width": 1920,
+            "height": 1609,
+            "alt": "SADINT about page concept — continued"
+          }
+        ]
+      },
+      {
+        "id": "services",
+        "label": "Services",
+        "kind": "page",
+        "frames": [
+          {
+            "file": "services-17-00.webp",
+            "width": 1920,
+            "height": 2100,
+            "alt": "SADINT services concept"
+          },
+          {
+            "file": "services-17-01.webp",
+            "width": 1920,
+            "height": 1610,
+            "alt": "SADINT services concept — continued"
+          }
+        ]
+      },
+      {
+        "id": "documents",
+        "label": "Documents",
+        "kind": "page",
+        "frames": [
+          {
+            "file": "documents-18-00.webp",
+            "width": 1920,
+            "height": 2100,
+            "alt": "SADINT required documents concept"
+          },
+          {
+            "file": "documents-18-01.webp",
+            "width": 1920,
+            "height": 1777,
+            "alt": "SADINT required documents concept — continued"
+          }
+        ]
+      },
+      {
+        "id": "testimonials",
+        "label": "Testimonials",
+        "kind": "page",
+        "frames": [
+          {
+            "file": "testimonials-19-00.webp",
+            "width": 1920,
+            "height": 2100,
+            "alt": "SADINT testimonials concept"
+          },
+          {
+            "file": "testimonials-19-01.webp",
+            "width": 1920,
+            "height": 1494,
+            "alt": "SADINT testimonials concept — continued"
+          }
+        ]
+      },
+      {
+        "id": "quote",
+        "label": "Quotation",
+        "kind": "page",
+        "frames": [
+          {
+            "file": "quote-20-00.webp",
+            "width": 1920,
+            "height": 2100,
+            "alt": "SADINT quotation concept"
+          },
+          {
+            "file": "quote-20-01.webp",
+            "width": 1920,
+            "height": 312,
+            "alt": "SADINT quotation concept — continued"
+          }
+        ]
+      },
+      {
+        "id": "contact",
+        "label": "Contact",
+        "kind": "page",
+        "frames": [
+          {
+            "file": "contact-21-00.webp",
+            "width": 1920,
+            "height": 2100,
+            "alt": "SADINT contact concept"
+          },
+          {
+            "file": "contact-21-01.webp",
+            "width": 1920,
+            "height": 502,
+            "alt": "SADINT contact concept — continued"
+          }
+        ]
+      },
+      {
+        "id": "components",
+        "label": "Component studies",
+        "kind": "grid",
+        "frames": [
+          {
+            "file": "components-01-00.webp",
+            "width": 1331,
+            "height": 585,
+            "alt": "Button states"
+          },
+          {
+            "file": "components-04-00.webp",
+            "width": 660,
+            "height": 227,
+            "alt": "Detail link states"
+          },
+          {
+            "file": "components-05-00.webp",
+            "width": 1440,
+            "height": 1100,
+            "alt": "Social and messaging button variants"
+          },
+          {
+            "file": "components-13-00.webp",
+            "width": 1015,
+            "height": 339,
+            "alt": "Service text variants"
+          },
+          {
+            "file": "components-14-00.webp",
+            "width": 899,
+            "height": 583,
+            "alt": "Navigation component variants"
+          }
+        ]
+      }
+    ],
+    "previewNote": "Original Figma frames, browsable by screen. The footer credit is preserved. Prices, performance claims and testimonials in these design mockups are not verified; forms are not connected.",
+    "caseStudy": {
+      "role": "Collaborative UI redesign concept",
+      "scope": "Seven-screen corporate website concept",
+      "tools": [
+        "Figma",
+        "Information architecture",
+        "Corporate UI",
+        "Component states"
+      ],
+      "storyTitle": "Translate a complex service into a clearer digital experience.",
+      "timelineTitles": [
+        "Understand the service and its audience",
+        "Organize the customer journey",
+        "Explore screen and component consistency",
+        "Present the multi-page concept"
+      ],
+      "challenge": "Customs and international trade services involve unfamiliar terminology, documentation and different levels of service. I contributed to a redesign concept that needed to make those choices more approachable for a potential customer and offer a clear way to ask for help.",
+      "approach": "The concept organizes the experience around a home page, company overview, services, document requirements, testimonials, quotation and contact. I contributed to the redesign direction, with attention to the visual hierarchy, navigation and consistency of the customer-facing screens.",
+      "validation": "The original Figma export includes seven complete page frames as well as reusable calls to action, social icons and navigation-state studies. Looking at those designs together makes it possible to assess consistency across the entire proposed experience.",
+      "outcome": "The deliverable is a collaborative multi-page redesign concept. It shows a proposed customer journey and interface system, not verified production functionality, pricing, customer feedback or business outcomes.",
+      "next": "I would validate the document checklist and service language with the business, simplify the inquiry and quotation flow, confirm accessibility and test responsive layouts. All sample testimonials, metrics, prices and claims would need approval before production, and any watermarked stock-image placeholders would need to be replaced with properly licensed imagery."
+    },
+    "technologies": [
+      {
+        "id": "figma",
+        "name": "Figma",
+        "mark": "FIG",
+        "role": "Design & prototyping",
+        "description": "Multi-screen corporate UX/UI concept with navigation and component-state studies.",
+        "accent": "#b8a2ff",
+        "summary": true
+      }
+    ]
   }
 ];

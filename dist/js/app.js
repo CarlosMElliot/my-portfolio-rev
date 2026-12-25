@@ -6,7 +6,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const img=(p,file='cover.webp')=>'assets/projects/'+encodeURIComponent(p.slug)+'/'+file;
 const demoUrl=(p,embed=false)=>p.originalArchive?'originals/'+encodeURIComponent(p.slug)+'/index.html':'demos/index.html?project='+encodeURIComponent(p.slug)+(embed?'&embed=1':'');
 const dots='<div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>';
-const browser=p=>p.kind==='creative'?'<div class="artwork-preview"><img src="'+img(p)+'" alt="'+esc(p.name)+' design excerpt" width="3845" height="2145" loading="lazy"></div>':'<div class="browser">'+dots+'<img src="'+img(p)+'" alt="'+esc(p.name)+' website preview" width="1800" height="1170" loading="lazy"></div>';
+const browser=p=>p.kind==='creative'?'<div class="artwork-preview"><img src="'+img(p)+'" alt="'+esc(p.name)+' design excerpt" width="'+(p.designViews?1920:3845)+'" height="'+(p.designViews?1072:2145)+'" loading="lazy"></div>':'<div class="browser">'+dots+'<img src="'+img(p)+'" alt="'+esc(p.name)+' website preview" width="1800" height="1170" loading="lazy"></div>';
 const mock=(p,cl)=>'<a href="#project/'+encodeURIComponent(p.slug)+'" class="mock '+cl+'" aria-label="View '+esc(p.name)+' case study">'+dots+'<img src="'+img(p)+'" width="1800" height="1170" alt="'+esc(p.name)+' website"></a>';
 const card=p=>'<article class="project-card"><a href="#project/'+encodeURIComponent(p.slug)+'"><div class="project-visual" style="--accent:'+esc(p.color)+'">'+browser(p)+'</div><div class="card-meta"><div><h3>'+esc(p.name)+'</h3><span>'+esc(p.tag)+' · '+esc(p.type)+'</span>'+technologySummary(p)+'</div><span class="arrow" aria-hidden="true">↗</span></div></a></article>';
 let isHome=false,filter=null;
@@ -27,16 +27,11 @@ function composeEmail(){return 'https://mail.google.com/mail/?view=cm&fs=1&to='+
 function contactLinks(){return (profile.email?'<a class="pill" href="'+esc(composeEmail())+'" target="_blank" rel="noopener noreferrer">Email me ↗</a>':'')+(profile.linkedin?'<a class="pill" href="'+esc(profile.linkedin)+'" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>':'')+(profile.github?'<a class="pill" href="'+esc(profile.github)+'" target="_blank" rel="noopener noreferrer">GitHub ↗</a>':'')+(profile.resume?'<a class="pill" href="'+esc(profile.resume)+'" download>Résumé ↓</a>':'');}
 
 function filtered(){return clientProjects.filter(p=>!filter||p.category===filter)}
-function draftSection(){
- const entries=profile.creativeDrafts||[];
- return entries.length?'<section class="creative-drafts" id="creative-drafts" aria-label="Freelance design concepts awaiting preview"><div class="draft-heading"><h3>Freelance design concepts</h3><p>Original design previews pending export.</p></div><div class="draft-grid">'+entries.map(d=>'<article class="draft-card"><span class="draft-role">'+esc(d.role)+'</span><h4>'+esc(d.name)+'</h4><p>'+esc(d.type)+'</p><span class="draft-status">Preview pending</span></article>').join('')+'</div></section>':'';
-}
 function updateGrid(){
  const grid=document.querySelector('.project-grid');
  if(!grid)return;
  grid.innerHTML=filtered().map(card).join('')||'<p>No projects match this filter.</p>';
  document.querySelectorAll('.filter[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===filter)));
- const draft=document.querySelector('#creative-drafts');if(draft)draft.hidden=!!filter&&filter!=='Creative';
  const status=document.querySelector('#filter-status');if(status)status.textContent=filter?filtered().length+' '+(filtered().length===1?'project':'projects')+' · '+filter:clientProjects.length+' projects';
 }
 function contactSection(){
@@ -51,7 +46,7 @@ function home(){
  disposeWebsite?.();disposeWebsite=null;
  const top=projects.filter(p=>p.featured).slice(0,3);
  root.innerHTML='<section id="home" class="shell hero reveal"><div><div class="kicker">'+esc(profile.name)+' / '+esc(profile.location)+'</div><h1>Design with purpose.<br><em>Build with care.</em></h1><p class="hero-role">'+esc(profile.title)+'</p><p class="hero-focus">'+esc(profile.focusLine)+'</p><p>'+esc(profile.description)+'</p><div class="hero-actions"><a href="#work" class="pill">Explore selected work <span aria-hidden="true">↘</span></a><a class="text-link" href="'+esc(profile.resume)+'" download>Download résumé ↓</a></div></div><div class="hero-art" aria-label="Featured website projects"><span class="stack-label">Selected digital experiences</span><div class="orbit"></div><div class="orbit second"></div>'+top.map((p,i)=>mock(p,['one','two','three'][i])).join('')+'<span class="stack-foot">Explore a project ↗</span></div></section>'
- +'<section id="work" class="shell section"><div class="section-head"><div><div class="kicker">Selected work</div><h2>Built for real<br>businesses.</h2></div><p>Selected web experiences, visual identity projects and creative design across multiple industries.</p></div><div class="filters" role="group" aria-label="Filter projects">'+categories.map(c=>'<button type="button" class="filter" data-filter="'+esc(c)+'" aria-pressed="'+String(c===filter)+'">'+esc(c)+'</button>').join('')+'</div><p class="filter-status" id="filter-status" aria-live="polite"></p><div class="project-grid" aria-live="polite"></div>'+draftSection()+'</section>'
+ +'<section id="work" class="shell section"><div class="section-head"><div><div class="kicker">Selected work</div><h2>Built for real<br>businesses.</h2></div><p>Selected web experiences, visual identity projects and creative design across multiple industries.</p></div><div class="filters" role="group" aria-label="Filter projects">'+categories.map(c=>'<button type="button" class="filter" data-filter="'+esc(c)+'" aria-pressed="'+String(c===filter)+'">'+esc(c)+'</button>').join('')+'</div><p class="filter-status" id="filter-status" aria-live="polite"></p><div class="project-grid" aria-live="polite"></div>'+'</section>'
  +'<section id="about" class="shell section"><div class="section-head"><div><div class="kicker">About</div><h2>Design meets<br>problem-solving.</h2></div></div><div class="about-grid"><div class="about-display '+(profile.portrait?'has-portrait':'')+'">'+(profile.portrait?'<img src="'+esc(profile.portrait)+'" alt="'+esc(profile.name)+'" loading="lazy">':'')+'<div><strong>'+esc(profile.name)+'</strong><p>'+esc(profile.title)+'</p></div></div><div class="about-copy"><h3>'+esc(profile.about.heading)+'</h3>'+profile.about.paragraphs.map(p=>'<p>'+esc(p)+'</p>').join('')+'<a class="text-link" href="#disciplines">Explore my capabilities ↘</a></div></div></section>'
  +disciplineSection()+processSection()+experienceSection()
  +contactSection();
@@ -60,7 +55,29 @@ function home(){
  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){motion.classList.add('paused');button.textContent='Motion disabled';button.disabled=true;}
  button.addEventListener('click',()=>{const paused=motion.classList.toggle('paused');button.setAttribute('aria-pressed',String(paused));button.textContent=paused?'Play motion':'Pause motion';});
 }
+function designFrames(p,view){
+ const group=view.kind==='grid';
+ const frameMarkup=view.frames.map((item,i)=>'<img class="design-frame" src="'+img(p,item.file)+'" alt="'+esc(item.alt)+'" width="'+item.width+'" height="'+item.height+'" loading="'+(i===0?'eager':'lazy')+'" decoding="async">').join('');
+ return '<div class="design-view-content '+(group?'design-component-grid':'creative-canvas design-page')+'">'+frameMarkup+'</div>';
+}
+function creativeDesignExperience(p){
+ const views=p.designViews,view=views[0];
+ return '<section class="creative-experience design-experience" aria-label="'+esc(p.name)+' original design presentation"><div class="design-heading"><h2>Design preview</h2><p class="case-note">'+esc(p.previewNote)+'</p></div><div class="design-navigation" role="group" aria-label="Choose design view">'+views.map((v,i)=>'<button type="button" class="filter design-view-button" data-design-view="'+esc(v.id)+'" aria-pressed="'+String(i===0)+'" aria-controls="design-preview">'+esc(v.label)+'</button>').join('')+'</div><div id="design-preview" class="design-preview" aria-label="'+esc(view.label)+'">'+designFrames(p,view)+'</div></section>';
+}
+function wireCreativeDesign(p){
+ if(!p.designViews)return;
+ const nav=root.querySelector('.design-navigation'),panel=root.querySelector('#design-preview');
+ nav?.addEventListener('click',e=>{
+   const button=e.target.closest('[data-design-view]');if(!button||button.getAttribute('aria-pressed')==='true')return;
+   const view=p.designViews.find(v=>v.id===button.dataset.designView);if(!view)return;
+   nav.querySelectorAll('[data-design-view]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+   panel.innerHTML=designFrames(p,view);
+   panel.setAttribute('aria-label',view.label);
+   nav.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
+ });
+}
 function interactiveExperience(p){
+ if(p.designViews)return creativeDesignExperience(p);
  if(p.originalArchive){
    const captures=p.showcase||[];
    return '<section class="website-experience" aria-label="'+esc(p.name)+' original website design"><div class="website-presentation creative-canvas">'+captures.map((item,i)=>'<img class="website-capture" src="'+img(p,item.file)+'" alt="'+esc(i===0?p.name+' original website and hero design':p.name+' — continuation of the original website')+'" width="'+item.width+'" height="'+item.height+'" loading="'+(i===0?'eager':'lazy')+'" decoding="async">').join('')+'</div><div class="website-interactive" hidden></div><p class="case-note">Original website design, presented from the captured design. The animated local layout uses recovered original motion settings. No external website navigation or client submissions.</p></section>';
@@ -215,6 +232,7 @@ function showCase(p){
  document.title=p.name+' — '+profile.name;
  root.querySelector('#read-study').addEventListener('click',()=>root.querySelector('#case-study').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'}));
  wireWebsiteMode(p);
+ wireCreativeDesign(p);
  wireStory();
  window.scrollTo({top:0,behavior:'instant'});
 }

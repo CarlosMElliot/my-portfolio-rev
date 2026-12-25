@@ -114,22 +114,5 @@ window.PORTFOLIO_PROFILE = {
       "period": "2021–2023"
     }
   ],
-  "focusLine": "UX/UI · Full-Stack Development · AI Automation · Digital Strategy",
-  "creativeDrafts": [
-    {
-      "name": "Maryland DFT",
-      "type": "Website redesign",
-      "role": "Freelance design work · Figma"
-    },
-    {
-      "name": "Sedra",
-      "type": "Landing page design",
-      "role": "Freelance design work · Figma"
-    },
-    {
-      "name": "SADINT",
-      "type": "Redesign concept",
-      "role": "Collaborative redesign concept · Figma"
-    }
-  ]
+  "focusLine": "UX/UI · Full-Stack Development · AI Automation · Digital Strategy"
 };
