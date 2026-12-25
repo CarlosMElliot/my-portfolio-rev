@@ -32,18 +32,12 @@ function updateGrid(){
  document.querySelectorAll('.filter[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===filter)));
  const status=document.querySelector('#filter-status');if(status)status.textContent=filter?filtered().length+' '+(filtered().length===1?'project':'projects')+' · '+filter:clientProjects.length+' projects';
 }
-function relayEndpoint(){const url=String(profile.contactRelayUrl||'');return /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(url)?url:'';}
 function contactSection(){
- const endpoint=relayEndpoint(),ready=!!endpoint;
- return '<section id="contact" class="shell section"><div class="contact-panel contact-with-form"><div class="contact-intro"><h2>Let’s build<br>something.</h2><p>Have a project, a position or a problem to solve? I’d love to hear from you.</p><a class="contact-email" href="mailto:'+esc(profile.email)+'">'+esc(profile.email)+'</a><div class="contact-socials"><a href="'+esc(profile.linkedin)+'" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="'+esc(profile.github)+'" target="_blank" rel="noopener noreferrer">GitHub</a><a href="'+esc(profile.resume)+'" download>Résumé</a></div></div><form id="contact-form" class="contact-form" action="'+esc(endpoint)+'" method="POST" target="_blank"><div class="hp-field" aria-hidden="true"><label>Leave blank<input name="_honey" tabindex="-1" autocomplete="off"></label></div><label>Your name<input name="name" placeholder="Full name" required maxlength="100" autocomplete="name"></label><div class="form-line"><label>Email address<input name="email" type="email" placeholder="portfolio@example.invalid" maxlength="200" autocomplete="email"></label><label>Phone number<input name="phone" type="tel" placeholder="+1 234 567 890" maxlength="40" autocomplete="tel"></label></div><p class="contact-hint">Enter at least one contact method.</p><label>Your message<textarea name="message" placeholder="Tell me about your idea or opportunity…" required maxlength="1500" rows="5"></textarea></label><div class="contact-form-actions"><button class="pill" type="submit" '+(ready?'':'disabled aria-disabled="true"')+'>Send message</button><button type="button" id="copy-email" class="contact-copy">Copy email address</button></div><p class="contact-hint">'+(ready?'Your message is sent directly through Carlos’s Google mail relay. A delivery result opens in a new tab.':'Direct form delivery is temporarily unavailable. Please use the email address or copy it to contact Carlos.')+'</p><div id="contact-status" class="contact-status" role="status"></div></form></div></section>';
+ return '<section id="contact" class="shell section"><div class="contact-panel contact-direct"><div class="contact-intro"><h2>Let’s build<br>something.</h2><p>Have a project, a position or a problem to solve? I’d love to hear from you.</p><div class="contact-socials"><a href="'+esc(profile.linkedin)+'" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="'+esc(profile.github)+'" target="_blank" rel="noopener noreferrer">GitHub</a><a href="'+esc(profile.resume)+'" download>Résumé</a></div></div><div class="contact-direct-actions"><a class="contact-email" href="mailto:'+esc(profile.email)+'">'+esc(profile.email)+'</a><div class="contact-actions"><a class="pill" href="mailto:'+esc(profile.email)+'?subject='+encodeURIComponent('Portfolio inquiry')+'">Email Carlos</a><button type="button" id="copy-email" class="contact-copy">Copy email address</button></div><div id="contact-status" class="contact-status" role="status" aria-live="polite"></div></div></div></section>';
 }
 function wireContact(){
- const form=document.getElementById('contact-form'),status=document.getElementById('contact-status'),copy=document.getElementById('copy-email');
- const email=form.elements.email,phone=form.elements.phone;
- function validateContact(){const missing=!email.value.trim()&&!phone.value.trim();email.setCustomValidity(missing?'Enter your email address or a phone number.':'');return !missing;}
- email.addEventListener('input',()=>{email.setCustomValidity('')});phone.addEventListener('input',()=>{email.setCustomValidity('')});
- form.addEventListener('submit',e=>{if(!relayEndpoint()){e.preventDefault();status.textContent='Direct form delivery is not connected yet. Please email Carlos directly.';return;}if(!validateContact()){e.preventDefault();email.reportValidity();return;}status.textContent='Opening the delivery result…';});
- copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(profile.email);status.textContent='Email address copied.'}catch{status.textContent='Copy this email address manually: '+profile.email}});
+ const status=document.getElementById('contact-status'),copy=document.getElementById('copy-email');
+ copy?.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(profile.email);status.textContent='Email address copied.'}catch{status.textContent='Copy this email address manually: '+profile.email}});
 }
 function home(){
  disposeWebsite?.();disposeWebsite=null;
@@ -61,7 +55,7 @@ function home(){
 function interactiveExperience(p){
  if(p.originalArchive){
    const captures=p.showcase||[];
-   return '<section class="website-experience" aria-label="'+esc(p.name)+' original website design"><div class="website-presentation creative-canvas">'+captures.map((item,i)=>'<img class="website-capture" src="'+img(p,item.file)+'" alt="'+esc(i===0?p.name+' original website and hero design':p.name+' — continuation of the original website')+'" width="'+item.width+'" height="'+item.height+'" loading="'+(i===0?'eager':'lazy')+'" decoding="async">').join('')+'</div><div class="website-interactive" hidden></div><p class="case-note">Original website design, presented from the captured design. The local interactive layout is available without navigating to an external site.</p></section>';
+   return '<section class="website-experience" aria-label="'+esc(p.name)+' original website design"><div class="website-presentation creative-canvas">'+captures.map((item,i)=>'<img class="website-capture" src="'+img(p,item.file)+'" alt="'+esc(i===0?p.name+' original website and hero design':p.name+' — continuation of the original website')+'" width="'+item.width+'" height="'+item.height+'" loading="'+(i===0?'eager':'lazy')+'" decoding="async">').join('')+'</div><div class="website-interactive" hidden></div><p class="case-note">Original website design, presented from the captured design. The animated local layout uses recovered original motion settings. No external website navigation or client submissions.</p></section>';
  }
  if(p.kind==='creative'){
    return '<section class="creative-experience" aria-label="Full original portfolio redesign"><div class="creative-canvas">'+p.gallery.map((item,i)=>'<img class="creative-spread" src="'+img(p,item.file)+'" alt="'+esc(item.alt)+'" width="3845" height="'+(i===0?2145:2160)+'" loading="'+(i<2?'eager':'lazy')+'" decoding="async">').join('')+'</div><p class="case-note">Original freelance portfolio redesign. María’s artwork is shown in context; private contact details are withheld.</p></section>';
@@ -75,7 +69,7 @@ function mountWebsite(){
  const stage=root.querySelector('.website-canvas'),frame=root.querySelector('.website-embed');
  if(!stage||!frame)return;
  const desktopWidth=1440,desktopHeight=900;
- let doc=null,observer=null,scheduled=0,disposed=false,scale=1,fullHeight=desktopHeight;
+ let doc=null,observer=null,disposeMotion=null,scheduled=0,disposed=false,scale=1,fullHeight=desktopHeight;
  function layout(){
    if(disposed||!stage.isConnected)return;
    scale=Math.min(1,stage.clientWidth/desktopWidth);
@@ -100,7 +94,7 @@ function mountWebsite(){
    for(const sheet of doc.styleSheets){try{walk(sheet.cssRules)}catch{}}
    for(const el of doc.querySelectorAll('[style]'))freezeStyle(el.style);
    const style=doc.createElement('style');
-   style.textContent='html,body{overflow:hidden!important;min-height:0!important;height:auto!important}';
+   style.textContent='html,body{overflow:hidden!important;overscroll-behavior:auto!important;min-height:0!important;height:auto!important}';
    doc.head.appendChild(style);
  }
  function measure(){
@@ -144,13 +138,14 @@ function mountWebsite(){
      if(doc.fonts)doc.fonts.ready.then(queueMeasure);
      observer=new ResizeObserver(queueMeasure);observer.observe(doc.body);
      measure();
+     disposeMotion=window.mountPortfolioMotion?.(doc,stage,()=>scale)||null;
    }catch(e){stage.classList.add('is-unavailable');}
  }
  layout();
  frame.addEventListener('load',ready,{once:true});
  if(frame.contentDocument?.readyState==='complete'&&frame.contentDocument?.body?.children.length)ready();
  const stageObserver=new ResizeObserver(layout);stageObserver.observe(stage);
- disposeWebsite=()=>{disposed=true;cancelAnimationFrame(scheduled);stageObserver.disconnect();observer?.disconnect();};
+ disposeWebsite=()=>{disposed=true;cancelAnimationFrame(scheduled);stageObserver.disconnect();observer?.disconnect();disposeMotion?.();};
 }
 function wireWebsiteMode(p){
  const btn=root.querySelector('#interact-site'),holder=root.querySelector('.website-interactive'),visual=root.querySelector('.website-presentation');
@@ -166,12 +161,12 @@ function wireWebsiteMode(p){
      mountWebsite();
    }
    btn.setAttribute('aria-pressed',String(!isInteractive));
-   btn.textContent=isInteractive?'Interactive layout':'Original presentation';
+   btn.textContent=isInteractive?'Animated layout':'Original presentation';
  });
 }
 function caseSummary(p){
  const d=p.caseStudy;
- return '<div class="case-summary"><div><span>My contribution</span><strong>'+esc(d.role)+'</strong></div><div><span>Project scope</span><strong>'+esc(d.scope)+'</strong></div><div class="case-actions">'+(p.originalArchive?'<button type="button" id="interact-site" aria-pressed="false" class="text-link">Interactive layout</button>':'')+'<button type="button" id="read-study" class="text-link">Read case study ↓</button></div></div>';
+ return '<div class="case-summary"><div><span>My contribution</span><strong>'+esc(d.role)+'</strong></div><div><span>Project scope</span><strong>'+esc(d.scope)+'</strong></div><div class="case-actions">'+(p.originalArchive?'<button type="button" id="interact-site" aria-pressed="false" class="text-link">Animated layout</button>':'')+'<button type="button" id="read-study" class="text-link">Read case study ↓</button></div></div>';
 }
 function caseStudy(p){
  const d=p.caseStudy;
@@ -198,7 +193,7 @@ function route(){
   if(p){showCase(p);return}
  }
  if(!isHome)home();
- if(hash==='contact-sent'){document.getElementById('contact-status').textContent='A submission screen does not confirm receipt. Please contact Carlos by email if needed.';document.getElementById('contact').scrollIntoView({block:'start'});return;}
+ if(hash==='contact-sent'){document.getElementById('contact').scrollIntoView({block:'start'});return;}
  const target=document.getElementById(hash==='lab'?'work':['home','work','about','disciplines','process','experience','contact'].includes(hash)?hash:'home');
  if(target)requestAnimationFrame(()=>target.scrollIntoView({block:'start',behavior:'instant'}));
 }
