@@ -1,28 +1,28 @@
-// User-supplied tool repertoire. Icon positions refer to the supplied reference image.
+// User-supplied tool repertoire. Standalone brand assets are stored locally.
 window.PORTFOLIO_TOOL_GROUPS = [
   {
     title: 'Design & UX insights',
     tools: [
-      { name: 'Figma', use: 'Interface design & prototyping', x: 32, y: 25 },
-      { name: 'Framer', use: 'Interactive web experiences', x: 145, y: 25 },
-      { name: 'Miro', use: 'Ideation & user journeys', mark: 'miro' },
-      { name: 'Microsoft Clarity', use: 'Behavior analytics & usability insights', x: 246, y: 23 }
+      { name: 'Figma', use: 'Interface design & prototyping', icon: 'figma.svg' },
+      { name: 'Framer', use: 'Interactive web experiences', icon: 'framer.svg' },
+      { name: 'Miro', use: 'Ideation & user journeys', icon: 'miro.svg' },
+      { name: 'Microsoft Clarity', use: 'Behavior analytics & usability insights', icon: 'microsoft-clarity.png' }
     ]
   },
   {
     title: 'AI-assisted workflows',
     tools: [
-      { name: 'Microsoft Copilot', use: 'AI-assisted productivity', x: 361, y: 24 },
-      { name: 'Claude Code', use: 'AI-assisted development', x: 476, y: 24 },
-      { name: 'Claude Cowork', use: 'Collaborative AI workflows', x: 583, y: 24 }
+      { name: 'Microsoft Copilot', use: 'AI-assisted productivity', icon: 'microsoft-copilot.svg' },
+      { name: 'Claude Code', use: 'AI-assisted development', icon: 'claude.svg' },
+      { name: 'Claude Cowork', use: 'Collaborative AI workflows', icon: 'claude.svg' }
     ]
   },
   {
     title: 'Collaboration & delivery',
     tools: [
-      { name: 'Notion', use: 'Knowledge & documentation', x: 698, y: 24 },
-      { name: 'ClickUp', use: 'Planning & task management', x: 816, y: 24 },
-      { name: 'Jira', use: 'Issue tracking & development delivery', x: 936, y: 25 }
+      { name: 'Notion', use: 'Knowledge & documentation', icon: 'notion.svg' },
+      { name: 'ClickUp', use: 'Planning & task management', icon: 'clickup.svg' },
+      { name: 'Jira', use: 'Issue tracking & development delivery', icon: 'jira.svg' }
     ]
   }
 ];

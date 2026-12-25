@@ -9,7 +9,7 @@ const dots='<div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>';
 const browser=p=>p.kind==='creative'?'<div class="artwork-preview"><img src="'+img(p)+'" alt="'+esc(p.name)+' design excerpt" width="'+(p.designViews?1920:3845)+'" height="'+(p.designViews?1072:2145)+'" loading="lazy"></div>':'<div class="browser">'+dots+'<img src="'+img(p)+'" alt="'+esc(p.name)+' website preview" width="1800" height="1170" loading="lazy"></div>';
 const mock=(p,cl)=>'<a href="#project/'+encodeURIComponent(p.slug)+'" class="mock '+cl+'" aria-label="View '+esc(p.name)+' case study">'+dots+'<img src="'+img(p)+'" width="1800" height="1170" alt="'+esc(p.name)+' website"></a>';
 const card=p=>'<article class="project-card"><a href="#project/'+encodeURIComponent(p.slug)+'"><div class="project-visual" style="--accent:'+esc(p.color)+'">'+browser(p)+'</div><div class="card-meta"><div><h3>'+esc(p.name)+'</h3><span>'+esc(p.tag)+' · '+esc(p.type)+'</span>'+technologySummary(p)+'</div><span class="arrow" aria-hidden="true">↗</span></div></a></article>';
-let isHome=false,filter=null;
+let isHome=false,filter='Corporate';
 const clientProjects=projects;
 const projectAliases={'detailing-lab':'3d-kingdom-services','tree-care-lab':'aaa-tree-service'};
 const categories=[...new Set(clientProjects.map(p=>p.category))];
@@ -20,7 +20,7 @@ function disciplineSection(){
 function toolkitSection(){
  const groups=window.PORTFOLIO_TOOL_GROUPS||[];
  if(!groups.length)return '';
- const icon=t=>t.mark==='miro'?'<span class="toolkit-icon miro" aria-hidden="true">miro</span>':'<span class="toolkit-icon sprite" aria-hidden="true" style="--sprite-x:'+(-t.x*.7).toFixed(1)+'px;--sprite-y:'+(-t.y*.7).toFixed(1)+'px"></span>';
+ const icon=t=>'<span class="toolkit-icon" aria-hidden="true"><img src="assets/tools/'+esc(t.icon)+'" alt="" width="40" height="40" loading="lazy" decoding="async"></span>';
  return '<section id="tools" class="shell section toolkit-section" aria-labelledby="tools-title"><div class="section-head"><div><div class="kicker">My toolkit</div><h2 id="tools-title">Tools I work with.</h2></div><p>From early ideas and user insights to production, AI-assisted workflows and project delivery.</p></div><div class="toolkit-groups">'+groups.map(g=>'<article class="toolkit-group"><h3>'+esc(g.title)+'</h3><ul class="toolkit-items">'+g.tools.map(t=>'<li class="toolkit-item">'+icon(t)+'<span class="toolkit-text"><strong>'+esc(t.name)+'</strong><small>'+esc(t.use)+'</small></span></li>').join('')+'</ul></article>').join('')+'</div></section>';
 }
 function processSection(){
@@ -256,5 +256,5 @@ function route(){
  const target=document.getElementById(hash==='lab'?'work':['home','work','about','disciplines','tools','process','experience','contact'].includes(hash)?hash:'home');
  if(target)requestAnimationFrame(()=>target.scrollIntoView({block:'start',behavior:'instant'}));
 }
-root.addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(b){filter=filter===b.dataset.filter?null:b.dataset.filter;updateGrid()}});
+root.addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(b){filter=b.dataset.filter;updateGrid()}});
 window.addEventListener('hashchange',route);route();

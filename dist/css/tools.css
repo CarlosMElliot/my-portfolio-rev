@@ -8,9 +8,8 @@
 .toolkit-item{display:flex;align-items:center;gap:13px;padding:12px 0;border-top:1px solid #ffffff11;min-width:0;transition:transform .25s var(--ease)}
 .toolkit-item:hover{transform:translateX(3px)}
 .toolkit-item:hover .toolkit-icon{box-shadow:0 0 0 1px var(--acid),0 0 22px #e3ff791d;transform:translateY(-2px)}
-.toolkit-icon{width:56px;height:56px;flex:0 0 56px;border-radius:10px;display:grid;place-items:center;overflow:hidden;background-color:#111;box-shadow:0 0 0 1px #ffffff12;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
-.toolkit-icon.sprite{background-image:url('../assets/tools/tool-icons-reference.webp');background-repeat:no-repeat;background-size:725.9px 130.2px;background-position:var(--sprite-x) var(--sprite-y)}
-.toolkit-icon.miro{background:#ffd52a;color:#171a24;font-size:23px;font-weight:900;letter-spacing:-.1em;line-height:1}
+.toolkit-icon{width:56px;height:56px;flex:0 0 56px;border-radius:10px;display:grid;place-items:center;overflow:hidden;background-color:#f7f7f2;box-shadow:0 0 0 1px #ffffff12;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.toolkit-icon img{width:38px;height:38px;max-width:100%;object-fit:contain;display:block}
 .toolkit-text{display:grid;min-width:0;gap:4px}
 .toolkit-text strong{font-size:16px;line-height:1.25;letter-spacing:-.02em}
 .toolkit-text small{font-size:13px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
