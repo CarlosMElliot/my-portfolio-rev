@@ -414,10 +414,16 @@ Restore interactive hero stack after responsive CSS overrode hover transforms. S
 - **Maintenance discipline:** retain no credentials in source; keep NDA assets and raw client exports private; public archive branches are read-only reference by convention, new work should be committed on feature branches. Use tagged checkpoints or a branch per milestone; never rewrite shared history solely to “clean up” failed experiments.
 - **What remains uncertain:** no complete verbatim prior assistant transcript; no independent evidence of recruiter performance or conversion uplift; original platform animations and actual lead delivery are not claimed; not all historical visuals are licensed for public redistribution. These are explicit limitations, not hidden defects.
 
+## Security and privacy
+
+The portfolio is static and avoids server-side forms, account systems and data storage at v35. Security still matters for client asset protection, public Git history, browser rendering, isolated previews and hosting policies. The [security audit and hardening roadmap](docs/portfolio-history/SECURITY-AUDIT.md) records existing safeguards, pending controls and verification limits. Use the [security reporting policy](SECURITY.md) for concerns; do not disclose private information publicly.
+
 ## Documentation map
 
 | File | Purpose |
 |---|---|
+| [SECURITY.md](SECURITY.md) | Reporting policy and responsible handling |
+| [SECURITY-AUDIT.md](docs/portfolio-history/SECURITY-AUDIT.md) | Threat model, current safeguards, findings, proposed controls and security release checklist |
 | [VERSIONS.md](docs/portfolio-history/VERSIONS.md) | All 35 source SHA / archive SHA pairs, timestamp, observed file changes, rollback and version rationale |
 | [version-index.json](docs/portfolio-history/version-index.json) | Machine-readable version mapping |
 | [FEEDBACK.md](docs/portfolio-history/FEEDBACK.md) | Chronological development conversation, feedback, decisions, accepted/rejected suggestions and unresolved questions |
