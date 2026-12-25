@@ -157,3 +157,21 @@
 .contact-panel.contact-direct{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:clamp(24px,5vw,80px);padding:clamp(25px,4.5vw,60px)}.contact-direct-actions{align-self:center;display:flex;flex-direction:column;gap:14px;min-width:0}.contact-direct-actions .contact-email{font-size:clamp(15px,1.8vw,22px);line-height:1.35;margin-top:0}.contact-actions{display:flex;align-items:center;flex-wrap:wrap;gap:18px}.contact-direct .contact-copy{color:#18200d;font-weight:700;font-size:14px}.contact-direct .contact-status{color:#18200d;font-size:13px;min-height:1.3em;margin:0}.contact-direct .contact-status:empty{min-height:0}.contact-direct .pill{width:max-content;padding:15px 24px;font-size:15px}@media(max-width:800px){.contact-panel.contact-direct{grid-template-columns:1fr}.contact-direct-actions{border-top:1px solid #18200d30;padding-top:22px}}
 
 .contact-status a{text-decoration:underline;text-underline-offset:3px}
+
+/* Project-specific technology — no external logo kits or animation libraries. */
+.project-tech-summary{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.card-meta .project-tech-chip{display:inline-flex;align-items:center;padding:4px 9px;border:1px solid var(--line);border-radius:5px;font-size:12px;font-weight:600;color:var(--ink);line-height:1.3;background:#1d211c;transition:color .18s,border-color .18s}
+.project-card:hover .project-tech-chip{color:var(--acid);border-color:#68764c}
+.project-technologies{margin:0 0 28px;padding:0;position:relative}
+.project-technologies h2{font-size:15px;line-height:1.4;letter-spacing:-.015em;margin:0 0 12px;color:var(--ink);font-weight:600}
+.project-tech-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:10px}
+.project-tech-card{display:flex;gap:15px;align-items:flex-start;position:relative;min-width:0;padding:16px;background:linear-gradient(150deg,#21251f,#191c18);border:1px solid var(--line);border-radius:10px;transition:transform .26s var(--ease),border-color .26s,box-shadow .26s;animation:tech-arrive .48s var(--ease) both;animation-delay:calc(70ms * var(--tech-index,0))}
+.tech-mark{display:grid;place-items:center;flex:none;width:50px;height:50px;min-width:50px;perspective:500px;border:1px solid color-mix(in srgb,var(--tech-accent) 37%,#343a31);border-radius:9px;color:var(--tech-accent);background:linear-gradient(155deg,color-mix(in srgb,var(--tech-accent) 12%,#20241f),#171b17);font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:800;letter-spacing:-.045em;box-shadow:0 4px 12px #0003;transform:perspective(350px) rotateX(0) rotateY(0);transition:transform .35s var(--ease),box-shadow .3s}
+.tech-info{flex:1;min-width:0}
+.tech-role{display:block;color:var(--muted);font-size:12px;font-weight:600;line-height:1.4;margin-bottom:2px}
+.tech-info h3{font-size:17px;letter-spacing:-.025em;line-height:1.3;margin:0 0 5px;font-weight:700}
+.tech-info p{font-size:14px;line-height:1.45;margin:0;color:#c0c6b9}
+@media(hover:hover){.project-tech-card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--tech-accent) 58%,var(--line));box-shadow:0 8px 28px #0003}.project-tech-card:hover .tech-mark{transform:perspective(350px) rotateX(11deg) rotateY(-13deg) translateY(-2px);box-shadow:0 8px 20px color-mix(in srgb,var(--tech-accent) 13%,transparent)}}
+@keyframes tech-arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){.project-tech-grid{gap:8px}.project-tech-card{padding:13px;gap:12px}.tech-mark{width:43px;height:43px;min-width:43px;font-size:13px}.tech-info p{font-size:13px}.project-tech-summary{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){.project-tech-card,.tech-mark,.project-tech-chip{animation:none!important;transition:none!important;transform:none!important}}

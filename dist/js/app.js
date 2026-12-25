@@ -7,7 +7,7 @@ const demoUrl=(p,embed=false)=>p.originalArchive?'originals/'+encodeURIComponent
 const dots='<div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>';
 const browser=p=>p.kind==='creative'?'<div class="artwork-preview"><img src="'+img(p)+'" alt="'+esc(p.name)+' design excerpt" width="3845" height="2145" loading="lazy"></div>':'<div class="browser">'+dots+'<img src="'+img(p)+'" alt="'+esc(p.name)+' website preview" width="1800" height="1170" loading="lazy"></div>';
 const mock=(p,cl)=>'<a href="#project/'+encodeURIComponent(p.slug)+'" class="mock '+cl+'" aria-label="View '+esc(p.name)+' case study">'+dots+'<img src="'+img(p)+'" width="1800" height="1170" alt="'+esc(p.name)+' website"></a>';
-const card=p=>'<article class="project-card"><a href="#project/'+encodeURIComponent(p.slug)+'"><div class="project-visual" style="--accent:'+esc(p.color)+'">'+browser(p)+'</div><div class="card-meta"><div><h3>'+esc(p.name)+'</h3><span>'+esc(p.tag)+' · '+esc(p.type)+'</span></div><span class="arrow" aria-hidden="true">↗</span></div></a></article>';
+const card=p=>'<article class="project-card"><a href="#project/'+encodeURIComponent(p.slug)+'"><div class="project-visual" style="--accent:'+esc(p.color)+'">'+browser(p)+'</div><div class="card-meta"><div><h3>'+esc(p.name)+'</h3><span>'+esc(p.tag)+' · '+esc(p.type)+'</span>'+technologySummary(p)+'</div><span class="arrow" aria-hidden="true">↗</span></div></a></article>';
 let isHome=false,filter=null;
 const clientProjects=projects;
 const projectAliases={'detailing-lab':'3d-kingdom-services','tree-care-lab':'aaa-tree-service'};
@@ -172,6 +172,15 @@ function wireWebsiteMode(p){
    btn.textContent=isInteractive?'Animated layout':'Original presentation';
  });
 }
+function technologySummary(p){
+ const primary=(p.technologies||[]).filter(t=>t.summary);
+ return primary.length?'<div class="project-tech-summary">'+primary.map(t=>'<span class="project-tech-chip">'+esc(t.name)+'</span>').join('')+'</div>':'';
+}
+function projectTechnologies(p){
+ const items=p.technologies||[];
+ if(!items.length)return '';
+ return '<section class="project-technologies" aria-label="Technology used"><h2>Technology used</h2><div class="project-tech-grid">'+items.map((t,i)=>'<article class="project-tech-card" style="--tech-accent:'+esc(t.accent)+';--tech-index:'+i+'"><div class="tech-mark" aria-hidden="true">'+esc(t.mark)+'</div><div class="tech-info"><span class="tech-role">'+esc(t.role)+'</span><h3>'+esc(t.name)+'</h3><p>'+esc(t.description)+'</p></div></article>').join('')+'</div></section>';
+}
 function caseSummary(p){
  const d=p.caseStudy;
  return '<div class="case-summary"><div><span>My contribution</span><strong>'+esc(d.role)+'</strong></div><div><span>Project scope</span><strong>'+esc(d.scope)+'</strong></div><div class="case-actions">'+(p.originalArchive?'<button type="button" id="interact-site" aria-pressed="false" class="text-link">Animated layout</button>':'')+'<button type="button" id="read-study" class="text-link">Read case study ↓</button></div></div>';
@@ -186,7 +195,7 @@ function showCase(p){
  disposeWebsite?.();disposeWebsite=null;
  isHome=false;
  const index=projects.indexOf(p),next=projects[(index+1)%projects.length];
- root.innerHTML='<article class="shell case reveal"><a class="back" href="#work">← All projects</a><div class="case-head"><div><div class="kicker">'+esc(p.type)+'</div><h1>'+esc(p.name)+'</h1></div><h2>'+esc(p.headline)+'</h2></div>'+caseSummary(p)+interactiveExperience(p)+caseStudy(p)+'<a class="next-project" href="#project/'+encodeURIComponent(next.slug)+'"><div><span class="kicker">Next project</span><strong>'+esc(next.name)+'</strong></div><span class="arrow">↗</span></a></article>';
+ root.innerHTML='<article class="shell case reveal"><a class="back" href="#work">← All projects</a><div class="case-head"><div><div class="kicker">'+esc(p.type)+'</div><h1>'+esc(p.name)+'</h1></div><h2>'+esc(p.headline)+'</h2></div>'+caseSummary(p)+projectTechnologies(p)+interactiveExperience(p)+caseStudy(p)+'<a class="next-project" href="#project/'+encodeURIComponent(next.slug)+'"><div><span class="kicker">Next project</span><strong>'+esc(next.name)+'</strong></div><span class="arrow">↗</span></a></article>';
  document.title=p.name+' — '+profile.name;
  root.querySelector('#read-study').addEventListener('click',()=>root.querySelector('#case-study').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'}));
  wireWebsiteMode(p);
