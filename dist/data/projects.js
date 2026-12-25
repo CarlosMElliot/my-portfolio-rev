@@ -93,5 +93,32 @@ window.PORTFOLIO_PROJECTS = [
     ],
     "mobile": false,
     "roleNote": "Professional client project. Individual responsibilities and performance results are available to discuss and should be confirmed before publication."
+  },
+  {
+    "slug": "creative-portfolio",
+    "name": "María — Creative portfolio",
+    "type": "Personal branding & editorial design",
+    "category": "Creative",
+    "year": "2024",
+    "featured": false,
+    "color": "#a34ce1",
+    "tag": "Freelance design · Figma",
+    "headline": "An expressive visual identity for an independent graphic designer.",
+    "context": "An independent graphic designer needed a portfolio presentation that could communicate her personality, diverse creative capabilities and professional experience. The design puts her identity first through a bold editorial composition.",
+    "decisions": [
+      "Pair a monochrome portrait with saturated purple and orange so the identity reads immediately without competing with skin tones.",
+      "Use oversized typography, illustrated accents and expressive compositions to make the portfolio feel personal rather than like a corporate résumé.",
+      "Organize the introduction and creative story into distinct full-width spreads that can be presented as a continuous visual narrative."
+    ],
+    "mobile": false,
+    "roleNote": "Freelance portfolio design and visual direction in Figma. The client’s artwork, credentials and professional experience belong to her; this case showcases the portfolio presentation design, not authorship of her work. Selected excerpts displayed with permission.",
+    "kind": "creative",
+    "gallery": [
+      {
+        "file": "about.webp",
+        "caption": "Editorial introduction — a distinct narrative spread using the same purple-and-orange identity.",
+        "alt": "Cropped editorial introduction with a purple background, orange emphasis and two-column Spanish copy."
+      }
+    ]
   }
 ];
