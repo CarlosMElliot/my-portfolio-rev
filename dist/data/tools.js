@@ -46,7 +46,8 @@ window.PORTFOLIO_TOOL_GROUPS = [
       { name: 'Google Analytics 4', use: 'User journeys & conversion analysis', icon: 'google-analytics.svg' },
       { name: 'Google Search Console', use: 'Search performance & indexing', icon: 'google-search-console.svg' },
       { name: 'Looker Studio / Data Studio', use: 'Analytical reporting & dashboards', icon: 'looker-studio.svg' },
-      { name: 'NotebookLM', use: 'Source-grounded research & synthesis', icon: 'notebooklm.svg' }
+      { name: 'NotebookLM', use: 'Source-grounded research & synthesis', icon: 'notebooklm.svg' },
+      { name: 'Google Trends', use: 'Search demand & market trend research', icon: 'google-trends.ico' }
     ]
   },
   {
