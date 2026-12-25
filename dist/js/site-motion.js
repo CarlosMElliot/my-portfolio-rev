@@ -14,10 +14,11 @@
    const m=String(s||'').match(/^([\d.]+)(ms|s)$/);
    return m?clamp(Number(m[1])*(m[2]==='s'?1000:1),0,3000):fallback;
  };
- window.mountPortfolioMotion=function(doc,stage,getScale){
+ window.mountPortfolioMotion=function(doc,stage,getScale,slug){
    const media=window.matchMedia('(prefers-reduced-motion: reduce)');
    const reveals=new Map(),parallax=[],elementor=[],animations=new Set();
    const localWindow=doc.defaultView;
+   const pointerListeners=[];
    let raf=0,disposed=false;
    const motionStyle=doc.createElement('style');
    motionStyle.textContent='[data-portfolio-motion-pending]{opacity:0!important}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}';
@@ -44,6 +45,29 @@
      if(m){try{const url=new URL(m[1],doc.baseURI);if(url.origin===location.origin){
        const image=new Image();image.onload=()=>{if(!disposed){item.image=image;queue()}};image.src=url.href;
      }}catch{}}
+   }
+   // Fixed backgrounds in the original CSS become ordinary backgrounds inside
+   // full-page iframes. Recreate their scroll motion using the same source image.
+   const hoverHero={'3d-kingdom-services':'1175519632','aaa-tree-service':'pa_8552430'}[slug];
+   for(const el of doc.querySelectorAll('.dmRespRow,.dmSection,.elementor-section,.elementor-element')){
+     const style=localWindow.getComputedStyle(el),pointer=el.id===hoverHero;
+     const m=style.backgroundImage.match(/^url\(["']?(.*?)["']?\)$/i);
+     if(!m||(!pointer&&style.backgroundAttachment!=='fixed')||parallax.some(x=>x.el===el))continue;
+     const travel=style.backgroundAttachment==='fixed'?72:0;
+     const item={el,start:{x:'50%',y:-travel},center:{x:'50%',y:0},end:{x:'50%',y:travel},image:null};
+     parallax.push(item);el.dataset.portfolioMotion='parallax';
+     el.style.setProperty('background-attachment','scroll','important');
+     el.style.setProperty('background-size','cover','important');
+     try{const url=new URL(m[1],doc.baseURI);if(url.origin===location.origin){const image=new Image();image.onload=()=>{if(!disposed){item.image=image;queue()}};image.src=url.href}}catch{}
+   }
+   for(const item of parallax){
+     if(item.el.id!==hoverHero)continue;
+     item.pointer=true;item.mx=0;item.my=0;
+     const move=e=>{if(media.matches||e.pointerType==='touch')return;const r=item.el.getBoundingClientRect();item.mx=clamp(((e.clientX-r.left)/r.width-.5)*64,-32,32);item.my=clamp(((e.clientY-r.top)/r.height-.5)*32,-16,16);queue()};
+     const leave=()=>{item.mx=0;item.my=0;queue()};
+     item.el.addEventListener('pointermove',move);item.el.addEventListener('pointerleave',leave);
+     pointerListeners.push(()=>{item.el.removeEventListener('pointermove',move);item.el.removeEventListener('pointerleave',leave)});
+     item.el.dataset.portfolioPointer='true';
    }
    // Duda Flex serialized animation configuration (direction, timing, intensity).
    for(const el of doc.querySelectorAll('[data-anim-extended]')){
@@ -126,7 +150,7 @@
      if(media.matches){
        for(const anim of animations)anim.cancel();animations.clear();
        for(const c of reveals.values()){c.el.removeAttribute('data-portfolio-motion-pending');if(c.kind==='gallery')c.el.style.setProperty('animation','none','important')}
-       for(const {el,center} of parallax)el.style.setProperty('background-position',center.x+' center','important');
+       for(const {el,center} of parallax){el.style.setProperty('background-position',center.x+' center','important');el.style.setProperty('background-size','cover','important');}
        for(const item of elementor)for(const t of item.translate)item.el.style.setProperty('--translate'+t.axis,'0px');
        stage.dataset.motionReduced='true';return;
      }
@@ -138,10 +162,10 @@
        const y=a.y+(b.y-a.y)*k;
        if(image?.naturalWidth&&image?.naturalHeight){
          const travel=Math.max(Math.abs(start.y),Math.abs(center.y),Math.abs(end.y));
-         const factor=Math.max(el.clientWidth/image.naturalWidth,(el.clientHeight+travel*2)/image.naturalHeight);
+         const factor=Math.max((el.clientWidth+(item.pointer?64:0))/image.naturalWidth,(el.clientHeight+travel*2+(item.pointer?32:0))/image.naturalHeight);
          el.style.setProperty('background-size',Math.ceil(image.naturalWidth*factor)+'px '+Math.ceil(image.naturalHeight*factor)+'px','important');
        }
-       el.style.setProperty('background-position',center.x+' calc(50% + '+y.toFixed(2)+'px)','important');
+       el.style.setProperty('background-position','calc('+center.x+' + '+(item.mx||0).toFixed(2)+'px) calc(50% + '+(y+(item.my||0)).toFixed(2)+'px)','important');
        el.dataset.portfolioMotionProgress=p.toFixed(3);
      }
      for(const item of elementor){
@@ -172,6 +196,7 @@
    queue();
    return function(){
      disposed=true;cancelAnimationFrame(raf);window.removeEventListener('scroll',queue);window.removeEventListener('resize',queue);media.removeEventListener('change',preferences);
+     for(const fn of pointerListeners)fn();
      for(const a of animations)a.cancel();animations.clear();
      for(const c of reveals.values())c.el.removeAttribute('data-portfolio-motion-pending');
    };

@@ -22,7 +22,8 @@ function processSection(){
 function experienceSection(){
  return '<section id="experience" class="shell section"><div class="section-head"><div><div class="kicker">Professional experience</div><h2>Where I’ve<br>been building.</h2></div><a class="pill" href="'+esc(profile.resume)+'" download>Download résumé ↓</a></div><div class="experience-list">'+profile.experience.map(e=>'<article class="experience-row"><span class="experience-period">'+esc(e.period)+'</span><div class="experience-role"><h3>'+esc(e.company)+'</h3><span>'+esc(e.focus)+'</span></div><p>'+esc(e.description)+'</p></article>').join('')+'</div></section>';
 }
-function contactLinks(){return (profile.email?'<a class="pill" href="mailto:'+esc(profile.email)+'">Email me ↗</a>':'')+(profile.linkedin?'<a class="pill" href="'+esc(profile.linkedin)+'" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>':'')+(profile.github?'<a class="pill" href="'+esc(profile.github)+'" target="_blank" rel="noopener noreferrer">GitHub ↗</a>':'')+(profile.resume?'<a class="pill" href="'+esc(profile.resume)+'" download>Résumé ↓</a>':'');}
+function composeEmail(){return 'https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(profile.email)+'&su='+encodeURIComponent('Portfolio inquiry');}
+function contactLinks(){return (profile.email?'<a class="pill" href="'+esc(composeEmail())+'" target="_blank" rel="noopener noreferrer">Email me ↗</a>':'')+(profile.linkedin?'<a class="pill" href="'+esc(profile.linkedin)+'" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>':'')+(profile.github?'<a class="pill" href="'+esc(profile.github)+'" target="_blank" rel="noopener noreferrer">GitHub ↗</a>':'')+(profile.resume?'<a class="pill" href="'+esc(profile.resume)+'" download>Résumé ↓</a>':'');}
 
 function filtered(){return clientProjects.filter(p=>!filter||p.category===filter)}
 function updateGrid(){
@@ -33,7 +34,7 @@ function updateGrid(){
  const status=document.querySelector('#filter-status');if(status)status.textContent=filter?filtered().length+' '+(filtered().length===1?'project':'projects')+' · '+filter:clientProjects.length+' projects';
 }
 function contactSection(){
- return '<section id="contact" class="shell section"><div class="contact-panel contact-direct"><div class="contact-intro"><h2>Let’s build<br>something.</h2><p>Have a project, a position or a problem to solve? I’d love to hear from you.</p><div class="contact-socials"><a href="'+esc(profile.linkedin)+'" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="'+esc(profile.github)+'" target="_blank" rel="noopener noreferrer">GitHub</a><a href="'+esc(profile.resume)+'" download>Résumé</a></div></div><div class="contact-direct-actions"><a class="contact-email" href="mailto:'+esc(profile.email)+'">'+esc(profile.email)+'</a><div class="contact-actions"><a class="pill" href="mailto:'+esc(profile.email)+'?subject='+encodeURIComponent('Portfolio inquiry')+'">Email Carlos</a><button type="button" id="copy-email" class="contact-copy">Copy email address</button></div><div id="contact-status" class="contact-status" role="status" aria-live="polite"></div></div></div></section>';
+ return '<section id="contact" class="shell section"><div class="contact-panel contact-direct"><div class="contact-intro"><h2>Let’s build<br>something.</h2><p>Have a project, a position or a problem to solve? I’d love to hear from you.</p><div class="contact-socials"><a href="'+esc(profile.linkedin)+'" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="'+esc(profile.github)+'" target="_blank" rel="noopener noreferrer">GitHub</a><a href="'+esc(profile.resume)+'" download>Résumé</a></div></div><div class="contact-direct-actions"><a class="contact-email" href="'+esc(composeEmail())+'" target="_blank" rel="noopener noreferrer">'+esc(profile.email)+'</a><div class="contact-actions"><a class="pill" href="'+esc(composeEmail())+'" target="_blank" rel="noopener noreferrer">Email Carlos ↗</a><button type="button" id="copy-email" class="contact-copy">Copy email address</button></div><p class="contact-status">Opens Gmail in your browser. <a href="mailto:'+esc(profile.email)+'">Use email app instead</a>.</p><div id="contact-status" class="contact-status" role="status" aria-live="polite"></div></div></div></section>';
 }
 function wireContact(){
  const status=document.getElementById('contact-status'),copy=document.getElementById('copy-email');
@@ -55,7 +56,7 @@ function home(){
 function interactiveExperience(p){
  if(p.originalArchive){
    const captures=p.showcase||[];
-   return '<section class="website-experience" aria-label="'+esc(p.name)+' original website design"><div class="website-presentation creative-canvas">'+captures.map((item,i)=>'<img class="website-capture" src="'+img(p,item.file)+'" alt="'+esc(i===0?p.name+' original website and hero design':p.name+' — continuation of the original website')+'" width="'+item.width+'" height="'+item.height+'" loading="'+(i===0?'eager':'lazy')+'" decoding="async">').join('')+'</div><div class="website-interactive" hidden></div><p class="case-note">Original website design, presented from the captured design. The animated local layout uses recovered original motion settings. No external website navigation or client submissions.</p></section>';
+   return '<section class="website-experience" aria-label="'+esc(p.name)+' original website design"><div class="website-presentation creative-canvas">'+captures.map((item,i)=>'<img class="website-capture" src="'+img(p,item.file)+'" alt="'+esc(i===0?p.name+' original website and hero design':p.name+' — continuation of the original website')+'" width="'+item.width+'" height="'+item.height+'" loading="'+(i===0?'eager':'lazy')+'" decoding="async">').join('')+'</div><div class="website-interactive" hidden></div><p class="case-note">Interactive local website preview with recovered motion settings. Original client websites, live bookings and submissions are not connected.</p></section>';
  }
  if(p.kind==='creative'){
    return '<section class="creative-experience" aria-label="Full original portfolio redesign"><div class="creative-canvas">'+p.gallery.map((item,i)=>'<img class="creative-spread" src="'+img(p,item.file)+'" alt="'+esc(item.alt)+'" width="3845" height="'+(i===0?2145:2160)+'" loading="'+(i<2?'eager':'lazy')+'" decoding="async">').join('')+'</div><p class="case-note">Original freelance portfolio redesign. María’s artwork is shown in context; private contact details are withheld.</p></section>';
@@ -65,11 +66,11 @@ function interactiveExperience(p){
 // Use one main-page scrollbar. Preserve the original desktop proportions and
 // live local HTML, instead of reducing the website to a compressed screenshot.
 let disposeWebsite=null;
-function mountWebsite(){
+function mountWebsite(p){
  const stage=root.querySelector('.website-canvas'),frame=root.querySelector('.website-embed');
  if(!stage||!frame)return;
  const desktopWidth=1440,desktopHeight=900;
- let doc=null,observer=null,disposeMotion=null,scheduled=0,disposed=false,scale=1,fullHeight=desktopHeight;
+ let doc=null,observer=null,disposeMotion=null,disposeInteractions=null,initialized=false,scheduled=0,disposed=false,scale=1,fullHeight=desktopHeight;
  function layout(){
    if(disposed||!stage.isConnected)return;
    scale=Math.min(1,stage.clientWidth/desktopWidth);
@@ -113,7 +114,8 @@ function mountWebsite(){
    if(disposed||!stage.isConnected)return;
    try{
      doc=frame.contentDocument;
-     if(!doc||doc.readyState==='loading'||!doc.body)return;
+     if(initialized||!doc||doc.readyState==='loading'||!doc.body)return;
+     initialized=true;
      freezeViewport();
      doc.querySelectorAll('img[loading=lazy]').forEach(el=>el.loading='eager');
      // Keep anchor navigation functional in the parent scrolling document.
@@ -123,7 +125,12 @@ function mountWebsite(){
        let dest;try{dest=doc.getElementById(decodeURIComponent(fragment));}catch{}
        if(!fragment||!dest)return;
        e.preventDefault();
-       const top=window.scrollY+stage.getBoundingClientRect().top+dest.getBoundingClientRect().top*scale-92;
+       // Account for browser focus scrolling within the embedded document.
+       const innerTop=dest.getBoundingClientRect().top+(doc.defaultView.scrollY||0);
+       const top=window.scrollY+stage.getBoundingClientRect().top+innerTop*scale-92;
+       doc.defaultView.scrollTo(0,0);
+       stage.dataset.lastNavigation=fragment;
+       stage.dataset.navigationTop=String(Math.round(top));
        window.scrollTo({top:Math.max(0,top),behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
      });
      // Wheel and section navigation continue to operate on the containing case study.
@@ -138,35 +145,37 @@ function mountWebsite(){
      if(doc.fonts)doc.fonts.ready.then(queueMeasure);
      observer=new ResizeObserver(queueMeasure);observer.observe(doc.body);
      measure();
-     disposeMotion=window.mountPortfolioMotion?.(doc,stage,()=>scale)||null;
+     disposeMotion=window.mountPortfolioMotion?.(doc,stage,()=>scale,p.slug)||null;
+     disposeInteractions=window.mountPortfolioInteractions?.(doc,stage,()=>scale,p.slug)||null;
    }catch(e){stage.classList.add('is-unavailable');}
  }
  layout();
  frame.addEventListener('load',ready,{once:true});
  if(frame.contentDocument?.readyState==='complete'&&frame.contentDocument?.body?.children.length)ready();
  const stageObserver=new ResizeObserver(layout);stageObserver.observe(stage);
- disposeWebsite=()=>{disposed=true;cancelAnimationFrame(scheduled);stageObserver.disconnect();observer?.disconnect();disposeMotion?.();};
+ disposeWebsite=()=>{disposed=true;cancelAnimationFrame(scheduled);stageObserver.disconnect();observer?.disconnect();disposeMotion?.();disposeInteractions?.();};
 }
 function wireWebsiteMode(p){
  const btn=root.querySelector('#interact-site'),holder=root.querySelector('.website-interactive'),visual=root.querySelector('.website-presentation');
  if(!btn||!holder||!visual)return;
- btn.addEventListener('click',()=>{
-   const isInteractive=btn.getAttribute('aria-pressed')==='true';
-   if(isInteractive){
+ function setMode(interactive){
+   if(!interactive){
      disposeWebsite?.();disposeWebsite=null;
      holder.replaceChildren();holder.hidden=true;visual.hidden=false;
    }else{
      visual.hidden=true;holder.hidden=false;
      holder.innerHTML='<div class="website-canvas"><img class="website-loading" src="'+img(p)+'" width="1800" height="1170" alt="'+esc(p.name)+' original website"><iframe class="website-embed" title="'+esc(p.name)+' local interactive website" src="'+demoUrl(p,true)+'" sandbox="allow-same-origin" loading="eager" referrerpolicy="no-referrer" scrolling="no"></iframe></div>';
-     mountWebsite();
+     mountWebsite(p);
    }
-   btn.setAttribute('aria-pressed',String(!isInteractive));
-   btn.textContent=isInteractive?'Animated layout':'Original presentation';
- });
+   btn.setAttribute('aria-pressed',String(interactive));
+   btn.textContent=interactive?'Original presentation':'Interactive website';
+ }
+ btn.addEventListener('click',()=>setMode(btn.getAttribute('aria-pressed')!=='true'));
+ setMode(true);
 }
 function caseSummary(p){
  const d=p.caseStudy;
- return '<div class="case-summary"><div><span>My contribution</span><strong>'+esc(d.role)+'</strong></div><div><span>Project scope</span><strong>'+esc(d.scope)+'</strong></div><div class="case-actions">'+(p.originalArchive?'<button type="button" id="interact-site" aria-pressed="false" class="text-link">Animated layout</button>':'')+'<button type="button" id="read-study" class="text-link">Read case study ↓</button></div></div>';
+ return '<div class="case-summary"><div><span>My contribution</span><strong>'+esc(d.role)+'</strong></div><div><span>Project scope</span><strong>'+esc(d.scope)+'</strong></div><div class="case-actions">'+(p.originalArchive?'<button type="button" id="interact-site" aria-pressed="true" class="text-link">Original presentation</button>':'')+'<button type="button" id="read-study" class="text-link">Read case study ↓</button></div></div>';
 }
 function caseStudy(p){
  const d=p.caseStudy;
