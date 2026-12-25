@@ -109,3 +109,6 @@
 @media(max-width:800px){.interactive-head{display:block}.experience-actions{justify-content:flex-start;margin-top:18px;max-width:none}.contact-panel.contact-with-form{grid-template-columns:1fr}.lab-grid .project-card:first-child .project-visual{aspect-ratio:1.42}}
 @media(max-width:500px){.interactive-toolbar{padding:8px;gap:6px}.interactive-toolbar>span{font-size:10px;max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.frame-lights{display:none}.device-controls button{padding:7px 9px}.device-stage iframe{height:620px}.device-stage.device-mobile{padding:10px 4px}.device-stage.device-mobile iframe{height:620px}.contact-form .form-line{grid-template-columns:1fr}.contact-form{padding:18px}.archive-reference{padding:14px}}
 @media(prefers-reduced-motion:reduce){.device-stage iframe{transition:none}}
+
+/* Original website archive and direct contact delivery */
+.hp-field{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} .original-stage{overflow:hidden;background:#111} .original-stage iframe{width:100%;min-height:660px;border:0;background:white} @media(max-width:600px){.original-stage iframe{min-height:580px}}

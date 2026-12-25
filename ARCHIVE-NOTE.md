@@ -1,9 +1,9 @@
-# Nexotrazo public-safe archive — v04
+# Nexotrazo public-safe archive — v05
 
-Interactive demo experiment and contact form
+Original captured sites and delivery form
 
-Original source commit: `53c3196efac24e0b88dcd4892d4f5a07edf6e0d7` (recorded 2026-12-24 13:24:32 -0600).
+Original source commit: `5af431859340593d3090bf409fe6b84c14e1c718` (recorded 2026-12-24 13:35:09 -0600).
 
-Remove All/Featured buttons; add category-specific filtering, interactive demo prototypes, contact fields and archive reference options. The uniform rebuilt demos later caused a fidelity problem.
+Integrate locally saved original HTML captures and assets instead of treating rebuilt templates as delivered work. Try a FormSubmit endpoint after collecting name, email/phone and message. Local client forms/widgets remain disabled. Do not publish these raw archives publicly.
 
 This branch snapshot is the historical portfolio-authored HTML/CSS/JS and Nexotrazo SVG identity, with contact details redacted. This is not a production mirror. Private original client HTML/CSS/font files, original captures, photos, PDF/resume and project image assets are intentionally excluded. See main README for recovery of the verified private Git bundle. Never republish historical code or enable client submissions without review.

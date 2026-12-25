@@ -19,7 +19,8 @@ window.PORTFOLIO_PROJECTS = [
     "roleNote": "Corporate website redesign. Exact delivery scope and outcomes can be confirmed in discussion.",
     "demo": true,
     "originalUrl": "https://workcorp-nicaragua-v3.vercel.app/",
-    "originalNote": "Original captured address; current availability not confirmed."
+    "originalArchive": true,
+    "originalNote": "The external original site may have changed since this capture."
   },
   {
     "slug": "loud-looks-studio",
@@ -39,7 +40,8 @@ window.PORTFOLIO_PROJECTS = [
     ],
     "mobile": false,
     "roleNote": "Professional client project. Individual responsibilities and performance results are available to discuss and should be confirmed before publication.",
-    "demo": true
+    "demo": true,
+    "originalArchive": true
   },
   {
     "slug": "barry-helm",
@@ -60,7 +62,9 @@ window.PORTFOLIO_PROJECTS = [
     "mobile": false,
     "roleNote": "Professional client project. Individual responsibilities and performance results are available to discuss and should be confirmed before publication.",
     "demo": true,
-    "originalUrl": "https://www.barryhelm.com/"
+    "originalUrl": "https://www.barryhelm.com/",
+    "originalArchive": true,
+    "originalNote": "The external original site may have changed since this capture."
   },
   {
     "slug": "territory-fence",
@@ -81,7 +85,9 @@ window.PORTFOLIO_PROJECTS = [
     "mobile": false,
     "roleNote": "Professional client project. Individual responsibilities and performance results are available to discuss and should be confirmed before publication.",
     "demo": true,
-    "originalUrl": "https://www.territoryfencellc.com/"
+    "originalUrl": "https://www.territoryfencellc.com/",
+    "originalArchive": true,
+    "originalNote": "The external original site may have changed since this capture."
   },
   {
     "slug": "table4one",
@@ -102,7 +108,76 @@ window.PORTFOLIO_PROJECTS = [
     "mobile": false,
     "roleNote": "Professional client project. Individual responsibilities and performance results are available to discuss and should be confirmed before publication.",
     "demo": true,
-    "originalUrl": "https://www.table4one-ca.com/"
+    "originalUrl": "https://www.table4one-ca.com/",
+    "originalArchive": true,
+    "originalNote": "The external original site may have changed since this capture."
+  },
+  {
+    "slug": "ceramic-enthusiasts",
+    "name": "Ceramic Enthusiasts",
+    "type": "Automotive protection & detailing",
+    "category": "Services",
+    "year": "2026",
+    "featured": false,
+    "color": "#b4ae91",
+    "tag": "Premium automotive website · collaborative design",
+    "headline": "A premium digital presence for precision automotive protection.",
+    "context": "The original website communicates specialist automotive paint protection and ceramic coating through a dark editorial visual system and detailed service content.",
+    "decisions": [
+      "Strong photographic contrast and an automotive-focused visual direction build recognition.",
+      "Organized service sections make specialist offerings easier to explore.",
+      "Clear inquiry calls to action support the customer journey."
+    ],
+    "mobile": false,
+    "roleNote": "Contributed to the design as part of a collaborative project; shown with permission. Original website credit: Design On My Mind.",
+    "originalUrl": "https://ceramicenthusiasts.com/",
+    "demo": true,
+    "originalArchive": true,
+    "originalNote": "The external original site may have changed since this capture."
+  },
+  {
+    "slug": "3d-kingdom-services",
+    "name": "3D Kingdom Services",
+    "type": "Auto detailing & vehicle care",
+    "category": "Services",
+    "year": "2026",
+    "featured": false,
+    "color": "#ff793b",
+    "tag": "Original client website",
+    "headline": "An automotive service experience with a bold visual identity.",
+    "context": "The original auto detailing website introduces vehicle care services, pricing and inquiry paths. The captured original is preserved, including areas identified for future refinement.",
+    "decisions": [
+      "Use energetic automotive photography to establish the service category.",
+      "Display services and pricing in distinct visual groupings.",
+      "Use high-contrast calls to action to encourage inquiries."
+    ],
+    "mobile": false,
+    "roleNote": "Original client website design in an agency context. The separate Detail / Lab exercise explores improvements rather than replacing this work.",
+    "demo": true,
+    "originalArchive": true
+  },
+  {
+    "slug": "aaa-tree-service",
+    "name": "AAA Tree Service",
+    "type": "Outdoor services & landscaping",
+    "category": "Services",
+    "year": "2026",
+    "featured": false,
+    "color": "#6a985c",
+    "tag": "Original client website",
+    "headline": "Presenting an outdoor services business through a visual service catalog.",
+    "context": "The original site shows tree care, landscaping and related services through photography and service cards. This is the historical design as captured; the separate lab study explores improved hierarchy and content QA.",
+    "decisions": [
+      "Outdoor imagery connects the design directly to the services.",
+      "A visual catalog makes the breadth of work discoverable.",
+      "Service and contact calls to action guide users toward the next step."
+    ],
+    "mobile": false,
+    "roleNote": "Original client website design in an agency context. The separate Canopy / Lab is a subsequent concept, not deployed client work.",
+    "originalUrl": "https://www.aaatree-tn.com/",
+    "demo": true,
+    "originalArchive": true,
+    "originalNote": "The external original site may have changed since this capture."
   },
   {
     "slug": "creative-portfolio",
