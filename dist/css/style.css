@@ -112,3 +112,29 @@
 
 /* Original website archive and direct contact delivery */
 .hp-field{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} .original-stage{overflow:hidden;background:#111} .original-stage iframe{width:100%;min-height:660px;border:0;background:white} @media(max-width:600px){.original-stage iframe{min-height:580px}}
+
+/* V6 case studies — original project identity and evidence-led delivery narrative */
+.case-summary{display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:24px;padding:22px 0 32px;border-top:1px solid var(--line);margin-top:-10px}
+.case-summary>div{display:grid;gap:7px}
+.case-summary span{font-size:13px;color:var(--muted);font-weight:500}
+.case-summary strong{font-size:16px;line-height:1.45;color:#eef1e9}
+.case-summary button{color:var(--acid);background:none;border:0;cursor:pointer;font:inherit;text-align:left;font-size:14px;text-decoration:underline;text-underline-offset:5px;padding:0 0 4px}
+.case-story{padding-top:66px;scroll-margin-top:95px}
+.study-heading{display:grid;grid-template-columns:1fr minmax(220px,.66fr);gap:28px;align-items:end;margin-bottom:28px}
+.study-heading h2{font-size:clamp(38px,6vw,74px);line-height:1;letter-spacing:-.07em;margin:9px 0 0}
+.study-tools h3{font-size:15px;font-weight:600;margin:0 0 12px;color:var(--muted)}
+.study-tools .skill-chips{margin:0}
+.study-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.study-part{padding:clamp(22px,3.2vw,38px);border:1px solid var(--line);border-radius:18px;background:#1c201b}
+.study-part h3,.engagement-note h3{font-size:clamp(22px,2.5vw,28px);letter-spacing:-.035em;line-height:1.15;margin:0 0 17px;font-weight:650}
+.study-part p,.engagement-note p{font-size:16px;color:#ced2c8;line-height:1.7;margin:0;max-width:72ch}
+.study-decisions{margin:30px 0;border-top:0;padding:0}
+.study-decisions h2{font-size:clamp(24px,3vw,34px);margin:0 0 12px}
+.study-decisions .decisions{margin-top:14px}
+.study-decisions .decision{font-size:16px;line-height:1.6}
+.study-outcome{background:#20271c;border-color:#a4c55855}
+.study-outcome h3{color:var(--acid)}
+.engagement-note{border-left:3px solid var(--acid);background:#1a2017;margin:24px 0;padding:22px 26px;border-radius:0 12px 12px 0}
+.engagement-note h3{font-size:20px}
+.study-future{margin-top:24px}
+@media(max-width:760px){.case-summary,.study-heading,.study-grid{grid-template-columns:1fr}.case-summary{gap:15px;padding-bottom:24px}.study-heading{align-items:start}.case-story{padding-top:46px}.study-part{padding:24px}.engagement-note{padding:20px}}

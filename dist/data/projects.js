@@ -16,11 +16,26 @@ window.PORTFOLIO_PROJECTS = [
       "A prominent diagnostic CTA gives visitors a clear route from exploration to inquiry."
     ],
     "mobile": true,
-    "roleNote": "Corporate website redesign. Exact delivery scope and outcomes can be confirmed in discussion.",
+    "roleNote": "Corporate redesign and front-end implementation. Designed and delivered within the project’s agreed scope; no claim to ownership of the platform or third-party components.",
     "demo": true,
     "originalUrl": "https://workcorp-nicaragua-v3.vercel.app/",
     "originalArchive": true,
-    "originalNote": "The external original site may have changed since this capture."
+    "originalNote": "The external original site may have changed since this capture.",
+    "caseStudy": {
+      "role": "Corporate redesign and front-end implementation",
+      "scope": "Corporate website redesign",
+      "tools": [
+        "Responsive UI",
+        "HTML / CSS / JavaScript",
+        "Content structure",
+        "Technical services"
+      ],
+      "challenge": "The original website needed to communicate a complex engineering service portfolio without overwhelming a first-time visitor. The redesign had to convey technical credibility, make critical infrastructure offerings understandable, and give prospective customers a clear next step.",
+      "approach": "I structured the experience around the company identity, its services and project evidence. The pages use a restrained blue-and-dark visual system, engineering photography, service categories, partner logos and certifications to make the brand feel more cohesive. A diagnostic CTA makes the next action more specific than a generic contact button.",
+      "validation": "The revision process included checking navigation consistency, mobile layouts, typography, FAQ readability and the contact journey. Feedback informed adjustments to the hero, spacing and responsive hierarchy. I distinguish these design and usability checks from commercial performance measurement.",
+      "outcome": "A redesigned multi-page corporate experience was produced with clearer service discovery and a defined inquiry path. A customer acquisition or revenue improvement is not claimed because verified before-and-after analytics are unavailable.",
+      "next": "After launch, I would establish a search and analytics baseline, measure diagnostic inquiries, evaluate service-page engagement and prioritize improvements from the data. Continued optimization is a separate engagement, not a completed outcome."
+    }
   },
   {
     "slug": "loud-looks-studio",
@@ -39,9 +54,25 @@ window.PORTFOLIO_PROJECTS = [
       "Service categories and a first-appointment promotion create clear next steps."
     ],
     "mobile": false,
-    "roleNote": "Professional client project. Individual responsibilities and performance results are available to discuss and should be confirmed before publication.",
+    "roleNote": "I designed and implemented the website within the agency’s Duda-based delivery workflow. My contribution is the website experience and its implementation, rather than ownership of the underlying platform, third-party components or all agency work.",
     "demo": true,
-    "originalArchive": true
+    "originalArchive": true,
+    "caseStudy": {
+      "role": "Web design & website implementation",
+      "scope": "Small-business presence · Duda",
+      "tools": [
+        "Duda",
+        "Visual brand direction",
+        "Service hierarchy",
+        "Inquiry design"
+      ],
+      "challenge": "The studio needed a distinctive online presence that could introduce loc and braid services and help potential clients decide whether the style and expertise were right for them. The challenge was to make a compact, affordable site feel personal rather than like a generic service template.",
+      "approach": "I used expressive portrait photography as the visual foundation, warm colors, large headings and alternating image-and-text sections. The service and review areas support discovery while inquiry links give a visitor a natural next step. The layout balances the studio’s personality with the practical information customers need.",
+      "validation": "The first-stage review focused on whether a visitor could understand the offerings, find relevant appointment information and reach a contact action. This was an early website-delivery project, not an extended experiment with multiple versions or attribution reporting.",
+      "outcome": "The website provides a digital introduction to the studio, its specialist services and a route to contact. This is part of a series of initial business-presence projects, some of which received early inquiries. No project-specific lead count or sustained conversion improvement is available.",
+      "next": "I would shorten repeated content, verify the mobile appointment flow, review local-search visibility and use actual customer questions to improve service copy. Ongoing SEO and journey optimization were outside the initial delivery scope.",
+      "engagement": "For this series of small-business engagements, the initial goal was an affordable online presence rather than an extended sales-optimization program. We tested the early inquiry experience; some clients received leads. Several chose to purchase and retain their designs instead of continuing with SEO, analytics-led UX and conversion optimization. Individual lead counts and attribution are not documented."
+    }
   },
   {
     "slug": "barry-helm",
@@ -60,11 +91,27 @@ window.PORTFOLIO_PROJECTS = [
       "Service-specific CTAs connect each offering to the overall journey."
     ],
     "mobile": false,
-    "roleNote": "Professional client project. Individual responsibilities and performance results are available to discuss and should be confirmed before publication.",
+    "roleNote": "I designed and implemented the website within the agency’s Duda-based delivery workflow. My contribution is the website experience and its implementation, rather than ownership of the underlying platform, third-party components or all agency work.",
     "demo": true,
     "originalUrl": "https://www.barryhelm.com/",
     "originalArchive": true,
-    "originalNote": "The external original site may have changed since this capture."
+    "originalNote": "The external original site may have changed since this capture.",
+    "caseStudy": {
+      "role": "Web design & website implementation",
+      "scope": "Personal brand · Duda",
+      "tools": [
+        "Duda",
+        "Editorial layout",
+        "Content organization",
+        "Conversion paths"
+      ],
+      "challenge": "A wellness practitioner needed an online space that could convey a personal brand and describe several offerings that can be difficult to explain briefly. The challenge was balancing a rich, expressive story with a clear path for an interested visitor to explore the services.",
+      "approach": "I organized the long-form experience with atmospheric imagery, a dark editorial palette and repeating content patterns that let distinct offerings have their own visual moments. Service-specific calls to action link the story to inquiry and booking information instead of relying on a single contact page.",
+      "validation": "The first-stage review emphasized whether visitors could understand the practitioner’s offering and identify the next available step. The lengthy narrative was a design trade-off; evaluating whether people complete the journey would require scroll and click data.",
+      "outcome": "The delivered design establishes a distinctive personal-brand presence and makes the service offering accessible online. It reflects the initial design and inquiry objectives, not a verified increase in appointments or wellness outcomes.",
+      "next": "If continued, I would use analytics to identify high-exit sections, simplify repetitive copy, group offerings by intent and test a shorter path to consultations. This kind of iterative CRO and ongoing SEO was not part of the documented original scope.",
+      "engagement": "For this series of small-business engagements, the initial goal was an affordable online presence rather than an extended sales-optimization program. We tested the early inquiry experience; some clients received leads. Several chose to purchase and retain their designs instead of continuing with SEO, analytics-led UX and conversion optimization. Individual lead counts and attribution are not documented."
+    }
   },
   {
     "slug": "territory-fence",
@@ -83,11 +130,27 @@ window.PORTFOLIO_PROJECTS = [
       "Contact information and FAQs support visitors evaluating installation services."
     ],
     "mobile": false,
-    "roleNote": "Professional client project. Individual responsibilities and performance results are available to discuss and should be confirmed before publication.",
+    "roleNote": "I designed and implemented the website within the agency’s Duda-based delivery workflow. My contribution is the website experience and its implementation, rather than ownership of the underlying platform, third-party components or all agency work.",
     "demo": true,
     "originalUrl": "https://www.territoryfencellc.com/",
     "originalArchive": true,
-    "originalNote": "The external original site may have changed since this capture."
+    "originalNote": "The external original site may have changed since this capture.",
+    "caseStudy": {
+      "role": "Web design & website implementation",
+      "scope": "Local service business · Duda",
+      "tools": [
+        "Duda",
+        "Lead-generation UX",
+        "Service taxonomy",
+        "Quote journey"
+      ],
+      "challenge": "A fencing contractor needed an affordable professional web presence that explains its materials and installation options to homeowners and commercial customers. The central UX problem was helping customers compare the services before asking for an estimate, while building trust without a complicated sales funnel.",
+      "approach": "I brought the actual service imagery forward and organized the page around the company introduction, reasons to choose it, fencing solutions, warranty information, frequently asked questions and contact. Clear quote buttons give visitors a direct route from discovery to inquiry. Monochrome typography and the natural color of the fencing imagery reinforce the practical brand.",
+      "validation": "The intended early test was the customer journey from the hero to a relevant fencing option and then the quote/contact section. The original page is evidence of that journey, rather than evidence of a particular measured conversion rate. The wider client-delivery program included initial inquiry testing.",
+      "outcome": "The result is a complete lead-oriented presence the company could use independently after the initial engagement. The service content and quote path are the design deliverables; the exact number of inquiries or sales attributable to this site is not documented.",
+      "next": "With an extended engagement, I would track quote-button and form events, compare service-page search queries, test CTA placement, validate the reviews widget and refine the mobile conversion path. These are improvement opportunities rather than completed optimization claims.",
+      "engagement": "For this series of small-business engagements, the initial goal was an affordable online presence rather than an extended sales-optimization program. We tested the early inquiry experience; some clients received leads. Several chose to purchase and retain their designs instead of continuing with SEO, analytics-led UX and conversion optimization. Individual lead counts and attribution are not documented."
+    }
   },
   {
     "slug": "table4one",
@@ -106,11 +169,27 @@ window.PORTFOLIO_PROJECTS = [
       "The contact section provides a practical final step."
     ],
     "mobile": false,
-    "roleNote": "Professional client project. Individual responsibilities and performance results are available to discuss and should be confirmed before publication.",
+    "roleNote": "I designed and implemented the website within the agency’s Duda-based delivery workflow. My contribution is the website experience and its implementation, rather than ownership of the underlying platform, third-party components or all agency work.",
     "demo": true,
     "originalUrl": "https://www.table4one-ca.com/",
     "originalArchive": true,
-    "originalNote": "The external original site may have changed since this capture."
+    "originalNote": "The external original site may have changed since this capture.",
+    "caseStudy": {
+      "role": "Web design & website implementation",
+      "scope": "Local wellness practice · Duda",
+      "tools": [
+        "Duda",
+        "Service catalog",
+        "Booking journey",
+        "Responsive layout"
+      ],
+      "challenge": "The massage practice needed an accessible online presence to introduce its treatment options and encourage prospective clients to make an appointment. A budget-conscious one-page experience needed to explain several treatment types without adding the friction of a complex booking system.",
+      "approach": "I built the visual hierarchy around a calm, light palette, wellness photography and service-specific descriptions. Treatment cards provide a consistent pattern for scanning options, while repeated booking actions and a contact section create a familiar next step. The site places the practice and treatments ahead of technical complexity.",
+      "validation": "Initial validation focused on discovery and inquiry: could a prospective client identify a relevant treatment and reach contact or booking information? A fully measured appointment funnel or booking-system integration is not documented as part of this delivery.",
+      "outcome": "The business received a usable service presentation and straightforward appointment inquiry route. The design supports the initial objective of establishing a web presence; verified bookings, revenue and conversion improvements are not available for this case.",
+      "next": "I would review the treatment descriptions for clarity, measure clicks to booking and contact, reduce repetition and assess whether a dedicated booking integration would be worthwhile. Those longer-term optimizations would be a separate scope agreed with the owner.",
+      "engagement": "For this series of small-business engagements, the initial goal was an affordable online presence rather than an extended sales-optimization program. We tested the early inquiry experience; some clients received leads. Several chose to purchase and retain their designs instead of continuing with SEO, analytics-led UX and conversion optimization. Individual lead counts and attribution are not documented."
+    }
   },
   {
     "slug": "ceramic-enthusiasts",
@@ -129,11 +208,26 @@ window.PORTFOLIO_PROJECTS = [
       "Clear inquiry calls to action support the customer journey."
     ],
     "mobile": false,
-    "roleNote": "Contributed to the design as part of a collaborative project; shown with permission. Original website credit: Design On My Mind.",
+    "roleNote": "Collaborative web design contribution. Design On My Mind receives the original website credit; showcased with permission.",
     "originalUrl": "https://ceramicenthusiasts.com/",
     "demo": true,
     "originalArchive": true,
-    "originalNote": "The external original site may have changed since this capture."
+    "originalNote": "The external original site may have changed since this capture.",
+    "caseStudy": {
+      "role": "Collaborative web design contribution",
+      "scope": "Premium automotive brand · existing site",
+      "tools": [
+        "Visual direction",
+        "Service hierarchy",
+        "Design collaboration",
+        "Automotive UX"
+      ],
+      "challenge": "Premium automotive protection services require a digital experience that communicates specialist expertise to customers who may not understand how paint protection film, coatings and surface correction differ. The design had to feel high-end while giving technical services a clear hierarchy.",
+      "approach": "I contributed to the design direction within a collaborative project. The original site pairs dark, high-contrast automotive photography with concise headings, a prominent inquiry action and a service catalog that introduces the different forms of vehicle protection. My case study focuses on those visual and UX decisions, not ownership of the underlying platform or every component.",
+      "validation": "The design can be reviewed in terms of visual hierarchy, service discoverability and movement from introduction to a quote or appointment action. I do not have project-specific analytics or evidence that my contribution independently changed inquiry performance.",
+      "outcome": "The original published design is shown with permission as evidence of collaborative design work. Credit remains with Design On My Mind, the creator named on the website. I do not claim sole authorship, the implementation of the entire site, or a measurable sales outcome.",
+      "next": "An extended engagement could assess mobile inquiry paths, readability of muted text, service-specific search intent and actual quote completion events. These opportunities are recommendations, not changes made to the original client design."
+    }
   },
   {
     "slug": "3d-kingdom-services",
@@ -143,18 +237,34 @@ window.PORTFOLIO_PROJECTS = [
     "year": "2026",
     "featured": false,
     "color": "#ff793b",
-    "tag": "Original client website",
+    "tag": "Automotive service website",
     "headline": "An automotive service experience with a bold visual identity.",
-    "context": "The original auto detailing website introduces vehicle care services, pricing and inquiry paths. The captured original is preserved, including areas identified for future refinement.",
+    "context": "A local detailing business needed an affordable and distinctive website to introduce services and enable customer inquiries.",
     "decisions": [
       "Use energetic automotive photography to establish the service category.",
       "Display services and pricing in distinct visual groupings.",
       "Use high-contrast calls to action to encourage inquiries."
     ],
     "mobile": false,
-    "roleNote": "Original client website design in an agency context. The separate Detail / Lab exercise explores improvements rather than replacing this work.",
+    "roleNote": "I designed and implemented the website within the agency’s Duda-based delivery workflow. My contribution is the website experience and its implementation, rather than ownership of the underlying platform, third-party components or all agency work.",
     "demo": true,
-    "originalArchive": true
+    "originalArchive": true,
+    "caseStudy": {
+      "role": "Web design & website implementation",
+      "scope": "Budget-conscious detailing website · Duda",
+      "tools": [
+        "Duda",
+        "Automotive visual design",
+        "Service catalog",
+        "Lead-generation UX"
+      ],
+      "challenge": "A local automotive detailing service needed an online presence that introduced its capabilities and made vehicle care easy to understand. With a limited budget and an initial presence as the priority, the design had to combine a bold automotive feel with service and quote information in a compact site.",
+      "approach": "I used an energetic visual direction, automotive photography and strong calls to action. Service groupings and pricing information support initial comparison, while the contact and quote sections provide the basic inquiry path. The original delivery is preserved rather than replacing it with a later design concept.",
+      "validation": "The useful first-stage test is whether someone can understand the detailing offering, locate an appropriate service and access an inquiry action. The design series included initial website and lead testing, but there is no verified count available for this particular business.",
+      "outcome": "The project produced an original service website that introduced the business and helped establish its online presence. The website design and initial delivery were the agreed value of the engagement; an ongoing sales-optimization program is not claimed.",
+      "next": "With more time and approval, I would refine placeholder or repetitive messaging, verify prices and review content, clarify service categories, add inquiry event measurement and test the mobile path. These improvements remain separate from the original design presented here.",
+      "engagement": "For this series of small-business engagements, the initial goal was an affordable online presence rather than an extended sales-optimization program. We tested the early inquiry experience; some clients received leads. Several chose to purchase and retain their designs instead of continuing with SEO, analytics-led UX and conversion optimization. Individual lead counts and attribution are not documented."
+    }
   },
   {
     "slug": "aaa-tree-service",
@@ -164,20 +274,36 @@ window.PORTFOLIO_PROJECTS = [
     "year": "2026",
     "featured": false,
     "color": "#6a985c",
-    "tag": "Original client website",
+    "tag": "Local service website",
     "headline": "Presenting an outdoor services business through a visual service catalog.",
-    "context": "The original site shows tree care, landscaping and related services through photography and service cards. This is the historical design as captured; the separate lab study explores improved hierarchy and content QA.",
+    "context": "A local tree-care business needed a clear web presence that presented its broad service catalog and gave customers a way to inquire.",
     "decisions": [
       "Outdoor imagery connects the design directly to the services.",
       "A visual catalog makes the breadth of work discoverable.",
       "Service and contact calls to action guide users toward the next step."
     ],
     "mobile": false,
-    "roleNote": "Original client website design in an agency context. The separate Canopy / Lab is a subsequent concept, not deployed client work.",
+    "roleNote": "I designed and implemented the website within the agency’s Duda-based delivery workflow. My contribution is the website experience and its implementation, rather than ownership of the underlying platform, third-party components or all agency work.",
     "originalUrl": "https://www.aaatree-tn.com/",
     "demo": true,
     "originalArchive": true,
-    "originalNote": "The external original site may have changed since this capture."
+    "originalNote": "The external original site may have changed since this capture.",
+    "caseStudy": {
+      "role": "Web design & website implementation",
+      "scope": "Local service business · Duda",
+      "tools": [
+        "Duda",
+        "Visual service catalog",
+        "Local business UX",
+        "Inquiry flow"
+      ],
+      "challenge": "A tree-care and landscaping business needed a practical online introduction covering many different outdoor services. The constraint was a limited initial web-design engagement: make the business findable and explain the range of work without a large ongoing marketing budget.",
+      "approach": "I used outdoor service photography, a green visual direction and a catalog of service cards. The layout gives visitors an immediate view of the work, from tree removal and trimming to landscaping, and uses quote/contact actions for customers ready to discuss a job.",
+      "validation": "The early review focused on finding the right type of service and identifying the next inquiry step. More rigorous assessment would require service-specific click and lead data. The source design is preserved as delivered, not recast as a later concept.",
+      "outcome": "The business received a website presenting its identity and service breadth. The delivery addressed the initial digital-presence objective; the archived material does not establish project-level lead numbers or long-term commercial performance.",
+      "next": "I would validate all testimonial copy, group services into clearer categories, strengthen readability and use local-search and inquiry analytics to prioritize changes. This is the next iteration I would propose if the client wanted to move from online presence toward ongoing lead optimization.",
+      "engagement": "For this series of small-business engagements, the initial goal was an affordable online presence rather than an extended sales-optimization program. We tested the early inquiry experience; some clients received leads. Several chose to purchase and retain their designs instead of continuing with SEO, analytics-led UX and conversion optimization. Individual lead counts and attribution are not documented."
+    }
   },
   {
     "slug": "creative-portfolio",
@@ -196,7 +322,7 @@ window.PORTFOLIO_PROJECTS = [
       "Organize the introduction and creative story into distinct full-width spreads that can be presented as a continuous visual narrative."
     ],
     "mobile": false,
-    "roleNote": "Freelance portfolio design and visual direction in Figma. The client’s artwork, credentials and professional experience belong to her; this case showcases the portfolio presentation design, not authorship of her work. Selected excerpts displayed with permission.",
+    "roleNote": "Freelance visual design and Figma collaboration. Design scope only; selected client-owned content displayed with permission.",
     "kind": "creative",
     "gallery": [
       {
@@ -206,48 +332,21 @@ window.PORTFOLIO_PROJECTS = [
       }
     ],
     "demo": true,
-    "pdf": "assets/projects/creative-portfolio/creative-portfolio-excerpts.pdf"
-  },
-  {
-    "slug": "detailing-lab",
-    "name": "Detail / Lab",
-    "type": "Automotive service design",
-    "category": "Design Lab",
-    "year": "2026",
-    "featured": false,
-    "color": "#ff793b",
-    "tag": "Redesign exercise · concept",
-    "headline": "Replace placeholder copy with a clear service-choice experience.",
-    "context": "The archived auto-detailing project had a compelling visual direction but unrelated template copy and an unclear customer journey. This new, independently presented redesign exercise explores a focused service catalog and simulated inquiry flow.",
-    "decisions": [
-      "Lead with a specific automotive-care proposition instead of unrelated template language.",
-      "Group the catalog by exterior, interior and protection rather than presenting competing calls to action.",
-      "Use a controlled dark-and-orange system and remove unverifiable testimonials and pricing."
-    ],
-    "mobile": false,
-    "roleNote": "AI-assisted portfolio redesign study based on the supplied archive. Not an actual client implementation or a claim of measurable business results.",
-    "kind": "lab",
-    "demo": true
-  },
-  {
-    "slug": "tree-care-lab",
-    "name": "Canopy / Lab",
-    "type": "Tree care & landscape design",
-    "category": "Design Lab",
-    "year": "2026",
-    "featured": false,
-    "color": "#477e50",
-    "tag": "Redesign exercise · concept",
-    "headline": "Clarify service discovery and eliminate mismatched testimonials.",
-    "context": "The archived tree-service site had too many equally weighted cards and testimonial copy referring to a different business. This new redesign study presents a clean, nature-led interface with three service categories and a simulated project inquiry.",
-    "decisions": [
-      "Replace generic and inconsistent template messaging with a focused outdoor-care proposition.",
-      "Use trees, landscapes and maintenance as first-level categories to simplify choice.",
-      "Avoid unverified testimonials, credentials and guarantees."
-    ],
-    "mobile": false,
-    "roleNote": "AI-assisted portfolio redesign study based on the supplied archive. Not an actual client implementation or a claim of measurable business results.",
-    "kind": "lab",
-    "demo": true
+    "pdf": "assets/projects/creative-portfolio/creative-portfolio-excerpts.pdf",
+    "caseStudy": {
+      "role": "Freelance visual design and Figma collaboration",
+      "scope": "Personal-brand portfolio design",
+      "tools": [
+        "Figma",
+        "Visual identity",
+        "Editorial typography",
+        "Portfolio storytelling"
+      ],
+      "challenge": "The client needed a portfolio presentation that represented her identity, range of creative work and experience in a distinctive way. The visual challenge was to establish a recognizable brand while allowing the client’s actual artwork and narrative to remain the focus.",
+      "approach": "I worked on the presentation design and visual direction in Figma, using a monochrome portrait, saturated purple and orange, oversized type and illustrated accents. A consistent composition across the introduction and editorial spreads supports a coherent personal narrative.",
+      "validation": "The design review centered on hierarchy, readability, consistency and whether the layouts communicate the intended personal identity. The work was a design collaboration rather than the independent programming of a complete production application.",
+      "outcome": "Selected original Figma spreads are included with the client’s permission. My contribution is the portfolio design presentation, not authorship of her artwork, credentials or professional achievements. No client lead or business performance result is claimed.",
+      "next": "A potential next phase would adapt the selected spreads to a responsive web experience, establish shared typography and components, refine mobile reading order and validate the experience with the audience. This would be additional scope beyond my design contribution."
+    }
   }
 ];
