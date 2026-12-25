@@ -51,7 +51,7 @@ function wireContact(){
 function home(){
  storyObserver?.disconnect();storyObserver=null;
  const top=projects.filter(p=>p.featured).slice(0,3);
- root.innerHTML='<section id="home" class="shell hero reveal"><div><div class="kicker">'+esc(profile.name)+' / '+esc(profile.location)+'</div><h1>Design with purpose.<br><em>Build with care.</em></h1><p class="hero-role">'+esc(profile.title)+'</p><p class="hero-focus">'+esc(profile.focusLine)+'</p><p>'+esc(profile.description)+'</p><div class="hero-actions"><a href="#work" class="pill">Explore selected work <span aria-hidden="true">↘</span></a><a class="text-link" href="'+esc(profile.resume)+'" download>Download résumé ↓</a></div></div><div class="hero-art" aria-label="Featured website projects"><span class="stack-label">Selected digital experiences</span><div class="orbit"></div><div class="orbit second"></div>'+top.map((p,i)=>mock(p,['one','two','three'][i])).join('')+'<span class="stack-foot">Explore a project ↗</span></div></section>'
+ root.innerHTML='<section id="home" class="shell hero reveal"><div class="hero-copy"><div class="kicker">'+esc(profile.name)+' / '+esc(profile.location)+'</div><h1><span>Design with purpose.</span> <em>Build with care.</em></h1><p class="hero-role">'+esc(profile.title)+'</p><p class="hero-focus">'+esc(profile.focusLine)+'</p><p>'+esc(profile.description)+'</p><div class="hero-actions"><a href="#work" class="pill">Explore selected work <span aria-hidden="true">↘</span></a><a class="text-link" href="'+esc(profile.resume)+'" download>Download résumé ↓</a></div></div><div class="hero-art" aria-label="Featured website projects"><span class="stack-label">Selected digital experiences</span><div class="orbit"></div><div class="orbit second"></div><div class="hero-stack">'+top.map((p,i)=>mock(p,['one','two','three'][i])).join('')+'</div><span class="stack-foot">Explore a project ↗</span></div></section>'
  +'<section id="work" class="shell section"><div class="section-head"><div><div class="kicker">Selected work</div><h2>Built for real<br>businesses.</h2></div><p>Selected web experiences, visual identity projects and creative design across multiple industries.</p></div><div class="filters" role="group" aria-label="Filter projects">'+categories.map(c=>'<button type="button" class="filter" data-filter="'+esc(c)+'" aria-pressed="'+String(c===filter)+'">'+esc(c)+'</button>').join('')+'</div><p class="filter-status" id="filter-status" aria-live="polite"></p><div class="project-grid" aria-live="polite"></div>'+'</section>'
  +'<section id="about" class="shell section"><div class="section-head"><div><div class="kicker">About</div><h2>Design meets<br>problem-solving.</h2></div></div><div class="about-grid"><div class="about-display '+(profile.portrait?'has-portrait':'')+'">'+(profile.portrait?'<img src="'+esc(profile.portrait)+'" alt="'+esc(profile.name)+'" loading="lazy">':'')+'<div><strong>'+esc(profile.name)+'</strong><p>'+esc(profile.title)+'</p></div></div><div class="about-copy"><h3>'+esc(profile.about.heading)+'</h3>'+profile.about.paragraphs.map(p=>'<p>'+esc(p)+'</p>').join('')+'<a class="text-link" href="#disciplines">Explore my capabilities ↘</a></div></div></section>'
  +positioningSection()+disciplineSection()+toolkitSection()+processSection()+experienceSection()
@@ -218,6 +218,12 @@ function route(){
 root.addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(b){filter=b.dataset.filter;updateGrid()}});
 document.querySelector('.skip')?.addEventListener('click',e=>{e.preventDefault();root.focus();root.scrollIntoView({block:'start'});});
 if('scrollRestoration' in history)history.scrollRestoration='manual';
+const heroHeader=document.querySelector('.header');
+if(heroHeader){
+ const syncHeaderHeight=()=>document.documentElement.style.setProperty('--hero-header-height',heroHeader.getBoundingClientRect().height+'px');
+ syncHeaderHeight();
+ if('ResizeObserver' in window)new ResizeObserver(syncHeaderHeight).observe(heroHeader);
+}
 // Refreshing the homepage always returns to its hero. Preserve direct project URLs,
  // normal anchor navigation, and the back-to-gallery link.
 const isReload=performance.getEntriesByType('navigation')[0]?.type==='reload';

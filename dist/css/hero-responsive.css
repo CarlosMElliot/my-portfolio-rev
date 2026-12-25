@@ -1,0 +1,100 @@
+/* The opening scene uses the available viewport, not a fixed 700px canvas.
+   Keep the content in normal flow so zoom and larger text can reflow safely. */
+.hero{
+  --hero-pad:clamp(16px,3.4svh,40px);
+  --hero-available:calc(100svh - var(--hero-header-height,80px) - 2 * var(--hero-pad));
+  min-height:calc(100svh - var(--hero-header-height,80px));
+  grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);
+  padding-block:var(--hero-pad);
+  gap:clamp(20px,3vw,44px);
+  align-items:center;
+}
+.hero-copy{min-width:0;container-type:inline-size}
+.hero h1{
+  font-size:clamp(2.8rem,min(15.2cqi,11.5svh),6.15rem);
+  letter-spacing:-.075em;
+  line-height:.91;
+  font-weight:800;
+  margin:clamp(14px,2.8svh,26px) 0 clamp(13px,2.1svh,20px);
+}
+.hero h1>span,.hero h1>em{display:block;text-wrap:balance}
+.hero .hero-role{
+  font-size:clamp(.95rem,1.2vw,1.125rem);
+  line-height:1.4;
+  margin:0 0 5px;
+}
+.hero .hero-focus{font-size:clamp(.75rem,1vw,.8125rem);line-height:1.5;margin:0 0 clamp(8px,1.6svh,15px)}
+.hero-copy>p:not(.hero-role):not(.hero-focus){
+  font-size:clamp(1rem,1.25vw,1.125rem);
+  line-height:1.5;
+  max-width:500px;
+  margin:0 0 clamp(13px,2.2svh,24px);
+}
+.hero .hero-actions{gap:clamp(10px,1.5vw,18px)}
+.hero .hero-actions .pill{white-space:nowrap}
+.hero-art{
+  width:min(100%,610px,max(260px,calc(var(--hero-available)*1.12)));
+  max-width:none;
+  height:auto;
+  aspect-ratio:1.1;
+  justify-self:end;
+  margin:0;
+  border-radius:clamp(20px,2.5vw,32px);
+  overflow:hidden;
+}
+.hero-art .stack-label{top:clamp(13px,4%,22px);left:clamp(14px,4.4%,24px);font-size:clamp(9px,.85vw,11px);z-index:7}
+.hero-art .stack-foot{bottom:clamp(11px,3.3%,20px);right:clamp(14px,4.4%,24px);font-size:clamp(9px,.85vw,11px);z-index:7}
+.hero-stack{
+  position:absolute;
+  inset:clamp(37px,7.5%,48px) clamp(12px,3.4%,22px) clamp(35px,7.5%,46px);
+  container-type:size;
+  perspective:1000px;
+}
+.hero-stack .mock{
+  width:min(77cqw,87cqh);
+  max-width:none;
+  height:auto;
+  border-radius:clamp(7px,1.1vw,13px);
+  transform-origin:center;
+}
+.hero-stack .mock .bar{height:clamp(11px,3.5cqh,20px)}
+.hero-stack .mock img{width:100%;height:auto;aspect-ratio:1800/1170;object-fit:cover;object-position:top}
+.hero-stack .mock.one,.hero-art:hover .hero-stack .mock.one{top:1%;left:4%;right:auto;transform:rotateY(-12deg) rotateZ(-8deg);z-index:1}
+.hero-stack .mock.two,.hero-art:hover .hero-stack .mock.two{top:24%;left:auto;right:3%;transform:rotateY(-9deg) rotateZ(5deg);z-index:2}
+.hero-stack .mock.three,.hero-art:hover .hero-stack .mock.three{top:45%;left:9%;right:auto;width:min(71cqw,78cqh);transform:rotateY(-14deg) rotateZ(-7deg);z-index:3}
+/* Individual cards rise above the others on pointer or keyboard focus. */
+.hero-art .hero-stack .mock:is(:hover,:focus-visible){transform:rotateY(0) rotateZ(0) translateY(-3px);z-index:6}
+@media(min-width:761px) and (max-height:660px){
+  .hero{--hero-pad:clamp(12px,2.2svh,18px);gap:clamp(16px,2vw,30px)}
+  .hero h1{font-size:clamp(2.65rem,min(14.4cqi,10.3svh),5rem);margin:12px 0 11px}
+  .hero-copy>p:not(.hero-role):not(.hero-focus){line-height:1.42;margin-bottom:12px}
+  .hero .hero-focus{margin-bottom:8px}
+  .hero .hero-actions .pill{padding:12px 17px}
+}
+@media(max-width:760px){
+  .hero{min-height:calc(100svh - var(--hero-header-height,60px));grid-template-columns:minmax(0,1fr);gap:clamp(20px,3svh,30px);padding-block:clamp(24px,4svh,40px)}
+  .hero h1{font-size:clamp(2.6rem,min(13.2cqi,10svh),5.4rem);margin:17px 0 14px;line-height:.94}
+  .hero-art{width:min(100%,540px);aspect-ratio:1.14;max-height:none;justify-self:center}
+  .hero .hero-role{font-size:1rem}
+  .hero .hero-actions .pill{padding:12px 17px}
+  .hero .hero-actions .text-link{padding:9px 0}
+}
+@media(max-width:400px){
+  .hero{padding-block:22px;gap:20px}
+  .hero h1{font-size:clamp(2.35rem,12.7cqi,3.25rem)}
+  .hero .hero-actions{gap:8px 14px}
+  .hero-art{border-radius:20px}
+}
+@media(prefers-reduced-motion:reduce){.hero-stack .mock{will-change:auto}}
+/* Extremely short landscape windows (including high desktop zoom): stay readable
+   while using tighter spacing and keeping the calls to action together. */
+@media(min-width:761px) and (max-height:500px){
+  .hero{--hero-pad:10px;gap:16px}
+  .hero h1{font-size:clamp(2.5rem,min(14cqi,9.4svh),4.2rem);line-height:.9;margin:9px 0 8px}
+  .hero .hero-role{margin-bottom:3px;line-height:1.35}
+  .hero .hero-focus{margin-bottom:5px;line-height:1.4}
+  .hero-copy>p:not(.hero-role):not(.hero-focus){line-height:1.35;margin-bottom:9px}
+  .hero .hero-actions{gap:8px 12px}
+  .hero .hero-actions .pill{font-size:13px;padding:10px 14px;gap:8px}
+  .hero .hero-actions .text-link{font-size:13px;padding:8px 0}
+}
