@@ -1,9 +1,9 @@
-# Nexotrazo public-safe archive — v03
+# Nexotrazo public-safe archive — v04
 
-Creative portfolio showcase
+Interactive demo experiment and contact form
 
-Original source commit: `5887352ef37ce810fcdcfcb0b42796814eb0ba58` (recorded 2026-12-24 13:10:32 -0600).
+Original source commit: `53c3196efac24e0b88dcd4892d4f5a07edf6e0d7` (recorded 2026-12-24 13:24:32 -0600).
 
-Include the approved creative design gallery. Present the freelance work as a design contribution; retain original ownership and avoid client contact details.
+Remove All/Featured buttons; add category-specific filtering, interactive demo prototypes, contact fields and archive reference options. The uniform rebuilt demos later caused a fidelity problem.
 
 This branch snapshot is the historical portfolio-authored HTML/CSS/JS and Nexotrazo SVG identity, with contact details redacted. This is not a production mirror. Private original client HTML/CSS/font files, original captures, photos, PDF/resume and project image assets are intentionally excluded. See main README for recovery of the verified private Git bundle. Never republish historical code or enable client submissions without review.

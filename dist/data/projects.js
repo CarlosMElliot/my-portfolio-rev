@@ -16,7 +16,10 @@ window.PORTFOLIO_PROJECTS = [
       "A prominent diagnostic CTA gives visitors a clear route from exploration to inquiry."
     ],
     "mobile": true,
-    "roleNote": "Corporate website redesign. Exact delivery scope and outcomes can be confirmed in discussion."
+    "roleNote": "Corporate website redesign. Exact delivery scope and outcomes can be confirmed in discussion.",
+    "demo": true,
+    "originalUrl": "https://workcorp-nicaragua-v3.vercel.app/",
+    "originalNote": "Original captured address; current availability not confirmed."
   },
   {
     "slug": "loud-looks-studio",
@@ -35,7 +38,8 @@ window.PORTFOLIO_PROJECTS = [
       "Service categories and a first-appointment promotion create clear next steps."
     ],
     "mobile": false,
-    "roleNote": "Professional client project. Individual responsibilities and performance results are available to discuss and should be confirmed before publication."
+    "roleNote": "Professional client project. Individual responsibilities and performance results are available to discuss and should be confirmed before publication.",
+    "demo": true
   },
   {
     "slug": "barry-helm",
@@ -54,7 +58,9 @@ window.PORTFOLIO_PROJECTS = [
       "Service-specific CTAs connect each offering to the overall journey."
     ],
     "mobile": false,
-    "roleNote": "Professional client project. Individual responsibilities and performance results are available to discuss and should be confirmed before publication."
+    "roleNote": "Professional client project. Individual responsibilities and performance results are available to discuss and should be confirmed before publication.",
+    "demo": true,
+    "originalUrl": "https://www.barryhelm.com/"
   },
   {
     "slug": "territory-fence",
@@ -73,7 +79,9 @@ window.PORTFOLIO_PROJECTS = [
       "Contact information and FAQs support visitors evaluating installation services."
     ],
     "mobile": false,
-    "roleNote": "Professional client project. Individual responsibilities and performance results are available to discuss and should be confirmed before publication."
+    "roleNote": "Professional client project. Individual responsibilities and performance results are available to discuss and should be confirmed before publication.",
+    "demo": true,
+    "originalUrl": "https://www.territoryfencellc.com/"
   },
   {
     "slug": "table4one",
@@ -92,7 +100,9 @@ window.PORTFOLIO_PROJECTS = [
       "The contact section provides a practical final step."
     ],
     "mobile": false,
-    "roleNote": "Professional client project. Individual responsibilities and performance results are available to discuss and should be confirmed before publication."
+    "roleNote": "Professional client project. Individual responsibilities and performance results are available to discuss and should be confirmed before publication.",
+    "demo": true,
+    "originalUrl": "https://www.table4one-ca.com/"
   },
   {
     "slug": "creative-portfolio",
@@ -119,6 +129,50 @@ window.PORTFOLIO_PROJECTS = [
         "caption": "Editorial introduction — a distinct narrative spread using the same purple-and-orange identity.",
         "alt": "Cropped editorial introduction with a purple background, orange emphasis and two-column Spanish copy."
       }
-    ]
+    ],
+    "demo": true,
+    "pdf": "assets/projects/creative-portfolio/creative-portfolio-excerpts.pdf"
+  },
+  {
+    "slug": "detailing-lab",
+    "name": "Detail / Lab",
+    "type": "Automotive service design",
+    "category": "Design Lab",
+    "year": "2026",
+    "featured": false,
+    "color": "#ff793b",
+    "tag": "Redesign exercise · concept",
+    "headline": "Replace placeholder copy with a clear service-choice experience.",
+    "context": "The archived auto-detailing project had a compelling visual direction but unrelated template copy and an unclear customer journey. This new, independently presented redesign exercise explores a focused service catalog and simulated inquiry flow.",
+    "decisions": [
+      "Lead with a specific automotive-care proposition instead of unrelated template language.",
+      "Group the catalog by exterior, interior and protection rather than presenting competing calls to action.",
+      "Use a controlled dark-and-orange system and remove unverifiable testimonials and pricing."
+    ],
+    "mobile": false,
+    "roleNote": "AI-assisted portfolio redesign study based on the supplied archive. Not an actual client implementation or a claim of measurable business results.",
+    "kind": "lab",
+    "demo": true
+  },
+  {
+    "slug": "tree-care-lab",
+    "name": "Canopy / Lab",
+    "type": "Tree care & landscape design",
+    "category": "Design Lab",
+    "year": "2026",
+    "featured": false,
+    "color": "#477e50",
+    "tag": "Redesign exercise · concept",
+    "headline": "Clarify service discovery and eliminate mismatched testimonials.",
+    "context": "The archived tree-service site had too many equally weighted cards and testimonial copy referring to a different business. This new redesign study presents a clean, nature-led interface with three service categories and a simulated project inquiry.",
+    "decisions": [
+      "Replace generic and inconsistent template messaging with a focused outdoor-care proposition.",
+      "Use trees, landscapes and maintenance as first-level categories to simplify choice.",
+      "Avoid unverified testimonials, credentials and guarantees."
+    ],
+    "mobile": false,
+    "roleNote": "AI-assisted portfolio redesign study based on the supplied archive. Not an actual client implementation or a claim of measurable business results.",
+    "kind": "lab",
+    "demo": true
   }
 ];
