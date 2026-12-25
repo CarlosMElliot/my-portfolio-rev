@@ -175,10 +175,18 @@ function wireStory(){
 }
 function showCase(p){
  isHome=false;
+ // Reset inherited gallery/history scroll position before replacing the page.
+ window.scrollTo({top:0,left:0,behavior:'instant'});
  const index=projects.indexOf(p),next=projects[(index+1)%projects.length];
  root.innerHTML='<article class="shell case reveal refined-case"><a class="back" href="#work">All projects</a><div class="case-head"><div><div class="kicker">'+esc(p.type)+'</div><h1>'+esc(p.name)+'</h1></div><h2>'+esc(p.headline)+'</h2></div>'+caseSummary(p)+casePreview(p)+caseStudy(p)+'<a class="next-project" href="#project/'+encodeURIComponent(next.slug)+'"><div><span class="kicker">Next project</span><strong>'+esc(next.name)+'</strong></div><span class="arrow" aria-hidden="true">↗</span></a></article>';
  document.title=p.name+' — '+profile.name;
  wireCasePreview(p);wireStory();wireWireframe(p);wireUXDossier(p);wireTypography(p);wireRevamp(p);
+ // Move keyboard focus to the new project without bringing a lower element into view.
+ const casePage=root.firstElementChild,heading=casePage?.querySelector('h1');
+ if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}
+ window.scrollTo({top:0,left:0,behavior:'instant'});
+ // Guard against layout/fragment restoration during the first render.
+ requestAnimationFrame(()=>{if(root.firstElementChild===casePage)window.scrollTo({top:0,left:0,behavior:'instant'});});
 }
 function route(){
  const requested=location.hash.slice(1)||'home';
@@ -196,4 +204,5 @@ function route(){
 }
 root.addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(b){filter=b.dataset.filter;updateGrid()}});
 document.querySelector('.skip')?.addEventListener('click',e=>{e.preventDefault();root.focus();root.scrollIntoView({block:'start'});});
+if('scrollRestoration' in history)history.scrollRestoration='manual';
 window.addEventListener('hashchange',route);route();
