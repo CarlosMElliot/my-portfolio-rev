@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1084" height="150" viewBox="0 0 1084 150">
+  <title>Nexotrazo</title>
+  <g fill="#e3ff79" transform="translate(0 4) scale(.602)">
+    <path d="M0 0h75l135 89v55L57 54v182H0z"/>
+    <path d="M229 0h57v236h-80L75 154V99l154 89z"/>
+  </g>
+  <g fill="#f3f3e9" transform="translate(0 25)">
+    <path transform="translate(205)" d="M0 0h24l45 62V0h23v100H68L23 39v61H0z"/>
+    <path transform="translate(304)" d="M0 0h76v22H23v17h48v21H23v18h55v22H0z"/>
+    <path transform="translate(389)" d="M0 0h27l18 30L64 0h26L59 49l32 51H64L45 68l-19 32H0l32-51z"/>
+    <path transform="translate(485)" fill-rule="evenodd" d="M50-2a52 52 0 1 1 0 104 52 52 0 0 1 0-104zm0 23a29 29 0 1 0 0 58 29 29 0 0 0 0-58z"/>
+    <path transform="translate(592)" d="M0 0h87v23H55v77H32V23H0z"/>
+    <path transform="translate(686)" fill-rule="evenodd" d="M0 0h45c30 0 44 14 44 36 0 15-8 26-21 32l25 32H65L43 72H23v28H0zm23 21v30h20c15 0 22-5 22-15s-7-15-22-15z"/>
+    <path transform="translate(783)" fill-rule="evenodd" d="M39 0h23l41 100H78l-9-23H30l-9 23H-3zm-1 56h23L50 26z"/>
+    <path transform="translate(890)" d="M0 0h84v19L30 78h56v22H0V80l55-58H0z"/>
+    <path transform="translate(983)" fill-rule="evenodd" d="M50-2a52 52 0 1 1 0 104 52 52 0 0 1 0-104zm0 23a29 29 0 1 0 0 58 29 29 0 0 0 0-58z"/>
+  </g>
+</svg>
