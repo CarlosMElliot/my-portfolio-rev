@@ -1,0 +1,711 @@
+[
+  {
+    "version": 1,
+    "sha": "3d25304643c6db92ab94bc5c61b81b6a16fd38b2",
+    "timestamp": "2026-12-24 12:30:28 -0600",
+    "title": "Initial editorial portfolio and approved case previews",
+    "details": "Initial static HTML/CSS/JS, project records, reusable project cards, hash routing, case previews, filter buttons, and dark palette. The first curated site intentionally excluded some review-stage designs. Original client material was not treated as authored platform code.",
+    "source_files": 6,
+    "changed_source": [
+      "A .openai/hosting.json",
+      "A dist/.gitignore",
+      "A dist/README.md",
+      "A dist/css/style.css",
+      "A dist/data/profile.js",
+      "A dist/data/projects.js",
+      "A dist/index.html",
+      "A dist/js/app.js"
+    ],
+    "withheld_changes": {
+      "asset (withheld unless approved brand identity)": 1,
+      "project visual asset (withheld)": 11
+    },
+    "archive_bytes": 3975348,
+    "archive_sha": "9fe379f74f8467db96f5853b133a8856277354f8",
+    "archive_url": "https://github.com/CarlosMElliot/my-portfolio-rev/commit/9fe379f74f8467db96f5853b133a8856277354f8"
+  },
+  {
+    "version": 2,
+    "sha": "24e14d119416c38ea790ad2218f499f60879cfd4",
+    "timestamp": "2026-12-24 12:58:13 -0600",
+    "title": "Personal positioning, résumé and capabilities",
+    "details": "Add professional positioning, skills, process, employment and motion-study sections; tailored résumé and profile data. Separate broad UX, engineering and automation capabilities from specific case evidence.",
+    "source_files": 6,
+    "changed_source": [
+      "M dist/README.md",
+      "M dist/css/style.css",
+      "M dist/data/profile.js",
+      "M dist/index.html",
+      "M dist/js/app.js"
+    ],
+    "withheld_changes": {
+      "asset (withheld unless approved brand identity)": 2,
+      "private/public résumé source (withheld from historical branch)": 1
+    },
+    "archive_bytes": 4027208,
+    "archive_sha": "3808e0cbe9660897307184975837c14e46991dc1",
+    "archive_url": "https://github.com/CarlosMElliot/my-portfolio-rev/commit/3808e0cbe9660897307184975837c14e46991dc1"
+  },
+  {
+    "version": 3,
+    "sha": "5887352ef37ce810fcdcfcb0b42796814eb0ba58",
+    "timestamp": "2026-12-24 13:10:32 -0600",
+    "title": "Creative portfolio showcase",
+    "details": "Include the approved creative design gallery. Present the freelance work as a design contribution; retain original ownership and avoid client contact details.",
+    "source_files": 6,
+    "changed_source": [
+      "M dist/README.md",
+      "M dist/css/style.css",
+      "M dist/data/projects.js",
+      "M dist/js/app.js"
+    ],
+    "withheld_changes": {
+      "project visual asset (withheld)": 2
+    },
+    "archive_bytes": 4231673,
+    "archive_sha": "47708adafca4d84f7523ec65156f4f0bda176e20",
+    "archive_url": "https://github.com/CarlosMElliot/my-portfolio-rev/commit/47708adafca4d84f7523ec65156f4f0bda176e20"
+  },
+  {
+    "version": 4,
+    "sha": "53c3196efac24e0b88dcd4892d4f5a07edf6e0d7",
+    "timestamp": "2026-12-24 13:24:32 -0600",
+    "title": "Interactive demo experiment and contact form",
+    "details": "Remove All/Featured buttons; add category-specific filtering, interactive demo prototypes, contact fields and archive reference options. The uniform rebuilt demos later caused a fidelity problem.",
+    "source_files": 10,
+    "changed_source": [
+      "M dist/README.md",
+      "M dist/css/style.css",
+      "A dist/data/demos.js",
+      "M dist/data/projects.js",
+      "A dist/demos/demo.css",
+      "A dist/demos/demo.js",
+      "A dist/demos/index.html",
+      "M dist/js/app.js"
+    ],
+    "withheld_changes": {
+      "asset (withheld unless approved brand identity)": 28,
+      "project visual asset (withheld)": 1
+    },
+    "archive_bytes": 7538776,
+    "archive_sha": "dc3f8e378469be0ad08a4ea33f91c665df2293bb",
+    "archive_url": "https://github.com/CarlosMElliot/my-portfolio-rev/commit/dc3f8e378469be0ad08a4ea33f91c665df2293bb"
+  },
+  {
+    "version": 5,
+    "sha": "5af431859340593d3090bf409fe6b84c14e1c718",
+    "timestamp": "2026-12-24 13:35:09 -0600",
+    "title": "Original captured sites and delivery form",
+    "details": "Integrate locally saved original HTML captures and assets instead of treating rebuilt templates as delivered work. Try a FormSubmit endpoint after collecting name, email/phone and message. Local client forms/widgets remain disabled. Do not publish these raw archives publicly.",
+    "source_files": 10,
+    "changed_source": [
+      "M dist/README.md",
+      "M dist/css/style.css",
+      "M dist/data/projects.js",
+      "M dist/js/app.js"
+    ],
+    "withheld_changes": {
+      "project visual asset (withheld)": 6,
+      "local website capture assets (withheld)": 548
+    },
+    "archive_bytes": 47288045,
+    "archive_sha": "754a32264143ec28ac41361c029de69d04a17520",
+    "archive_url": "https://github.com/CarlosMElliot/my-portfolio-rev/commit/754a32264143ec28ac41361c029de69d04a17520"
+  },
+  {
+    "version": 6,
+    "sha": "78e693dc165c1539eab151708e6e4d785acf3ced",
+    "timestamp": "2026-12-24 13:43:52 -0600",
+    "title": "Restore client originals, add attribution and case stories",
+    "details": "Restore the actual detail and fencing design context; add Ceramic Enthusiasts with credited original authorship and include other approved originals. Consolidate projects and aliases; add challenge, approach, validation, outcome and role notes. Live links remained an issue for the next feedback.",
+    "source_files": 9,
+    "changed_source": [
+      "M dist/README.md",
+      "M dist/css/style.css",
+      "D dist/data/demos.js",
+      "M dist/data/projects.js",
+      "M dist/demos/demo.js",
+      "M dist/demos/index.html",
+      "M dist/js/app.js"
+    ],
+    "withheld_changes": {
+      "asset (withheld unless approved brand identity)": 28,
+      "project visual asset (withheld)": 9,
+      "local website capture assets (withheld)": 1
+    },
+    "archive_bytes": 38497998,
+    "archive_sha": "79de2c2a2c901a4c26d0f0ae70fd9565ef0dddbd",
+    "archive_url": "https://github.com/CarlosMElliot/my-portfolio-rev/commit/79de2c2a2c901a4c26d0f0ae70fd9565ef0dddbd"
+  },
+  {
+    "version": 7,
+    "sha": "5751f20caeb74ed0df083758f27e9b3285c8320e",
+    "timestamp": "2026-12-24 15:14:48 -0600",
+    "title": "High-resolution previews and honest email fallback",
+    "details": "Increase thumbnail and creative image resolution; remove external live-site route from the project experience. Try a configurable Google Apps Script relay only if configured, with an explicit fallback. Do not claim inbox delivery without an actual received message.",
+    "source_files": 9,
+    "changed_source": [
+      "M dist/README.md",
+      "M dist/css/style.css",
+      "M dist/data/projects.js",
+      "M dist/demos/demo.css",
+      "M dist/demos/demo.js",
+      "M dist/js/app.js"
+    ],
+    "withheld_changes": {
+      "project visual asset (withheld)": 13,
+      "local website capture assets (withheld)": 8
+    },
+    "archive_bytes": 54178620,
+    "archive_sha": "0c9c389ecbc6c498495a9a9174b052fe2474c86f",
+    "archive_url": "https://github.com/CarlosMElliot/my-portfolio-rev/commit/0c9c389ecbc6c498495a9a9174b052fe2474c86f"
+  },
+  {
+    "version": 8,
+    "sha": "4e7dbe74ec736494478320e733be344f16989db5",
+    "timestamp": "2026-12-24 15:23:19 -0600",
+    "title": "Complete María portfolio presentation",
+    "details": "Remove PDF viewer controls; present the complete permitted María design in coherent sections, rather than an incomplete crop. Retain high-quality web and creative assets and exclude private contact information.",
+    "source_files": 9,
+    "changed_source": [
+      "M dist/README.md",
+      "M dist/css/style.css",
+      "M dist/data/projects.js",
+      "M dist/demos/demo.css",
+      "M dist/demos/demo.js",
+      "M dist/demos/index.html",
+      "M dist/js/app.js"
+    ],
+    "withheld_changes": {
+      "project visual asset (withheld)": 13
+    },
+    "archive_bytes": 56038164,
+    "archive_sha": "477b866112af164fe2ee9ecfde80eeb0e94dadab",
+    "archive_url": "https://github.com/CarlosMElliot/my-portfolio-rev/commit/477b866112af164fe2ee9ecfde80eeb0e94dadab"
+  },
+  {
+    "version": 9,
+    "sha": "656eb8513720d83b2415cd29f2ee5327a5aca088",
+    "timestamp": "2026-12-24 15:31:09 -0600",
+    "title": "Full-height original website preview and image sections",
+    "details": "Introduce section-based full-size image captures and a scaled local website canvas prototype, with full-height iframe measuring and viewport freezing. Address blur and the desire for an in-portfolio scroll rather than external navigation.",
+    "source_files": 9,
+    "changed_source": [
+      "M dist/README.md",
+      "M dist/css/style.css",
+      "M dist/data/projects.js",
+      "M dist/js/app.js"
+    ],
+    "withheld_changes": {
+      "project visual asset (withheld)": 43
+    },
+    "archive_bytes": 71428684,
+    "archive_sha": "e1984ab2994c533643555ebac6e37ac28c6acda9",
+    "archive_url": "https://github.com/CarlosMElliot/my-portfolio-rev/commit/e1984ab2994c533643555ebac6e37ac28c6acda9"
+  },
+  {
+    "version": 10,
+    "sha": "731366df6b985e5ed5910185e4e4a038d6945e72",
+    "timestamp": "2026-12-24 15:41:24 -0600",
+    "title": "Prototype original motion replay",
+    "details": "Attempt to replay retained Duda/Elementor motion metadata, reveals and parallax in the captured sites; introduce a separate motion module. Original server-side integrations and platform scripts are not reconstructed. Contact remains an independent concern.",
+    "source_files": 10,
+    "changed_source": [
+      "M dist/README.md",
+      "M dist/css/style.css",
+      "M dist/index.html",
+      "M dist/js/app.js",
+      "A dist/js/site-motion.js"
+    ],
+    "withheld_changes": {},
+    "archive_bytes": 71429543,
+    "archive_sha": "d719251150b9dc7cd2472873fcf5de8c899746a3",
+    "archive_url": "https://github.com/CarlosMElliot/my-portfolio-rev/commit/d719251150b9dc7cd2472873fcf5de8c899746a3"
+  },
+  {
+    "version": 11,
+    "sha": "7ed263c2a79338fceb8ded16c7f3b07868adc69a",
+    "timestamp": "2026-12-24 15:50:57 -0600",
+    "title": "Local interaction restoration and Gmail compose",
+    "details": "Experiment with anchor mapping and demo-only actions/booking dialogs plus parallax, and use Gmail compose as direct contact. Demo actions must not contact a real business. User reported missing original interactions and motion; fidelity was still imperfect.",
+    "source_files": 11,
+    "changed_source": [
+      "M dist/README.md",
+      "M dist/css/style.css",
+      "M dist/index.html",
+      "M dist/js/app.js",
+      "A dist/js/site-interactions.js",
+      "M dist/js/site-motion.js"
+    ],
+    "withheld_changes": {},
+    "archive_bytes": 71437092,
+    "archive_sha": "91a21ccc112cc5a8d1d2ba1cbe0a700c8acc5147",
+    "archive_url": "https://github.com/CarlosMElliot/my-portfolio-rev/commit/91a21ccc112cc5a8d1d2ba1cbe0a700c8acc5147"
+  },
+  {
+    "version": 12,
+    "sha": "372c111b7a5239476a5deb369686fbb08a390729",
+    "timestamp": "2026-12-24 15:54:08 -0600",
+    "title": "Rollback interactive changes; preserve contact path",
+    "details": "Roll back the new website interaction behavior toward the earlier preview experience; retain the direct email contact improvement. Archived motion/interaction files may remain in source but are not evidence every effect is live. Verify the actual route and preview behavior, not just files.",
+    "source_files": 11,
+    "changed_source": [
+      "M dist/README.md",
+      "M dist/css/style.css",
+      "M dist/js/app.js",
+      "M dist/js/site-interactions.js",
+      "M dist/js/site-motion.js"
+    ],
+    "withheld_changes": {},
+    "archive_bytes": 71429218,
+    "archive_sha": "76fb80a1928c759365a757479ed7d51436dfcc4f",
+    "archive_url": "https://github.com/CarlosMElliot/my-portfolio-rev/commit/76fb80a1928c759365a757479ed7d51436dfcc4f"
+  },
+  {
+    "version": 13,
+    "sha": "2b887d4dee4d00fbb7f7e301d700dc9a832d2c93",
+    "timestamp": "2026-12-24 15:58:47 -0600",
+    "title": "Project technology cards",
+    "details": "Add project-specific technologies and descriptions, tags on cards and motion-friendly presentation. Distinguish actual original implementation from the tools used to prepare the portfolio.",
+    "source_files": 11,
+    "changed_source": [
+      "M dist/README.md",
+      "M dist/css/style.css",
+      "M dist/data/projects.js",
+      "M dist/js/app.js"
+    ],
+    "withheld_changes": {},
+    "archive_bytes": 71433184,
+    "archive_sha": "31ac2eb127bb746b1365422aaf36152664b9667d",
+    "archive_url": "https://github.com/CarlosMElliot/my-portfolio-rev/commit/31ac2eb127bb746b1365422aaf36152664b9667d"
+  },
+  {
+    "version": 14,
+    "sha": "c847222e1cf9c0fb6b6171bad04a3f04525f512b",
+    "timestamp": "2026-12-24 16:09:31 -0600",
+    "title": "Personal-brand narrative and project storytelling",
+    "details": "Reframe the professional brand around design, problem-solving, engineering and strategy. Expand natural narrative and project timelines (brief, implementation/design, review and handoff). Describe low-budget business scope without inventing analytics, exact conversion results or dates.",
+    "source_files": 11,
+    "changed_source": [
+      "M dist/css/style.css",
+      "M dist/data/profile.js",
+      "M dist/data/projects.js",
+      "M dist/index.html",
+      "M dist/js/app.js"
+    ],
+    "withheld_changes": {},
+    "archive_bytes": 71436907,
+    "archive_sha": "3f34c2aa11a130112db618036fb932c8bcc81920",
+    "archive_url": "https://github.com/CarlosMElliot/my-portfolio-rev/commit/3f34c2aa11a130112db618036fb932c8bcc81920"
+  },
+  {
+    "version": 15,
+    "sha": "f1e7145218a45cca264f921063cd49387e40c1cf",
+    "timestamp": "2026-12-24 16:14:39 -0600",
+    "title": "Add Maryland DTF, Sedra and SADINT creative designs",
+    "details": "Use provided Figma exports to incorporate Maryland DTF, Sedra and SADINT as freelance/creative design contributions. Add selectable design views, high-resolution sectional exports and accurate credit; distinguish compact and expanded frames.",
+    "source_files": 11,
+    "changed_source": [
+      "M dist/css/style.css",
+      "M dist/data/profile.js",
+      "M dist/data/projects.js",
+      "M dist/js/app.js"
+    ],
+    "withheld_changes": {
+      "project visual asset (withheld)": 49
+    },
+    "archive_bytes": 81054344,
+    "archive_sha": "4628479845099580c8153f037c4f425d6bc7475c",
+    "archive_url": "https://github.com/CarlosMElliot/my-portfolio-rev/commit/4628479845099580c8153f037c4f425d6bc7475c"
+  },
+  {
+    "version": 16,
+    "sha": "7e6a1d0194fa151e637381dfe56a067e2870b063",
+    "timestamp": "2026-12-25 01:18:41 -0600",
+    "title": "Retrospective low-fidelity wireframes",
+    "details": "Add a wireframe renderer and annotated low-fidelity sketches for case studies. Label them retrospective reconstructions, not artifacts created at the time of original work; connect annotations to visible layout decisions.",
+    "source_files": 14,
+    "changed_source": [
+      "M dist/README.md",
+      "A dist/css/wireframes.css",
+      "A dist/data/wireframes.js",
+      "M dist/index.html",
+      "M dist/js/app.js",
+      "A dist/js/wireframes.js"
+    ],
+    "withheld_changes": {},
+    "archive_bytes": 81064453,
+    "archive_sha": "72f2a65d45673f21712ddd843dfeab568fff8be5",
+    "archive_url": "https://github.com/CarlosMElliot/my-portfolio-rev/commit/72f2a65d45673f21712ddd843dfeab568fff8be5"
+  },
+  {
+    "version": 17,
+    "sha": "aa4ef04438de8a5f7a2d221cdddc2e07dc52cf02",
+    "timestamp": "2026-12-25 01:24:56 -0600",
+    "title": "Toolkit section",
+    "details": "Create a categorized toolkit showcase, initially with extracted icon sprites; add Miro and existing requested design, AI, delivery tools.",
+    "source_files": 16,
+    "changed_source": [
+      "M dist/README.md",
+      "A dist/css/tools.css",
+      "A dist/data/tools.js",
+      "M dist/index.html",
+      "M dist/js/app.js"
+    ],
+    "withheld_changes": {
+      "tool icon/source asset (withheld unless approved brand identity)": 1
+    },
+    "archive_bytes": 81089079,
+    "archive_sha": "b869098caa8c1e5334df20186039bc9e6e1e56c9",
+    "archive_url": "https://github.com/CarlosMElliot/my-portfolio-rev/commit/b869098caa8c1e5334df20186039bc9e6e1e56c9"
+  },
+  {
+    "version": 18,
+    "sha": "b10acbd403a88434cd6cc35f87c652a63f4ceb30",
+    "timestamp": "2026-12-25 01:30:10 -0600",
+    "title": "Corporate default filter and official logo assets",
+    "details": "Replace screenshot-like icons with separate brand assets; Corporate becomes deterministic default after page refresh. Keep Lifestyle, Services and Creative filters without All or Featured.",
+    "source_files": 16,
+    "changed_source": [
+      "M dist/README.md",
+      "M dist/css/tools.css",
+      "M dist/data/tools.js",
+      "M dist/js/app.js"
+    ],
+    "withheld_changes": {
+      "tool icon/source asset (withheld unless approved brand identity)": 11
+    },
+    "archive_bytes": 81147832,
+    "archive_sha": "4ae788e4a2b2e0a0f5eab8906dce562313d4c7a7",
+    "archive_url": "https://github.com/CarlosMElliot/my-portfolio-rev/commit/4ae788e4a2b2e0a0f5eab8906dce562313d4c7a7"
+  },
+  {
+    "version": 19,
+    "sha": "d03807aa3b50a5b8609c630ea94f2278c5579113",
+    "timestamp": "2026-12-25 01:32:35 -0600",
+    "title": "Google Cloud, Gemini and NotebookLM",
+    "details": "Add the requested Google Cloud, Gemini and NotebookLM tools using individual brand assets and source documentation.",
+    "source_files": 16,
+    "changed_source": [
+      "M dist/data/tools.js"
+    ],
+    "withheld_changes": {
+      "tool icon/source asset (withheld unless approved brand identity)": 4
+    },
+    "archive_bytes": 81152208,
+    "archive_sha": "3d913fdcc3e3d42b5ac90deae06225468e6198a9",
+    "archive_url": "https://github.com/CarlosMElliot/my-portfolio-rev/commit/3d913fdcc3e3d42b5ac90deae06225468e6198a9"
+  },
+  {
+    "version": 20,
+    "sha": "b6fcc9303836a15968345fe8667fdf18f963435d",
+    "timestamp": "2026-12-25 01:39:27 -0600",
+    "title": "Expanded toolkit and multidisciplinary positioning diagram",
+    "details": "Expand tools to include Spline, OpenAI API, Cursor, LangChain, Python, PostgreSQL and related platforms. Add the interactive positioning diagram linking UX/UI, engineering and business strategy through problem-solving, supported by AI and automation.",
+    "source_files": 18,
+    "changed_source": [
+      "M dist/README.md",
+      "A dist/css/positioning.css",
+      "M dist/css/tools.css",
+      "M dist/data/tools.js",
+      "M dist/index.html",
+      "M dist/js/app.js",
+      "A dist/js/positioning.js"
+    ],
+    "withheld_changes": {
+      "tool icon/source asset (withheld unless approved brand identity)": 18
+    },
+    "archive_bytes": 81194361,
+    "archive_sha": "5f6b87234e53d396c4c9a60c423484747d58dae2",
+    "archive_url": "https://github.com/CarlosMElliot/my-portfolio-rev/commit/5f6b87234e53d396c4c9a60c423484747d58dae2"
+  },
+  {
+    "version": 21,
+    "sha": "26a1aa84b6d44c33cc29c7d6e1e7e2b9414df9bb",
+    "timestamp": "2026-12-25 01:43:34 -0600",
+    "title": "Analytics toolkit: Google Trends",
+    "details": "Add Google Trends to complete the requested analytics/research group.",
+    "source_files": 18,
+    "changed_source": [
+      "M dist/data/tools.js"
+    ],
+    "withheld_changes": {
+      "tool icon/source asset (withheld unless approved brand identity)": 2
+    },
+    "archive_bytes": 81194691,
+    "archive_sha": "fca0c41b145dd3e25eb2f17b3aa9286c44b198e1",
+    "archive_url": "https://github.com/CarlosMElliot/my-portfolio-rev/commit/fca0c41b145dd3e25eb2f17b3aa9286c44b198e1"
+  },
+  {
+    "version": 22,
+    "sha": "96fb42697fe54bc6ce78a2a1622a7c9ebafaa8ce",
+    "timestamp": "2026-12-25 01:51:57 -0600",
+    "title": "Project UX dossiers: personas, journeys and design palettes",
+    "details": "Add project-specific colors, proposed audience personas and journey stages with an expandable UX dossier. Treat persona and outcomes as hypotheses unless validated by primary research.",
+    "source_files": 21,
+    "changed_source": [
+      "A dist/css/ux-dossiers.css",
+      "A dist/data/ux-dossiers.js",
+      "M dist/index.html",
+      "M dist/js/app.js",
+      "A dist/js/ux-dossiers.js"
+    ],
+    "withheld_changes": {},
+    "archive_bytes": 81211234,
+    "archive_sha": "3d8eefd9b94754a3fd92eaf54c2d73adc889e098",
+    "archive_url": "https://github.com/CarlosMElliot/my-portfolio-rev/commit/3d8eefd9b94754a3fd92eaf54c2d73adc889e098"
+  },
+  {
+    "version": 23,
+    "sha": "e728017cc89f83601a32ea332d6a144045b14793",
+    "timestamp": "2026-12-25 02:02:50 -0600",
+    "title": "Independent redesign audits and strategy",
+    "details": "Audit SADINT, Maryland DTF, AAA Tree Service and Table 4 One. Add redesign strategy, identified issues and validation criteria as independent concepts, separate from earlier client delivery.",
+    "source_files": 24,
+    "changed_source": [
+      "A dist/css/revamps.css",
+      "A dist/data/revamps.js",
+      "M dist/index.html",
+      "M dist/js/app.js",
+      "A dist/js/revamps.js"
+    ],
+    "withheld_changes": {
+      "concept visual asset (withheld)": 8
+    },
+    "archive_bytes": 83381492,
+    "archive_sha": "2c8f8f13bae743b901225c69b23967fbfa8214d7",
+    "archive_url": "https://github.com/CarlosMElliot/my-portfolio-rev/commit/2c8f8f13bae743b901225c69b23967fbfa8214d7"
+  },
+  {
+    "version": 24,
+    "sha": "de102ae2dc7e85eda299bc8c81f16f8c887113c7",
+    "timestamp": "2026-12-25 02:23:13 -0600",
+    "title": "Distinct full-page redesign concepts",
+    "details": "Replace similar-looking partial concepts with distinct standalone full landing-page studies, separate CSS/JS per concept with shared utilities; use appropriate imagery, structure and actions for each industry.",
+    "source_files": 38,
+    "changed_source": [
+      "A dist/concepts/aaa-tree-service.html",
+      "A dist/concepts/aaa.css",
+      "A dist/concepts/aaa.js",
+      "A dist/concepts/common.css",
+      "A dist/concepts/common.js",
+      "A dist/concepts/maryland-dtf.html",
+      "A dist/concepts/maryland.css",
+      "A dist/concepts/maryland.js",
+      "A dist/concepts/sadint.css",
+      "A dist/concepts/sadint.html",
+      "A dist/concepts/sadint.js",
+      "A dist/concepts/table.css",
+      "A dist/concepts/table.js",
+      "A dist/concepts/table4one.html",
+      "M dist/css/revamps.css",
+      "M dist/js/revamps.js"
+    ],
+    "withheld_changes": {
+      "concept visual asset (withheld)": 15
+    },
+    "archive_bytes": 88192438,
+    "archive_sha": "11b1406aaa35c120f8350b308b20be44b048ba3a",
+    "archive_url": "https://github.com/CarlosMElliot/my-portfolio-rev/commit/11b1406aaa35c120f8350b308b20be44b048ba3a"
+  },
+  {
+    "version": 25,
+    "sha": "b44937c1493e0545021b317f006d2a1ebd13adbf",
+    "timestamp": "2026-12-25 02:32:52 -0600",
+    "title": "Align concept journeys, palettes, personas and disclosure",
+    "details": "Clearly label independent redesign work; align updated personas, journeys and colors with proposed solutions. Remove unsupported animated-layout options; show original and redesigned work in separate views and explain the problem being solved.",
+    "source_files": 39,
+    "changed_source": [
+      "M dist/concepts/aaa-tree-service.html",
+      "M dist/concepts/maryland-dtf.html",
+      "M dist/concepts/sadint.html",
+      "M dist/concepts/table4one.html",
+      "M dist/css/revamps.css",
+      "M dist/css/ux-dossiers.css",
+      "A dist/data/redesign-ux.js",
+      "M dist/index.html",
+      "M dist/js/app.js",
+      "M dist/js/revamps.js",
+      "M dist/js/ux-dossiers.js",
+      "M dist/js/wireframes.js"
+    ],
+    "withheld_changes": {},
+    "archive_bytes": 88198093,
+    "archive_sha": "3c6de45fb87d5de1ecbf837eaf815c5e7acf3592",
+    "archive_url": "https://github.com/CarlosMElliot/my-portfolio-rev/commit/3c6de45fb87d5de1ecbf837eaf815c5e7acf3592"
+  },
+  {
+    "version": 26,
+    "sha": "3c2c3b80ad55e161446e2ccaea4af7ab0a177d9e",
+    "timestamp": "2026-12-25 07:50:25 -0600",
+    "title": "Project typography dossiers and updated concept thumbnails",
+    "details": "Document type families and scale across projects and generate new thumbnails for the recent redesigns. Mark measured/observed values and estimates according to data provenance; do not substitute portfolio type for original project type.",
+    "source_files": 42,
+    "changed_source": [
+      "A dist/css/typography.css",
+      "A dist/data/typography.js",
+      "M dist/index.html",
+      "M dist/js/app.js",
+      "A dist/js/typography.js"
+    ],
+    "withheld_changes": {
+      "project visual asset (withheld)": 4
+    },
+    "archive_bytes": 88703626,
+    "archive_sha": "7da80d976e81fe2b210f45d1fa3b9973499530c1",
+    "archive_url": "https://github.com/CarlosMElliot/my-portfolio-rev/commit/7da80d976e81fe2b210f45d1fa3b9973499530c1"
+  },
+  {
+    "version": 27,
+    "sha": "78cc7b09b009ad298cc3f07796915740a731b48d",
+    "timestamp": "2026-12-25 08:19:14 -0600",
+    "title": "Information architecture refinement experiment",
+    "details": "Test an alternate multipage information architecture and progressive disclosure to reduce clutter. Separate Work, About, Capabilities and Lab pages; reorganize projects and disclosure panels. The owner disliked the changed homepage.",
+    "source_files": 43,
+    "changed_source": [
+      "A dist/css/refinement.css",
+      "M dist/index.html",
+      "M dist/js/app.js",
+      "M dist/js/revamps.js",
+      "M dist/js/ux-dossiers.js"
+    ],
+    "withheld_changes": {},
+    "archive_bytes": 88712077,
+    "archive_sha": "b4fda8adca5b3d59143196380b862ff006c1dbcf",
+    "archive_url": "https://github.com/CarlosMElliot/my-portfolio-rev/commit/b4fda8adca5b3d59143196380b862ff006c1dbcf"
+  },
+  {
+    "version": 28,
+    "sha": "974838e92e35d5b4d037517f5ddbe618470ef79d",
+    "timestamp": "2026-12-25 08:26:59 -0600",
+    "title": "Restore original homepage; retain refined project views",
+    "details": "Rollback the homepage/navigation to the approved single-page hero and sections while retaining the improved case-study views: summary, controlled preview, attribution and expandable design process. Preserve Corporate default.",
+    "source_files": 43,
+    "changed_source": [
+      "M dist/css/refinement.css",
+      "M dist/index.html",
+      "M dist/js/app.js"
+    ],
+    "withheld_changes": {},
+    "archive_bytes": 88709223,
+    "archive_sha": "0a8061ecb4c902b75f387e778137cc74f1089e93",
+    "archive_url": "https://github.com/CarlosMElliot/my-portfolio-rev/commit/0a8061ecb4c902b75f387e778137cc74f1089e93"
+  },
+  {
+    "version": 29,
+    "sha": "b7bddb8cc2a5ab573423739d02ef86533abcbdb1",
+    "timestamp": "2026-12-25 08:32:24 -0600",
+    "title": "Fix project-opening scroll restoration",
+    "details": "Fix inherited scroll causing project detail to open near the lower accordion area. Reset scroll before/after render, focus the new heading without scroll, guard delayed route restoration.",
+    "source_files": 43,
+    "changed_source": [
+      "M dist/js/app.js"
+    ],
+    "withheld_changes": {},
+    "archive_bytes": 88710608,
+    "archive_sha": "d8cce8ce3c4fb61aa770134747ca58c1437b6fcb",
+    "archive_url": "https://github.com/CarlosMElliot/my-portfolio-rev/commit/d8cce8ce3c4fb61aa770134747ca58c1437b6fcb"
+  },
+  {
+    "version": 30,
+    "sha": "355ad6a6d45425cd97e422245a8b6284118942e0",
+    "timestamp": "2026-12-25 08:39:20 -0600",
+    "title": "WORKCORP before/after and homepage refresh behavior",
+    "details": "Classify WORKCORP as a delivered redesign; add original website reference and before/after rationale; do not claim authorship of baseline. On refresh reset non-project homepage anchors to top while retaining direct case and contact-sent routes.",
+    "source_files": 43,
+    "changed_source": [
+      "M dist/css/refinement.css",
+      "M dist/data/projects.js",
+      "M dist/js/app.js"
+    ],
+    "withheld_changes": {
+      "project visual asset (withheld)": 2
+    },
+    "archive_bytes": 89667504,
+    "archive_sha": "71caaef35884abfb14d817d206a08b0c4bcd3d4d",
+    "archive_url": "https://github.com/CarlosMElliot/my-portfolio-rev/commit/71caaef35884abfb14d817d206a08b0c4bcd3d4d"
+  },
+  {
+    "version": 31,
+    "sha": "7e2c7b435d33a44fc16b2e640fb15f44748b357a",
+    "timestamp": "2026-12-25 08:46:38 -0600",
+    "title": "Nexotrazo wordmark, mark and favicon",
+    "details": "Implement approved custom Nexotrazo identity (lime interlocking mark + light wordmark, responsive small mark and favicon). Replace header/footer lockups, reuse existing identity color system.",
+    "source_files": 47,
+    "changed_source": [
+      "A dist/css/brand.css",
+      "M dist/index.html",
+      "M dist/js/app.js"
+    ],
+    "withheld_changes": {
+      "asset (withheld unless approved brand identity)": 3
+    },
+    "archive_bytes": 89668407,
+    "archive_sha": "978d346ad02accd71aba88965be4e7e5269633f4",
+    "archive_url": "https://github.com/CarlosMElliot/my-portfolio-rev/commit/978d346ad02accd71aba88965be4e7e5269633f4"
+  },
+  {
+    "version": 32,
+    "sha": "34747cdd743c72bd7422a4156685bf3ea329ad6b",
+    "timestamp": "2026-12-25 08:51:52 -0600",
+    "title": "Viewport-responsive hero and card framing",
+    "details": "Fit the hero within available viewport rather than a fixed-height artboard. Use container-size typography, viewport-height budget, responsive grid, measured sticky-header height and mobile stacking. Keep emphasis and both calls to action readable.",
+    "source_files": 48,
+    "changed_source": [
+      "A dist/css/hero-responsive.css",
+      "M dist/index.html",
+      "M dist/js/app.js"
+    ],
+    "withheld_changes": {},
+    "archive_bytes": 89667582,
+    "archive_sha": "5bb2e563aa0b08ba583fbb0c8fca0e16782bc72a",
+    "archive_url": "https://github.com/CarlosMElliot/my-portfolio-rev/commit/5bb2e563aa0b08ba583fbb0c8fca0e16782bc72a"
+  },
+  {
+    "version": 33,
+    "sha": "91a2d92069ab97a09a5a087c9380f857f995d97f",
+    "timestamp": "2026-12-25 08:55:52 -0600",
+    "title": "Fix footer logo flash during initialization",
+    "details": "Fix duplicate logo flash: header and footer appeared adjacent while main was empty. Reserve initial main height and hide the footer until main renders; keep normal footer after load.",
+    "source_files": 48,
+    "changed_source": [
+      "M dist/index.html"
+    ],
+    "withheld_changes": {},
+    "archive_bytes": 89668845,
+    "archive_sha": "96c85896e2d111d95a5c420efcec992b4ec82a91",
+    "archive_url": "https://github.com/CarlosMElliot/my-portfolio-rev/commit/96c85896e2d111d95a5c420efcec992b4ec82a91"
+  },
+  {
+    "version": 34,
+    "sha": "d4a0ad3cd5dcca77bd491ef52d03317e2455a00c",
+    "timestamp": "2026-12-25 08:59:19 -0600",
+    "title": "Animated Nexotrazo loading introduction",
+    "details": "Add a short original CSS/SVG logo introduction: two mark shapes assemble, wordmark reveals, fade to the loaded page. Include skip, timeout and reduced-motion. Measured in browser: curtain removed after about 1.6 seconds on normal load.",
+    "source_files": 48,
+    "changed_source": [
+      "M dist/index.html",
+      "M dist/js/app.js"
+    ],
+    "withheld_changes": {},
+    "archive_bytes": 89673799,
+    "archive_sha": "9ebe1676e460b126ab956be4f28097604beb0f54",
+    "archive_url": "https://github.com/CarlosMElliot/my-portfolio-rev/commit/9ebe1676e460b126ab956be4f28097604beb0f54"
+  },
+  {
+    "version": 35,
+    "sha": "2a34d163c495d543066907cef90e5a59854c9edf",
+    "timestamp": "2026-12-25 09:04:16 -0600",
+    "title": "Restore animated hero showcase and pointer interaction",
+    "details": "Restore interactive hero stack after responsive CSS overrode hover transforms. Separate continuous translation/rotation from responsive placement; pointer tilt, fan and focus, pause/resume, visibility-aware animation. Check links and preserve layout. No original client site animations were re-enabled by this change.",
+    "source_files": 48,
+    "changed_source": [
+      "M dist/css/hero-responsive.css",
+      "M dist/js/app.js"
+    ],
+    "withheld_changes": {},
+    "archive_bytes": 89675177,
+    "archive_sha": "26c87901287390d1c6f86ebb56bfe3c6edf37f43",
+    "archive_url": "https://github.com/CarlosMElliot/my-portfolio-rev/commit/26c87901287390d1c6f86ebb56bfe3c6edf37f43"
+  }
+]
