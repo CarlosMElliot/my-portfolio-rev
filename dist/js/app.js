@@ -213,7 +213,7 @@ function projectTechnologies(p){
 }
 function caseSummary(p){
  const d=p.caseStudy;
- return '<div class="case-summary"><div><span>My contribution</span><strong>'+esc(d.role)+'</strong></div><div><span>Project scope</span><strong>'+esc(d.scope)+'</strong></div><div class="case-actions">'+(p.originalArchive?'<button type="button" id="interact-site" aria-pressed="false" class="text-link">Animated layout</button>':'')+'<button type="button" id="read-study" class="text-link">Read case study ↓</button>'+(window.WIREFRAME_STUDIES[p.slug]?'<button type="button" id="read-wireframes" class="text-link">Wireframe study</button>':'')+(window.PORTFOLIO_UX_DOSSIERS[p.slug]?'<button type="button" id="read-ux-dossier" class="text-link">UX foundations</button>':'')+'</div></div>';
+ return '<div class="case-summary"><div><span>My contribution</span><strong>'+esc(d.role)+'</strong></div><div><span>Project scope</span><strong>'+esc(d.scope)+'</strong></div><div class="case-actions">'+(p.originalArchive?'<button type="button" id="interact-site" aria-pressed="false" class="text-link">Animated layout</button>':'')+'<button type="button" id="read-study" class="text-link">Read case study ↓</button>'+(window.WIREFRAME_STUDIES[p.slug]?'<button type="button" id="read-wireframes" class="text-link">Wireframe study</button>':'')+(window.PORTFOLIO_UX_DOSSIERS[p.slug]?'<button type="button" id="read-ux-dossier" class="text-link">UX foundations</button>':'')+(window.PORTFOLIO_REVAMPS[p.slug]?'<button type="button" id="read-revamp" class="text-link">Revamp proposal</button>':'')+'</div></div>';
 }
 function caseStudy(p){
  const d=p.caseStudy;
@@ -222,7 +222,7 @@ function caseStudy(p){
  const phases=p.kind==='creative'?['Brief','Design','Review','Design handoff']:['Brief','Design & implementation','Review & refinement','Delivery'];
  const text=[d.challenge,d.approach,d.validation,d.outcome];
  const timeline='<section class="project-journey" aria-label="Project journey"><h3>Project journey</h3><ol class="story-timeline">'+phases.map((phase,i)=>'<li class="story-step"><div class="story-phase"><span>'+esc(phase)+'</span></div><div class="story-content"><h4>'+esc(d.timelineTitles?.[i]||phase)+'</h4><p>'+esc(text[i])+'</p></div></li>').join('')+'</ol></section>';
- return '<section id="case-study" class="case-story" aria-label="Case study"><div class="study-heading"><div><span class="kicker">Case study</span><h2>'+esc(d.storyTitle||'From challenge to delivery.')+'</h2></div><div class="study-tools"><h3>Focus & capabilities</h3>'+chips(d.tools)+'</div></div>'+timeline+wireframeStudy(p)+uxDossier(p)+'<div class="case-details study-decisions"><h2>Key design decisions</h2><div class="decisions">'+decisions+'</div></div>'+(d.engagement?'<aside class="engagement-note"><h3>Working within the original scope</h3><p>'+esc(d.engagement)+'</p></aside>':'')+'<div class="study-grid study-future">'+part('What I would improve next',d.next)+part('My role & attribution',p.roleNote)+'</div></section>';
+ return '<section id="case-study" class="case-story" aria-label="Case study"><div class="study-heading"><div><span class="kicker">Case study</span><h2>'+esc(d.storyTitle||'From challenge to delivery.')+'</h2></div><div class="study-tools"><h3>Focus & capabilities</h3>'+chips(d.tools)+'</div></div>'+timeline+wireframeStudy(p)+uxDossier(p)+revampStudy(p)+'<div class="case-details study-decisions"><h2>Key design decisions</h2><div class="decisions">'+decisions+'</div></div>'+(d.engagement?'<aside class="engagement-note"><h3>Working within the original scope</h3><p>'+esc(d.engagement)+'</p></aside>':'')+'<div class="study-grid study-future">'+part('What I would improve next',d.next)+part('My role & attribution',p.roleNote)+'</div></section>';
 }
 function wireStory(){
  storyObserver?.disconnect();storyObserver=null;
@@ -242,6 +242,7 @@ function showCase(p){
  wireStory();
  wireWireframe(p);
  wireUXDossier(p);
+ wireRevamp(p);
  window.scrollTo({top:0,behavior:'instant'});
 }
 function route(){
