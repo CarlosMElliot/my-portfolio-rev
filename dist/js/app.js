@@ -2,6 +2,7 @@
 const projects=window.PORTFOLIO_PROJECTS||[],profile=window.PORTFOLIO_PROFILE||{};
 const root=document.querySelector('main');
 let storyObserver=null;
+let showcaseObserver=null, showcasePaused=false;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const img=(p,file='cover.webp')=>'assets/projects/'+encodeURIComponent(p.slug)+'/'+file;
 const dots='<div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>';
@@ -48,15 +49,46 @@ function wireContact(){
  const status=document.getElementById('contact-status'),copy=document.getElementById('copy-email');
  copy?.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(profile.email);status.textContent='Email address copied.'}catch{status.textContent='Copy this email address manually: '+profile.email}});
 }
+function wireHeroShowcase(){
+ const art=root.querySelector('.hero-art'),toggle=art?.querySelector('.showcase-motion-toggle');
+ if(!art||!toggle)return;
+ showcaseObserver?.disconnect();
+ const sync=()=>{
+  art.classList.toggle('is-paused',showcasePaused);
+  toggle.setAttribute('aria-pressed',String(showcasePaused));
+  const label=showcasePaused?'Play showcase motion':'Pause showcase motion';
+  toggle.setAttribute('aria-label',label);toggle.title=label;
+  if(showcasePaused)resetTilt();
+ };
+ const resetTilt=()=>{
+  art.style.removeProperty('--showcase-tilt-x');
+  art.style.removeProperty('--showcase-tilt-y');
+ };
+ toggle.addEventListener('click',()=>{showcasePaused=!showcasePaused;sync();});
+ const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+ art.addEventListener('pointermove',e=>{
+  if(showcasePaused||motion.matches||e.pointerType!=='mouse')return;
+  const rect=art.getBoundingClientRect();
+  const x=(e.clientX-rect.left)/rect.width-.5,y=(e.clientY-rect.top)/rect.height-.5;
+  art.style.setProperty('--showcase-tilt-x',(-y*7).toFixed(2)+'deg');
+  art.style.setProperty('--showcase-tilt-y',(x*7).toFixed(2)+'deg');
+ });
+ art.addEventListener('pointerleave',resetTilt);
+ if('IntersectionObserver' in window){
+  showcaseObserver=new IntersectionObserver(([entry])=>art.classList.toggle('is-offscreen',!entry.isIntersecting),{threshold:0});
+  showcaseObserver.observe(art);
+ }
+ sync();
+}
 function home(){
  storyObserver?.disconnect();storyObserver=null;
  const top=projects.filter(p=>p.featured).slice(0,3);
- root.innerHTML='<section id="home" class="shell hero reveal"><div class="hero-copy"><div class="kicker">'+esc(profile.name)+' / '+esc(profile.location)+'</div><h1><span>Design with purpose.</span> <em>Build with care.</em></h1><p class="hero-role">'+esc(profile.title)+'</p><p class="hero-focus">'+esc(profile.focusLine)+'</p><p>'+esc(profile.description)+'</p><div class="hero-actions"><a href="#work" class="pill">Explore selected work <span aria-hidden="true">↘</span></a><a class="text-link" href="'+esc(profile.resume)+'" download>Download résumé ↓</a></div></div><div class="hero-art" aria-label="Featured website projects"><span class="stack-label">Selected digital experiences</span><div class="orbit"></div><div class="orbit second"></div><div class="hero-stack">'+top.map((p,i)=>mock(p,['one','two','three'][i])).join('')+'</div><span class="stack-foot">Explore a project ↗</span></div></section>'
+ root.innerHTML='<section id="home" class="shell hero reveal"><div class="hero-copy"><div class="kicker">'+esc(profile.name)+' / '+esc(profile.location)+'</div><h1><span>Design with purpose.</span> <em>Build with care.</em></h1><p class="hero-role">'+esc(profile.title)+'</p><p class="hero-focus">'+esc(profile.focusLine)+'</p><p>'+esc(profile.description)+'</p><div class="hero-actions"><a href="#work" class="pill">Explore selected work <span aria-hidden="true">↘</span></a><a class="text-link" href="'+esc(profile.resume)+'" download>Download résumé ↓</a></div></div><div class="hero-art" aria-label="Featured website projects"><span class="stack-label">Selected digital experiences</span><button type="button" class="showcase-motion-toggle" aria-label="Pause showcase motion" aria-pressed="false" title="Pause showcase motion"><span class="motion-indicator" aria-hidden="true"></span></button><div class="orbit"></div><div class="orbit second"></div><div class="hero-stack">'+top.map((p,i)=>mock(p,['one','two','three'][i])).join('')+'</div><span class="stack-foot">Explore a project ↗</span></div></section>'
  +'<section id="work" class="shell section"><div class="section-head"><div><div class="kicker">Selected work</div><h2>Built for real<br>businesses.</h2></div><p>Selected web experiences, visual identity projects and creative design across multiple industries.</p></div><div class="filters" role="group" aria-label="Filter projects">'+categories.map(c=>'<button type="button" class="filter" data-filter="'+esc(c)+'" aria-pressed="'+String(c===filter)+'">'+esc(c)+'</button>').join('')+'</div><p class="filter-status" id="filter-status" aria-live="polite"></p><div class="project-grid" aria-live="polite"></div>'+'</section>'
  +'<section id="about" class="shell section"><div class="section-head"><div><div class="kicker">About</div><h2>Design meets<br>problem-solving.</h2></div></div><div class="about-grid"><div class="about-display '+(profile.portrait?'has-portrait':'')+'">'+(profile.portrait?'<img src="'+esc(profile.portrait)+'" alt="'+esc(profile.name)+'" loading="lazy">':'')+'<div><strong>'+esc(profile.name)+'</strong><p>'+esc(profile.title)+'</p></div></div><div class="about-copy"><h3>'+esc(profile.about.heading)+'</h3>'+profile.about.paragraphs.map(p=>'<p>'+esc(p)+'</p>').join('')+'<a class="text-link" href="#disciplines">Explore my capabilities ↘</a></div></div></section>'
  +positioningSection()+disciplineSection()+toolkitSection()+processSection()+experienceSection()
  +contactSection();
- updateGrid();wireContact();wirePositioning();isHome=true;document.title=profile.name+' | Nexotrazo — '+profile.title;
+ updateGrid();wireContact();wirePositioning();wireHeroShowcase();isHome=true;document.title=profile.name+' | Nexotrazo — '+profile.title;
  const motion=root.querySelector('.motion-lab'),button=root.querySelector('.motion-toggle');
  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){motion.classList.add('paused');button.textContent='Motion disabled';button.disabled=true;}
  button.addEventListener('click',()=>{const paused=motion.classList.toggle('paused');button.setAttribute('aria-pressed',String(paused));button.textContent=paused?'Play motion':'Pause motion';});
@@ -186,6 +218,7 @@ function wireStory(){
  root.querySelectorAll('.story-step').forEach(el=>storyObserver.observe(el));
 }
 function showCase(p){
+ showcaseObserver?.disconnect();showcaseObserver=null;
  isHome=false;
  // Reset inherited gallery/history scroll position before replacing the page.
  window.scrollTo({top:0,left:0,behavior:'instant'});
