@@ -143,3 +143,6 @@
 .project-visual .browser{transform:none;will-change:auto}.project-card:hover .project-visual .browser{transform:none}.project-visual .browser img,.artwork-preview img{display:block;image-rendering:auto;filter:none}.contact-form button:disabled{opacity:.45;cursor:not-allowed;pointer-events:none}
 
 .artwork-preview{transform:none!important}
+
+/* Original creative portfolio: continuous, uninterrupted editorial showcase. */
+.creative-experience{margin:0 0 50px}.creative-canvas{display:flex;flex-direction:column;width:100%;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#24043b;box-shadow:0 20px 80px #0004}.creative-spread{display:block;width:100%;height:auto;max-width:none;object-fit:contain;margin:0}.project-card .artwork-preview img{object-fit:contain}.creative-experience .case-note{margin-top:14px}@media(max-width:560px){.creative-canvas{border-radius:10px}.creative-experience{margin-bottom:24px}}

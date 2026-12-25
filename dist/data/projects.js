@@ -310,27 +310,71 @@ window.PORTFOLIO_PROJECTS = [
       "Organize the introduction and creative story into distinct full-width spreads that can be presented as a continuous visual narrative."
     ],
     "mobile": false,
-    "roleNote": "Freelance portfolio redesign and Figma collaboration. Selected client-owned design excerpts are displayed with permission; María’s artwork, experience and credentials are not my authorship.",
+    "roleNote": "Freelance personal portfolio redesign and Figma collaboration. The portfolio presentation is my design contribution; María’s artwork, experience and credentials are her own. Private contact details have been withheld.",
     "kind": "creative",
     "gallery": [
       {
+        "file": "cover.webp",
+        "caption": "Personal brand introduction",
+        "alt": "María’s monochrome portrait and purple-and-orange personal-brand introduction"
+      },
+      {
         "file": "about.webp",
         "caption": "Editorial introduction",
-        "alt": "Spanish editorial introduction"
+        "alt": "Exploring design: María’s creative journey, interests and approach"
       },
       {
         "file": "capabilities.webp",
-        "caption": "Creative capabilities and service hierarchy",
-        "alt": "Creative capabilities spread"
+        "caption": "Creative capabilities",
+        "alt": "Photomontage, illustration, 3D design, social media marketing and photography services"
       },
       {
         "file": "tools.webp",
-        "caption": "Tools and project presentation",
-        "alt": "Software proficiency and client artwork displayed as part of the layout"
+        "caption": "Illustrator showcase",
+        "alt": "Adobe Illustrator capability and selected client artwork in an expressive editorial portfolio layout"
+      },
+      {
+        "file": "photoshop.webp",
+        "caption": "Photoshop showcase",
+        "alt": "Adobe Photoshop capability and client design work"
+      },
+      {
+        "file": "cinema-4d.webp",
+        "caption": "Cinema 4D showcase",
+        "alt": "Cinema 4D capability and dimensional creative work"
+      },
+      {
+        "file": "zbrush.webp",
+        "caption": "ZBrush showcase",
+        "alt": "ZBrush modeling and sculpture presentation"
+      },
+      {
+        "file": "indesign.webp",
+        "caption": "InDesign showcase",
+        "alt": "Adobe InDesign editorial design and publication layouts"
+      },
+      {
+        "file": "after-effects.webp",
+        "caption": "After Effects showcase",
+        "alt": "After Effects motion graphics and selected creative work"
+      },
+      {
+        "file": "social-marketing.webp",
+        "caption": "Social media design",
+        "alt": "Social media creative and marketing design showcase"
+      },
+      {
+        "file": "photography.webp",
+        "caption": "Photography",
+        "alt": "Photography presentation with a collection of portraits and visual studies"
+      },
+      {
+        "file": "contact-layout.webp",
+        "caption": "Closing contact composition",
+        "alt": "Final personal brand composition with monochrome portrait; personal contact details withheld"
       }
     ],
     "demo": true,
-    "pdf": "assets/projects/creative-portfolio/creative-portfolio-excerpts.pdf",
     "caseStudy": {
       "role": "Freelance portfolio redesign · Figma",
       "scope": "Personal portfolio redesign",
@@ -341,9 +385,9 @@ window.PORTFOLIO_PROJECTS = [
         "Portfolio storytelling"
       ],
       "challenge": "The client needed a portfolio presentation that represented her identity, range of creative work and experience in a distinctive way. The visual challenge was to establish a recognizable brand while allowing the client’s actual artwork and narrative to remain the focus.",
-      "approach": "I redesigned the visual presentation in Figma using a monochrome portrait, saturated purple and orange, oversized type and expressive illustrated accents. The editorial system progresses from personal introduction to capabilities and tool-specific project presentations, making the client’s creative range easier to understand.",
+      "approach": "I redesigned the visual presentation in Figma using a monochrome portrait, saturated purple and orange, oversized typography and expressive illustrated accents. A continuous editorial system connects the personal introduction, creative capabilities, software-specific work, social media design, photography and closing contact layout.",
       "validation": "The design review centered on hierarchy, readability, consistency and whether the layouts communicate the intended personal identity. The work was a design collaboration rather than the independent programming of a complete production application.",
-      "outcome": "Selected original redesign spreads from the supplied PDF are displayed with the client’s permission. The presentation design is my contribution; the artwork, credentials and professional experience are María’s. No lead or business performance result is claimed.",
+      "outcome": "The complete visual sequence is presented from the original redesign: introduction, capabilities, software and project showcases, social media design, photography and the closing composition. The presentation design is my contribution; the artwork, credentials and experience are María’s.",
       "next": "A potential next phase would adapt the selected spreads to a responsive web experience, establish shared typography and components, refine mobile reading order and validate the experience with the audience. This would be additional scope beyond my design contribution."
     }
   }

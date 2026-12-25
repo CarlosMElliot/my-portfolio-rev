@@ -5,7 +5,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const img=(p,file='cover.webp')=>'assets/projects/'+encodeURIComponent(p.slug)+'/'+file;
 const demoUrl=(p,embed=false)=>p.originalArchive?'originals/'+encodeURIComponent(p.slug)+'/index.html':'demos/index.html?project='+encodeURIComponent(p.slug)+(embed?'&embed=1':'');
 const dots='<div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>';
-const browser=p=>p.kind==='creative'?'<div class="artwork-preview"><img src="'+img(p)+'" alt="'+esc(p.name)+' design excerpt" width="3844" height="1910" loading="lazy"></div>':'<div class="browser">'+dots+'<img src="'+img(p)+'" alt="'+esc(p.name)+' website preview" width="1800" height="1170" loading="lazy"></div>';
+const browser=p=>p.kind==='creative'?'<div class="artwork-preview"><img src="'+img(p)+'" alt="'+esc(p.name)+' design excerpt" width="3845" height="2145" loading="lazy"></div>':'<div class="browser">'+dots+'<img src="'+img(p)+'" alt="'+esc(p.name)+' website preview" width="1800" height="1170" loading="lazy"></div>';
 const mock=(p,cl)=>'<a href="#project/'+encodeURIComponent(p.slug)+'" class="mock '+cl+'" aria-label="View '+esc(p.name)+' case study">'+dots+'<img src="'+img(p)+'" width="1800" height="1170" alt="'+esc(p.name)+' website"></a>';
 const card=p=>'<article class="project-card"><a href="#project/'+encodeURIComponent(p.slug)+'"><div class="project-visual" style="--accent:'+esc(p.color)+'">'+browser(p)+'</div><div class="card-meta"><div><h3>'+esc(p.name)+'</h3><span>'+esc(p.tag)+' · '+esc(p.type)+'</span></div><span class="arrow" aria-hidden="true">↗</span></div></a></article>';
 let isHome=false,filter=null;
@@ -58,12 +58,14 @@ function home(){
  button.addEventListener('click',()=>{const paused=motion.classList.toggle('paused');button.setAttribute('aria-pressed',String(paused));button.textContent=paused?'Play motion':'Pause motion';});
 }
 function interactiveExperience(p){
- const pdf=p.pdf?'<a class="text-link" href="'+esc(p.pdf)+'" target="_blank" rel="noopener">Open PDF document</a>':'';
  if(p.originalArchive){
    const note='Original design in an interactive portfolio preview. Navigation stays within the available sections; client submissions and external services are inactive.';
    return '<div class="interactive-experience"><div class="interactive-head"><div><span class="kicker">Original website</span><h2>Explore the original design.</h2><p>Explore the original layout, content and website journey.</p></div><div class="experience-actions"><a class="pill" href="'+demoUrl(p)+'" target="_blank" rel="noopener">Open full preview</a></div></div><div class="interactive-frame"><div class="interactive-toolbar"><div class="frame-lights" aria-hidden="true"><i></i><i></i><i></i></div><span>'+esc(p.name)+' · Original website</span>'+(p.mobile?'<div class="device-controls" role="group" aria-label="Preview device"><button type="button" data-device="desktop" aria-pressed="true">Desktop</button><button type="button" data-device="mobile" aria-pressed="false">Mobile</button></div>':'')+'</div><div class="device-stage original-stage"><iframe title="'+esc(p.name)+' original website preview" src="'+demoUrl(p,true)+'" sandbox="allow-same-origin" loading="eager" referrerpolicy="no-referrer"></iframe></div></div><p class="case-note">'+esc(note)+'</p></div>';
  }
- return '<div class="interactive-experience"><div class="interactive-head"><div><span class="kicker">Interactive document</span><h2>Explore the original design.</h2><p>Browse the approved spreads, zoom and open the PDF.</p></div><div class="experience-actions"><a class="pill" href="'+demoUrl(p)+'" target="_blank" rel="noopener">Open full document</a>'+pdf+'</div></div><div class="interactive-frame"><div class="interactive-toolbar"><div class="frame-lights" aria-hidden="true"><i></i><i></i><i></i></div><span>'+esc(p.name)+' · Original design</span><div class="device-controls" role="group" aria-label="Preview device"><button type="button" data-device="desktop" aria-pressed="true">Desktop</button><button type="button" data-device="mobile" aria-pressed="false">Mobile</button></div></div><div class="device-stage"><iframe title="'+esc(p.name)+' interactive document" src="'+demoUrl(p,true)+'" loading="eager" referrerpolicy="no-referrer"></iframe></div></div><p class="case-note">Approved design excerpts; personal contact details removed.</p></div>';
+ if(p.kind==='creative'){
+   return '<section class="creative-experience" aria-label="Full original portfolio redesign"><div class="creative-canvas">'+p.gallery.map((item,i)=>'<img class="creative-spread" src="'+img(p,item.file)+'" alt="'+esc(item.alt)+'" width="3845" height="'+(i===0?2145:2160)+'" loading="'+(i<2?'eager':'lazy')+'" decoding="async">').join('')+'</div><p class="case-note">Original freelance portfolio redesign. María’s artwork is shown in context; private contact details are withheld.</p></section>';
+ }
+ return '';
 }
 function caseSummary(p){
  const d=p.caseStudy;
