@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Nexotrazo — Carlos Mercado, Multidisciplinary Designer &amp; Developer. UX/UI, full-stack development, AI automation and digital strategy.">
 <meta name="theme-color" content="#141614">
+<!-- Prevent the footer from flashing at the top before the route renders. -->
+<style>
+  #content:empty { min-height: calc(100vh - 80px); min-height: calc(100svh - 80px); }
+  #content:empty + .site-footer { display: none !important; }
+</style>
 <title>Carlos Mercado | Nexotrazo — Multidisciplinary Designer &amp; Developer</title>
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/wireframes.css">
