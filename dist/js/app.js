@@ -5,9 +5,11 @@ let storyObserver=null;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const img=(p,file='cover.webp')=>'assets/projects/'+encodeURIComponent(p.slug)+'/'+file;
 const dots='<div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>';
-const browser=p=>p.kind==='creative'?'<div class="artwork-preview"><img src="'+img(p)+'" alt="'+esc(p.name)+' design excerpt" width="'+(p.designViews?1920:3845)+'" height="'+(p.designViews?1072:2145)+'" loading="lazy"></div>':'<div class="browser">'+dots+'<img src="'+img(p)+'" alt="'+esc(p.name)+' website preview" width="1800" height="1170" loading="lazy"></div>';
+const hasRedesign=p=>Boolean(window.PORTFOLIO_REVAMPS[p.slug]);
+const previewFile=p=>hasRedesign(p)?'redesign-cover.jpg':'cover.webp';
+const browser=p=>hasRedesign(p)?'<div class="redesign-thumbnail"><img src="'+img(p,previewFile(p))+'" alt="'+esc(p.name)+' new redesign landing page thumbnail" width="1348" height="870" loading="lazy" decoding="async"></div>':p.kind==='creative'?'<div class="artwork-preview"><img src="'+img(p)+'" alt="'+esc(p.name)+' design excerpt" width="'+(p.designViews?1920:3845)+'" height="'+(p.designViews?1072:2145)+'" loading="lazy"></div>':'<div class="browser">'+dots+'<img src="'+img(p)+'" alt="'+esc(p.name)+' website preview" width="1800" height="1170" loading="lazy"></div>';
 const mock=(p,cl)=>'<a href="#project/'+encodeURIComponent(p.slug)+'" class="mock '+cl+'" aria-label="View '+esc(p.name)+' case study">'+dots+'<img src="'+img(p)+'" width="1800" height="1170" alt="'+esc(p.name)+' website"></a>';
-const card=p=>'<article class="project-card"><a href="#project/'+encodeURIComponent(p.slug)+'"><div class="project-visual" style="--accent:'+esc(p.color)+'">'+browser(p)+'</div><div class="card-meta"><div><h3>'+esc(p.name)+'</h3><span>'+esc(p.tag)+' · '+esc(p.type)+'</span>'+(window.PORTFOLIO_REVAMPS[p.slug]?'<span class="redesign-card-label">Includes independent redesign concept</span>':'')+technologySummary(p)+'</div><span class="arrow" aria-hidden="true">↗</span></div></a></article>';
+const card=p=>'<article class="project-card"><a href="#project/'+encodeURIComponent(p.slug)+'"><div class="project-visual" style="--accent:'+esc(p.color)+'">'+browser(p)+'</div><div class="card-meta"><div><h3>'+esc(p.name)+'</h3><span>'+esc(p.tag)+' · '+esc(p.type)+'</span>'+(window.PORTFOLIO_REVAMPS[p.slug]?'<span class="redesign-card-label">Independent redesign preview</span>':'')+technologySummary(p)+'</div><span class="arrow" aria-hidden="true">↗</span></div></a></article>';
 let isHome=false,filter='Corporate';
 const clientProjects=projects;
 const projectAliases={'detailing-lab':'3d-kingdom-services','tree-care-lab':'aaa-tree-service'};
@@ -102,7 +104,7 @@ function projectTechnologies(p){
 }
 function caseSummary(p){
  const d=p.caseStudy;
- return '<div class="case-summary"><div><span>'+(window.PORTFOLIO_REVAMPS[p.slug]?'My contribution to the earlier project':'My contribution')+'</span><strong>'+esc(d.role)+'</strong></div><div><span>'+(window.PORTFOLIO_REVAMPS[p.slug]?'Earlier project scope':'Project scope')+'</span><strong>'+esc(d.scope)+'</strong></div><div class="case-actions"><button type="button" id="read-study" class="text-link">Read case study ↓</button>'+(window.WIREFRAME_STUDIES[p.slug]?'<button type="button" id="read-wireframes" class="text-link">Wireframe study</button>':'')+(window.PORTFOLIO_UX_DOSSIERS[p.slug]?'<button type="button" id="read-ux-dossier" class="text-link">'+(window.PORTFOLIO_REVAMPS[p.slug]?'Redesign UX foundations':'UX foundations')+'</button>':'')+(window.PORTFOLIO_REVAMPS[p.slug]?'<button type="button" id="read-revamp" class="text-link">Redesign case study</button>':'')+'</div></div>';
+ return '<div class="case-summary"><div><span>'+(window.PORTFOLIO_REVAMPS[p.slug]?'My contribution to the earlier project':'My contribution')+'</span><strong>'+esc(d.role)+'</strong></div><div><span>'+(window.PORTFOLIO_REVAMPS[p.slug]?'Earlier project scope':'Project scope')+'</span><strong>'+esc(d.scope)+'</strong></div><div class="case-actions"><button type="button" id="read-study" class="text-link">Read case study ↓</button>'+(window.WIREFRAME_STUDIES[p.slug]?'<button type="button" id="read-wireframes" class="text-link">Wireframe study</button>':'')+(window.PORTFOLIO_UX_DOSSIERS[p.slug]?'<button type="button" id="read-ux-dossier" class="text-link">'+(window.PORTFOLIO_REVAMPS[p.slug]?'Redesign UX foundations':'UX foundations')+'</button>':'')+(window.PORTFOLIO_REVAMPS[p.slug]?'<button type="button" id="read-revamp" class="text-link">Redesign case study</button>':'')+(window.PORTFOLIO_TYPOGRAPHY?.[p.slug]?'<button type="button" id="read-typography" class="text-link">Typography</button>':'')+'</div></div>';
 }
 function caseStudy(p){
  const d=p.caseStudy;
@@ -111,7 +113,7 @@ function caseStudy(p){
  const phases=p.kind==='creative'?['Brief','Design','Review','Design handoff']:['Brief','Design & implementation','Review & refinement','Delivery'];
  const text=[d.challenge,d.approach,d.validation,d.outcome];
  const timeline='<section class="project-journey" aria-label="Project journey"><h3>Project journey</h3><ol class="story-timeline">'+phases.map((phase,i)=>'<li class="story-step"><div class="story-phase"><span>'+esc(phase)+'</span></div><div class="story-content"><h4>'+esc(d.timelineTitles?.[i]||phase)+'</h4><p>'+esc(text[i])+'</p></div></li>').join('')+'</ol></section>';
- return '<section id="case-study" class="case-story" aria-label="Case study"><div class="study-heading"><div><span class="kicker">'+(window.PORTFOLIO_REVAMPS[p.slug]?'Earlier project / original scope':'Case study')+'</span><h2>'+esc(d.storyTitle||'From challenge to delivery.')+'</h2></div><div class="study-tools"><h3>Focus & capabilities</h3>'+chips(d.tools)+'</div></div>'+timeline+wireframeStudy(p)+(window.PORTFOLIO_REVAMPS[p.slug]?'':uxDossier(p))+'<div class="case-details study-decisions"><h2>'+(window.PORTFOLIO_REVAMPS[p.slug]?'Earlier design decisions':'Key design decisions')+'</h2><div class="decisions">'+decisions+'</div></div>'+(d.engagement?'<aside class="engagement-note"><h3>Working within the original scope</h3><p>'+esc(d.engagement)+'</p></aside>':'')+'<div class="study-grid study-future">'+part(window.PORTFOLIO_REVAMPS[p.slug]?'Earlier improvement opportunities':'What I would improve next',d.next)+part('My role & attribution',p.roleNote)+'</div>'+revampStudy(p)+(window.PORTFOLIO_REVAMPS[p.slug]?uxDossier(p):'')+'</section>';
+ return '<section id="case-study" class="case-story" aria-label="Case study"><div class="study-heading"><div><span class="kicker">'+(window.PORTFOLIO_REVAMPS[p.slug]?'Earlier project / original scope':'Case study')+'</span><h2>'+esc(d.storyTitle||'From challenge to delivery.')+'</h2></div><div class="study-tools"><h3>Focus & capabilities</h3>'+chips(d.tools)+'</div></div>'+timeline+wireframeStudy(p)+(window.PORTFOLIO_REVAMPS[p.slug]?'':uxDossier(p))+'<div class="case-details study-decisions"><h2>'+(window.PORTFOLIO_REVAMPS[p.slug]?'Earlier design decisions':'Key design decisions')+'</h2><div class="decisions">'+decisions+'</div></div>'+(d.engagement?'<aside class="engagement-note"><h3>Working within the original scope</h3><p>'+esc(d.engagement)+'</p></aside>':'')+'<div class="study-grid study-future">'+part(window.PORTFOLIO_REVAMPS[p.slug]?'Earlier improvement opportunities':'What I would improve next',d.next)+part('My role & attribution',p.roleNote)+'</div>'+revampStudy(p)+(window.PORTFOLIO_REVAMPS[p.slug]?uxDossier(p):'')+typographyStudy(p)+'</section>';
 }
 function wireStory(){
  storyObserver?.disconnect();storyObserver=null;
@@ -129,6 +131,7 @@ function showCase(p){
  wireStory();
  wireWireframe(p);
  wireUXDossier(p);
+ wireTypography(p);
  wireRevamp(p);
  window.scrollTo({top:0,behavior:'instant'});
 }
