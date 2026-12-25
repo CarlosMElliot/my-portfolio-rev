@@ -723,5 +723,26 @@
     "archive_bytes": 89675004,
     "archive_sha": "e25d208d493a941097a1f3aca80911513444f957",
     "archive_url": "https://github.com/CarlosMElliot/my-portfolio-rev/commit/e25d208d493a941097a1f3aca80911513444f957"
+  },
+  {
+    "version": 37,
+    "sha": "94749cdf1ee2aa8fbb1193147fc2c7aec5ab600c",
+    "timestamp": "2026-12-25 14:27:21 -0600",
+    "title": "Semantic typography specimen boards",
+    "details": "Replaced the typography inventory-first UI with semantic specimen boards in all 12 project case records. Independently measured 12 web variants, 385 role/location/type combinations at 1348 px and 375 px preview-frame widths, and 30 actual PDF text excerpts with page and point measurements. Specimens identify use, actual text, declared type family, weight/style, line height, responsive sizes, and local font assets when available. Desktop/compact and redesign/earlier toggles remain independent. Complete measured inventory remains collapsible. PDF examples use illustrative fonts, not inferred originals. No original client layout or contact form altered. Browser preview verified Loud Looks Studio specimen board/compact toggle and SADINT version toggle; all 12 project renderers passed syntax/static checks. Private deployment succeeded; full physical-device visual QA remains pending.",
+    "source_files": 50,
+    "changed_source": [
+      "A dist/css/type-fonts.css",
+      "M dist/css/typography.css",
+      "A dist/data/type-usage.js",
+      "M dist/index.html",
+      "M dist/js/typography.js"
+    ],
+    "withheld_changes": {
+      "dist/data/type-usage.js": "Public-safe variant excludes detailed client text excerpts and specific section labels; full evidence in owner-private hosted source."
+    },
+    "archive_bytes": 89689536,
+    "archive_sha": "741b5d250755ac85044e8fe6bdfdaeff6724d1a2",
+    "archive_url": "https://github.com/CarlosMElliot/my-portfolio-rev/commit/741b5d250755ac85044e8fe6bdfdaeff6724d1a2"
   }
 ]

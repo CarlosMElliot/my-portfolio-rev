@@ -628,3 +628,14 @@ User noticed strips of the next website section at the bottom of stacked hero ca
 - Observed source changes: `M dist/js/app.js`, `M dist/css/hero-responsive.css`
 - No changed or newly published client image files.
 - The continuing public-safe source branch is [archive/portfolio-source-current](https://github.com/CarlosMElliot/my-portfolio-rev/tree/archive/portfolio-source-current); the v01–v35 archive remains pinned. The private v36 source is preserved by the hosting repository, not included in the previously saved v01–v35 bundle.
+
+### v37 — Semantic typography specimen boards
+
+Replaced the typography inventory-first UI with semantic specimen boards in all 12 project case records. Independently measured 12 web variants, 385 role/location/type combinations at 1348 px and 375 px preview-frame widths, and 30 actual PDF text excerpts with page and point measurements. Specimens identify use, actual text, declared type family, weight/style, line height, responsive sizes, and local font assets when available. Desktop/compact and redesign/earlier toggles remain independent. Complete measured inventory remains collapsible. PDF examples use illustrative fonts, not inferred originals. No original client layout or contact form altered. Browser preview verified Loud Looks Studio specimen board/compact toggle and SADINT version toggle; all 12 project renderers passed syntax/static checks. Private deployment succeeded; full physical-device visual QA remains pending.
+
+- Original SHA: `94749cdf1ee2aa8fbb1193147fc2c7aec5ab600c`
+- Archive SHA: [`741b5d250755ac85044e8fe6bdfdaeff6724d1a2`](https://github.com/CarlosMElliot/my-portfolio-rev/commit/741b5d250755ac85044e8fe6bdfdaeff6724d1a2)
+- Original timestamp: 2026-12-25 14:27:21 -0600
+- Original version archive size: 89,689,536 bytes
+- Observed changes: `A dist/css/type-fonts.css`, `M dist/css/typography.css`, `A dist/data/type-usage.js`, `M dist/index.html`, `M dist/js/typography.js`.
+- Public-safe archive has reduced client excerpts; exact full evidence and original fonts stay in the owner-private hosted source.

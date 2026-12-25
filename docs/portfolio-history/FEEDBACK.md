@@ -88,6 +88,7 @@ This is the chronological record of the supplied conversation, normalized for re
 | 80 | Document this entire design process in README, timeline, all comments/version mistakes/rollbacks, personas/ideation/journey, wireframes images, code syntax, step-by-step, palette/type/responsive and archive versions to GitHub. | Current documentation milestone. 35 exact original commits recovered; 35 public-safe archived source snapshots, private complete recovery bundle, four portfolio-specific wireframes and detailed technical/UX documentation. Keep updating after v35. |
 | 81 | How about the security aspect? | Security source and privacy audit documented separately from deployment; limitations and proposed hardening recorded. No site change made. |
 | 82 | Hero stack and Built for real businesses preview frames show unwanted lines of the next section; show the hero artwork only. | v36 measured responsive crop windows in the two homepage surfaces. Original source screenshots remain intact. Tested desktop gallery filters, privately deployed, archived two source changes. |
+| 83 | Typography inventory lists font families and sizes but does not show where each size is actually used; use a visual industry-style hierarchy. | v37 semantic specimen boards, source text and responsive measurements; full inventory retained, PDF units disclosed, no client design modifications. |
 
 ## Confirmed decisions (do not silently reverse)
 

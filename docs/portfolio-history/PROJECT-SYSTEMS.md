@@ -6,6 +6,8 @@ This companion indexes all 12 case records at v35. It reproduces portfolio-autho
 
 The web type sizes are computed pixel observations at the specified viewport width, not guarantees for every browser or every responsive state. Font-family strings are CSS stacks, not proof that a particular font resource successfully loaded. A PDF’s observed text sizes are in PDF points and do not become CSS pixels automatically; an unnamed embedded typeface cannot be reliably identified by appearance. Figma style sizes below are supplied file data. No original source images, private Figma links or client contact fields are reproduced here.
 
+**v37 update:** the case-study UI now leads with role-based specimens and actual responsive usage evidence, not the earlier font-inventory cards. The reference below remains a historical inventory. See [Typography usage and evidence](TYPE-USAGE.md) for the new method and limitations.
+
 ## Index
 
 - WORKCORP Nicaragua — Corporate · Corporate & infrastructure
