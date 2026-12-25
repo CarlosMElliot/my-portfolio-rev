@@ -56,7 +56,7 @@ function home(){
 function interactiveExperience(p){
  if(p.originalArchive){
    const captures=p.showcase||[];
-   return '<section class="website-experience" aria-label="'+esc(p.name)+' original website design"><div class="website-presentation creative-canvas">'+captures.map((item,i)=>'<img class="website-capture" src="'+img(p,item.file)+'" alt="'+esc(i===0?p.name+' original website and hero design':p.name+' — continuation of the original website')+'" width="'+item.width+'" height="'+item.height+'" loading="'+(i===0?'eager':'lazy')+'" decoding="async">').join('')+'</div><div class="website-interactive" hidden></div><p class="case-note">Interactive local website preview with recovered motion settings. Original client websites, live bookings and submissions are not connected.</p></section>';
+   return '<section class="website-experience" aria-label="'+esc(p.name)+' original website design"><div class="website-presentation creative-canvas">'+captures.map((item,i)=>'<img class="website-capture" src="'+img(p,item.file)+'" alt="'+esc(i===0?p.name+' original website and hero design':p.name+' — continuation of the original website')+'" width="'+item.width+'" height="'+item.height+'" loading="'+(i===0?'eager':'lazy')+'" decoding="async">').join('')+'</div><div class="website-interactive" hidden></div><p class="case-note">Original website design, presented from the captured design. The animated local layout uses recovered original motion settings. No external website navigation or client submissions.</p></section>';
  }
  if(p.kind==='creative'){
    return '<section class="creative-experience" aria-label="Full original portfolio redesign"><div class="creative-canvas">'+p.gallery.map((item,i)=>'<img class="creative-spread" src="'+img(p,item.file)+'" alt="'+esc(item.alt)+'" width="3845" height="'+(i===0?2145:2160)+'" loading="'+(i<2?'eager':'lazy')+'" decoding="async">').join('')+'</div><p class="case-note">Original freelance portfolio redesign. María’s artwork is shown in context; private contact details are withheld.</p></section>';
@@ -66,11 +66,11 @@ function interactiveExperience(p){
 // Use one main-page scrollbar. Preserve the original desktop proportions and
 // live local HTML, instead of reducing the website to a compressed screenshot.
 let disposeWebsite=null;
-function mountWebsite(p){
+function mountWebsite(){
  const stage=root.querySelector('.website-canvas'),frame=root.querySelector('.website-embed');
  if(!stage||!frame)return;
  const desktopWidth=1440,desktopHeight=900;
- let doc=null,observer=null,disposeMotion=null,disposeInteractions=null,initialized=false,scheduled=0,disposed=false,scale=1,fullHeight=desktopHeight;
+ let doc=null,observer=null,disposeMotion=null,disposeForms=null,initialized=false,scheduled=0,disposed=false,scale=1,fullHeight=desktopHeight;
  function layout(){
    if(disposed||!stage.isConnected)return;
    scale=Math.min(1,stage.clientWidth/desktopWidth);
@@ -145,37 +145,36 @@ function mountWebsite(p){
      if(doc.fonts)doc.fonts.ready.then(queueMeasure);
      observer=new ResizeObserver(queueMeasure);observer.observe(doc.body);
      measure();
-     disposeMotion=window.mountPortfolioMotion?.(doc,stage,()=>scale,p.slug)||null;
-     disposeInteractions=window.mountPortfolioInteractions?.(doc,stage,()=>scale,p.slug)||null;
+     disposeMotion=window.mountPortfolioMotion?.(doc,stage,()=>scale)||null;
+     disposeForms=window.mountPortfolioDemoForms?.(doc,stage)||null;
    }catch(e){stage.classList.add('is-unavailable');}
  }
  layout();
  frame.addEventListener('load',ready,{once:true});
  if(frame.contentDocument?.readyState==='complete'&&frame.contentDocument?.body?.children.length)ready();
  const stageObserver=new ResizeObserver(layout);stageObserver.observe(stage);
- disposeWebsite=()=>{disposed=true;cancelAnimationFrame(scheduled);stageObserver.disconnect();observer?.disconnect();disposeMotion?.();disposeInteractions?.();};
+ disposeWebsite=()=>{disposed=true;cancelAnimationFrame(scheduled);stageObserver.disconnect();observer?.disconnect();disposeMotion?.();disposeForms?.();};
 }
 function wireWebsiteMode(p){
  const btn=root.querySelector('#interact-site'),holder=root.querySelector('.website-interactive'),visual=root.querySelector('.website-presentation');
  if(!btn||!holder||!visual)return;
- function setMode(interactive){
-   if(!interactive){
+ btn.addEventListener('click',()=>{
+   const isInteractive=btn.getAttribute('aria-pressed')==='true';
+   if(isInteractive){
      disposeWebsite?.();disposeWebsite=null;
      holder.replaceChildren();holder.hidden=true;visual.hidden=false;
    }else{
      visual.hidden=true;holder.hidden=false;
      holder.innerHTML='<div class="website-canvas"><img class="website-loading" src="'+img(p)+'" width="1800" height="1170" alt="'+esc(p.name)+' original website"><iframe class="website-embed" title="'+esc(p.name)+' local interactive website" src="'+demoUrl(p,true)+'" sandbox="allow-same-origin" loading="eager" referrerpolicy="no-referrer" scrolling="no"></iframe></div>';
-     mountWebsite(p);
+     mountWebsite();
    }
-   btn.setAttribute('aria-pressed',String(interactive));
-   btn.textContent=interactive?'Original presentation':'Interactive website';
- }
- btn.addEventListener('click',()=>setMode(btn.getAttribute('aria-pressed')!=='true'));
- setMode(true);
+   btn.setAttribute('aria-pressed',String(!isInteractive));
+   btn.textContent=isInteractive?'Animated layout':'Original presentation';
+ });
 }
 function caseSummary(p){
  const d=p.caseStudy;
- return '<div class="case-summary"><div><span>My contribution</span><strong>'+esc(d.role)+'</strong></div><div><span>Project scope</span><strong>'+esc(d.scope)+'</strong></div><div class="case-actions">'+(p.originalArchive?'<button type="button" id="interact-site" aria-pressed="true" class="text-link">Original presentation</button>':'')+'<button type="button" id="read-study" class="text-link">Read case study ↓</button></div></div>';
+ return '<div class="case-summary"><div><span>My contribution</span><strong>'+esc(d.role)+'</strong></div><div><span>Project scope</span><strong>'+esc(d.scope)+'</strong></div><div class="case-actions">'+(p.originalArchive?'<button type="button" id="interact-site" aria-pressed="false" class="text-link">Animated layout</button>':'')+'<button type="button" id="read-study" class="text-link">Read case study ↓</button></div></div>';
 }
 function caseStudy(p){
  const d=p.caseStudy;

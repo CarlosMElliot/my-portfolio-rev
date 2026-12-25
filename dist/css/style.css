@@ -156,13 +156,4 @@
 /* Direct contact: a usable email route without an unauthorised mail relay. */
 .contact-panel.contact-direct{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:clamp(24px,5vw,80px);padding:clamp(25px,4.5vw,60px)}.contact-direct-actions{align-self:center;display:flex;flex-direction:column;gap:14px;min-width:0}.contact-direct-actions .contact-email{font-size:clamp(15px,1.8vw,22px);line-height:1.35;margin-top:0}.contact-actions{display:flex;align-items:center;flex-wrap:wrap;gap:18px}.contact-direct .contact-copy{color:#18200d;font-weight:700;font-size:14px}.contact-direct .contact-status{color:#18200d;font-size:13px;min-height:1.3em;margin:0}.contact-direct .contact-status:empty{min-height:0}.contact-direct .pill{width:max-content;padding:15px 24px;font-size:15px}@media(max-width:800px){.contact-panel.contact-direct{grid-template-columns:1fr}.contact-direct-actions{border-top:1px solid #18200d30;padding-top:22px}}
 
-/* Local project demo dialog — isolated from original preview styling. */
-.portfolio-demo-dialog{width:min(480px,calc(100% - 32px));background:#171b18;color:#f8f8f3;border:1px solid var(--line);border-radius:16px;padding:26px;box-shadow:0 20px 70px #0009}
-.portfolio-demo-dialog::backdrop{background:#000a;backdrop-filter:blur(4px)}
-.portfolio-demo-dialog h2{font-size:clamp(24px,5vw,32px);margin:0 0 12px;line-height:1.15}
-.portfolio-demo-dialog p{line-height:1.55;margin:0 0 18px}
-.portfolio-demo-dialog label{display:grid;gap:6px;margin-bottom:16px}
-.portfolio-demo-dialog select{background:#222a23;color:inherit;border:1px solid var(--line);border-radius:6px;padding:10px;font:inherit}
-.portfolio-demo-dialog .pill{margin:4px 8px 4px 0;cursor:pointer}
-.portfolio-demo-dialog .demo-message:empty{display:none}
 .contact-status a{text-decoration:underline;text-underline-offset:3px}
