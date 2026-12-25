@@ -8,8 +8,26 @@ const img=(p,file='cover.webp')=>'assets/projects/'+encodeURIComponent(p.slug)+'
 const dots='<div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>';
 const hasRedesign=p=>Boolean(window.PORTFOLIO_REVAMPS[p.slug]);
 const previewFile=p=>hasRedesign(p)?'redesign-cover.jpg':'cover.webp';
-const browser=p=>hasRedesign(p)?'<div class="redesign-thumbnail"><img src="'+img(p,previewFile(p))+'" alt="'+esc(p.name)+' new redesign landing page thumbnail" width="1348" height="870" loading="lazy" decoding="async"></div>':p.kind==='creative'?'<div class="artwork-preview"><img src="'+img(p)+'" alt="'+esc(p.name)+' design excerpt" width="'+(p.designViews?1920:3845)+'" height="'+(p.designViews?1072:2145)+'" loading="lazy"></div>':'<div class="browser">'+dots+'<img src="'+img(p)+'" alt="'+esc(p.name)+' website preview" width="1800" height="1170" loading="lazy"></div>';
-const mock=(p,cl)=>'<a href="#project/'+encodeURIComponent(p.slug)+'" class="mock '+cl+'" aria-label="View '+esc(p.name)+' case study">'+dots+'<img src="'+img(p)+'" width="1800" height="1170" alt="'+esc(p.name)+' website"></a>';
+// Homepage-only crop windows: source pixels from the visible hero, not the next section.
+const heroPreviewCrops=Object.freeze({
+ 'workcorp-nicaragua':[1800,1010],
+ 'loud-looks-studio':[1800,1041],
+ 'barry-helm':[1800,961],
+ 'territory-fence':[1800,1070],
+ '3d-kingdom-services':[1800,1029],
+ 'ceramic-enthusiasts':[1800,1138],
+ 'aaa-tree-service':[1348,694],
+ 'table4one':[1348,809],
+ 'maryland-dtf':[1348,764],
+ 'sadint':[1348,860]
+});
+const heroPreviewImage=(p,file,alt,lazy=true)=>{
+ const redesign=file==='redesign-cover.jpg',sourceWidth=redesign?1348:1800,sourceHeight=redesign?870:1170;
+ const [cropWidth,cropHeight]=heroPreviewCrops[p.slug]||[sourceWidth,sourceHeight];
+ return '<span class="hero-preview-crop" style="--preview-ratio:'+cropWidth+'/'+cropHeight+'"><img src="'+img(p,file)+'" alt="'+esc(alt)+'" width="'+sourceWidth+'" height="'+sourceHeight+'"'+(lazy?' loading="lazy" decoding="async"':'')+'></span>';
+};
+const browser=p=>hasRedesign(p)?'<div class="redesign-thumbnail">'+heroPreviewImage(p,previewFile(p),p.name+' new redesign hero')+'</div>':p.kind==='creative'?'<div class="artwork-preview"><img src="'+img(p)+'" alt="'+esc(p.name)+' design excerpt" width="'+(p.designViews?1920:3845)+'" height="'+(p.designViews?1072:2145)+'" loading="lazy"></div>':'<div class="browser">'+dots+heroPreviewImage(p,'cover.webp',p.name+' website hero')+'</div>';
+const mock=(p,cl)=>'<a href="#project/'+encodeURIComponent(p.slug)+'" class="mock '+cl+'" aria-label="View '+esc(p.name)+' case study">'+dots+heroPreviewImage(p,'cover.webp',p.name+' website hero',false)+'</a>';
 const card=p=>'<article class="project-card"><a href="#project/'+encodeURIComponent(p.slug)+'"><div class="project-visual" style="--accent:'+esc(p.color)+'">'+browser(p)+'</div><div class="card-meta"><div><h3>'+esc(p.name)+'</h3><span>'+esc(p.tag)+' · '+esc(p.type)+'</span>'+(window.PORTFOLIO_REVAMPS[p.slug]?'<span class="redesign-card-label">Independent redesign preview</span>':'')+technologySummary(p)+'</div><span class="arrow" aria-hidden="true">↗</span></div></a></article>';
 let isHome=false,filter='Corporate';
 const clientProjects=projects;
