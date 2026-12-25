@@ -9,15 +9,16 @@ const hasRedesign=p=>Boolean(window.PORTFOLIO_REVAMPS[p.slug]);
 const previewFile=p=>hasRedesign(p)?'redesign-cover.jpg':'cover.webp';
 const browser=p=>hasRedesign(p)?'<div class="redesign-thumbnail"><img src="'+img(p,previewFile(p))+'" alt="'+esc(p.name)+' new redesign landing page thumbnail" width="1348" height="870" loading="lazy" decoding="async"></div>':p.kind==='creative'?'<div class="artwork-preview"><img src="'+img(p)+'" alt="'+esc(p.name)+' design excerpt" width="'+(p.designViews?1920:3845)+'" height="'+(p.designViews?1072:2145)+'" loading="lazy"></div>':'<div class="browser">'+dots+'<img src="'+img(p)+'" alt="'+esc(p.name)+' website preview" width="1800" height="1170" loading="lazy"></div>';
 const mock=(p,cl)=>'<a href="#project/'+encodeURIComponent(p.slug)+'" class="mock '+cl+'" aria-label="View '+esc(p.name)+' case study">'+dots+'<img src="'+img(p)+'" width="1800" height="1170" alt="'+esc(p.name)+' website"></a>';
-const card=p=>'<article class="project-card"><a href="#project/'+encodeURIComponent(p.slug)+'"><div class="project-visual" style="--accent:'+esc(p.color)+'">'+browser(p)+'</div><div class="card-meta"><div><h3>'+esc(p.name)+'</h3><span>'+esc(p.tag)+' · '+esc(p.type)+'</span>'+(window.PORTFOLIO_REVAMPS[p.slug]?'<span class="redesign-card-label">Independent redesign preview</span>':'')+technologySummary(p)+'</div><span class="arrow" aria-hidden="true">↗</span></div></a></article>';
-let isHome=false,filter='Corporate';
+const card=p=>'<article class="project-card"><a href="#project/'+encodeURIComponent(p.slug)+'"><div class="project-visual" style="--accent:'+esc(p.color)+'">'+browser(p)+'</div><div class="card-meta"><div><h3>'+esc(p.name)+'</h3><span>'+esc(p.tag)+' · '+esc(p.type)+'</span>'+(window.PORTFOLIO_REVAMPS[p.slug]?'<span class="redesign-card-label">Independent redesign preview</span>':'')+ '</div><span class="arrow" aria-hidden="true">↗</span></div></a></article>';
+let activePage='',filter='Corporate';
 const clientProjects=projects;
 const projectAliases={'detailing-lab':'3d-kingdom-services','tree-care-lab':'aaa-tree-service'};
 const categories=[...new Set(clientProjects.map(p=>p.category))];
 const chips=items=>'<div class="skill-chips">'+items.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>';
 function disciplineSection(){
- return '<section id="disciplines" class="shell section disciplines"><div class="section-head"><div><div class="kicker">Creative & technical capabilities</div><h2>More than<br>web design.</h2></div><p>Design the experience, engineer the solution, and connect it to a meaningful business goal.</p></div><div class="discipline-grid">'+profile.disciplines.map(d=>'<article class="discipline-card '+esc(d.kind)+'"><h3>'+esc(d.name)+'</h3><p>'+esc(d.description)+'</p>'+chips(d.tools)+'</article>').join('')+'<article class="motion-lab"><div class="motion-copy"><span class="kicker">Interactive motion study</span><h3>Make ideas move.</h3><p>CSS perspective, layered geometry and controlled motion.</p><button type="button" class="motion-toggle filter" aria-pressed="false">Pause motion</button></div><div class="motion-stage" aria-hidden="true"><div class="motion-orbit orbit-a"></div><div class="motion-orbit orbit-b"></div><div class="motion-cube"><div class="face front">CM</div><div class="face back"></div><div class="face right"></div><div class="face left"></div><div class="face top"></div><div class="face bottom"></div></div><div class="motion-shadow"></div></div></article></div></section>';
+ return '<section id="disciplines" class="shell section disciplines"><div class="section-head"><div><h2>What I do.</h2></div><p>Design the experience, engineer the solution, and connect it to a meaningful business goal.</p></div><div class="discipline-grid">'+profile.disciplines.map(d=>'<article class="discipline-card '+esc(d.kind)+'"><h3>'+esc(d.name)+'</h3><p>'+esc(d.kind==='motion'?d.description.replace('The motion study below','The motion study in the Creative Lab'):d.description)+'</p>'+chips(d.tools)+(d.kind==='motion'?'<a class="text-link capability-lab-link" href="#lab">Explore the motion study</a>':'')+'</article>').join('')+'</div></section>';
 }
+function motionStudy(){return '<article class="motion-lab"><div class="motion-copy"><span class="kicker">Interactive motion study</span><h3>Make ideas move.</h3><p>CSS perspective, layered geometry and controlled motion.</p><button type="button" class="motion-toggle filter" aria-pressed="false">Pause motion</button></div><div class="motion-stage" aria-hidden="true"><div class="motion-orbit orbit-a"></div><div class="motion-orbit orbit-b"></div><div class="motion-cube"><div class="face front">CM</div><div class="face back"></div><div class="face right"></div><div class="face left"></div><div class="face top"></div><div class="face bottom"></div></div><div class="motion-shadow"></div></div></article>';}
 function toolkitSection(){
  const groups=window.PORTFOLIO_TOOL_GROUPS||[];
  if(!groups.length)return '';
@@ -42,24 +43,52 @@ function updateGrid(){
  const status=document.querySelector('#filter-status');if(status)status.textContent=filter?filtered().length+' '+(filtered().length===1?'project':'projects')+' · '+filter:clientProjects.length+' projects';
 }
 function contactSection(){
- return '<section id="contact" class="shell section"><div class="contact-panel contact-direct"><div class="contact-intro"><h2>Let’s build<br>something.</h2><p>Have a project, a position or a problem to solve? I’d love to hear from you.</p><div class="contact-socials"><a href="'+esc(profile.linkedin)+'" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="'+esc(profile.github)+'" target="_blank" rel="noopener noreferrer">GitHub</a><a href="'+esc(profile.resume)+'" download>Résumé</a></div></div><div class="contact-direct-actions"><a class="contact-email" href="'+esc(composeEmail())+'" target="_blank" rel="noopener noreferrer">'+esc(profile.email)+'</a><div class="contact-actions"><a class="pill" href="'+esc(composeEmail())+'" target="_blank" rel="noopener noreferrer">Email Carlos ↗</a><button type="button" id="copy-email" class="contact-copy">Copy email address</button></div><p class="contact-status">Opens Gmail in your browser. <a href="mailto:'+esc(profile.email)+'">Use email app instead</a>.</p><div id="contact-status" class="contact-status" role="status" aria-live="polite"></div></div></div></section>';
+ return '<section id="contact" class="shell section"><div class="contact-panel contact-direct"><div class="contact-intro"><h1>Let’s build<br>something.</h1><p>Have a project, a position or a problem to solve? I’d love to hear from you.</p><div class="contact-socials"><a href="'+esc(profile.linkedin)+'" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="'+esc(profile.github)+'" target="_blank" rel="noopener noreferrer">GitHub</a><a href="'+esc(profile.resume)+'" download>Résumé</a></div></div><div class="contact-direct-actions"><a class="contact-email" href="'+esc(composeEmail())+'" target="_blank" rel="noopener noreferrer">'+esc(profile.email)+'</a><div class="contact-actions"><a class="pill" href="'+esc(composeEmail())+'" target="_blank" rel="noopener noreferrer">Email Carlos ↗</a><button type="button" id="copy-email" class="contact-copy">Copy email address</button></div><p class="contact-status">Opens Gmail in your browser. <a href="mailto:'+esc(profile.email)+'">Use email app instead</a>.</p><div id="contact-status" class="contact-status" role="status" aria-live="polite"></div></div></div></section>';
 }
 function wireContact(){
  const status=document.getElementById('contact-status'),copy=document.getElementById('copy-email');
  copy?.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(profile.email);status.textContent='Email address copied.'}catch{status.textContent='Copy this email address manually: '+profile.email}});
 }
-function home(){
- storyObserver?.disconnect();storyObserver=null;
+function heroSection(){
  const top=projects.filter(p=>p.featured).slice(0,3);
- root.innerHTML='<section id="home" class="shell hero reveal"><div><div class="kicker">'+esc(profile.name)+' / '+esc(profile.location)+'</div><h1>Design with purpose.<br><em>Build with care.</em></h1><p class="hero-role">'+esc(profile.title)+'</p><p class="hero-focus">'+esc(profile.focusLine)+'</p><p>'+esc(profile.description)+'</p><div class="hero-actions"><a href="#work" class="pill">Explore selected work <span aria-hidden="true">↘</span></a><a class="text-link" href="'+esc(profile.resume)+'" download>Download résumé ↓</a></div></div><div class="hero-art" aria-label="Featured website projects"><span class="stack-label">Selected digital experiences</span><div class="orbit"></div><div class="orbit second"></div>'+top.map((p,i)=>mock(p,['one','two','three'][i])).join('')+'<span class="stack-foot">Explore a project ↗</span></div></section>'
- +'<section id="work" class="shell section"><div class="section-head"><div><div class="kicker">Selected work</div><h2>Built for real<br>businesses.</h2></div><p>Selected web experiences, visual identity projects and creative design across multiple industries.</p></div><div class="filters" role="group" aria-label="Filter projects">'+categories.map(c=>'<button type="button" class="filter" data-filter="'+esc(c)+'" aria-pressed="'+String(c===filter)+'">'+esc(c)+'</button>').join('')+'</div><p class="filter-status" id="filter-status" aria-live="polite"></p><div class="project-grid" aria-live="polite"></div>'+'</section>'
- +'<section id="about" class="shell section"><div class="section-head"><div><div class="kicker">About</div><h2>Design meets<br>problem-solving.</h2></div></div><div class="about-grid"><div class="about-display '+(profile.portrait?'has-portrait':'')+'">'+(profile.portrait?'<img src="'+esc(profile.portrait)+'" alt="'+esc(profile.name)+'" loading="lazy">':'')+'<div><strong>'+esc(profile.name)+'</strong><p>'+esc(profile.title)+'</p></div></div><div class="about-copy"><h3>'+esc(profile.about.heading)+'</h3>'+profile.about.paragraphs.map(p=>'<p>'+esc(p)+'</p>').join('')+'<a class="text-link" href="#disciplines">Explore my capabilities ↘</a></div></div></section>'
- +positioningSection()+disciplineSection()+toolkitSection()+processSection()+experienceSection()
- +contactSection();
- updateGrid();wireContact();wirePositioning();isHome=true;document.title=profile.name+' — '+profile.title;
+ return '<section id="home" class="shell hero reveal"><div><div class="kicker">'+esc(profile.name)+' / '+esc(profile.location)+'</div><h1>Design with purpose.<br><em>Build with care.</em></h1><p class="hero-role">'+esc(profile.title)+'</p><p>'+esc(profile.description)+'</p><div class="hero-actions"><a href="#work" class="pill">Explore my work</a><a class="text-link" href="'+esc(profile.resume)+'" download>Download résumé</a></div></div><div class="hero-art" aria-label="Selected website projects"><span class="stack-label">Selected digital experiences</span><div class="orbit"></div><div class="orbit second"></div>'+top.map((p,i)=>mock(p,['one','two','three'][i])).join('')+'<span class="stack-foot">Choose a project</span></div></section>';
+}
+function selectedWork(){
+ const selected=['workcorp-nicaragua','maryland-dtf','creative-portfolio'].map(x=>projects.find(p=>p.slug===x)).filter(Boolean);
+ return '<section class="shell section home-work" id="selected-work"><div class="section-head"><div><div class="kicker">Selected work</div><h2>Built for real<br>businesses.</h2></div><a class="text-link" href="#work">View all '+projects.length+' projects</a></div><div class="home-project-grid">'+selected.map(card).join('')+'</div></section>';
+}
+function pageIntro(title,description,kicker){
+ return '<section class="shell page-intro"><div class="kicker">'+esc(kicker)+'</div><h1>'+esc(title)+'</h1><p>'+esc(description)+'</p></section>';
+}
+function aboutSection(){
+ return '<section id="about-profile" class="shell section about-page"><div class="about-grid"><div class="about-display '+(profile.portrait?'has-portrait':'')+'">'+(profile.portrait?'<img src="'+esc(profile.portrait)+'" alt="'+esc(profile.name)+'" loading="eager">':'')+'<div><strong>'+esc(profile.name)+'</strong><p>'+esc(profile.title)+'</p></div></div><div class="about-copy"><h3>'+esc(profile.about.heading)+'</h3>'+profile.about.paragraphs.map(p=>'<p>'+esc(p)+'</p>').join('')+'<a class="text-link" href="#capabilities">Explore my capabilities</a></div></div></section>';
+}
+function contactCTA(){
+ return '<section class="shell compact-cta"><div><h2>Have a problem worth solving?</h2><p>Let’s talk about the idea, role or challenge.</p></div><a class="pill" href="#contact">Get in touch</a></section>';
+}
+function home(){
+ root.innerHTML=heroSection()+selectedWork()+positioningSection()+'<section class="shell section home-about"><div class="home-about-photo"><img src="'+esc(profile.portrait)+'" alt="'+esc(profile.name)+'" loading="lazy"></div><div><span class="kicker">Behind the work</span><h2>Design meets<br>problem-solving.</h2><p>'+esc(profile.about.paragraphs[2])+'</p><div class="hero-actions"><a class="pill" href="#about">About me</a><a class="text-link" href="#capabilities">Capabilities & tools</a></div></div></section>'+contactCTA();
+ wirePositioning();
+}
+function workPage(){
+ root.innerHTML=pageIntro('Built for real businesses.','Explore the complete project collection, from client websites to independent design concepts.','Selected work')+'<section id="work-gallery" class="shell work-page"><div class="filters" role="group" aria-label="Filter projects">'+categories.map(c=>'<button type="button" class="filter" data-filter="'+esc(c)+'" aria-pressed="'+String(c===filter)+'">'+esc(c)+' <span class="filter-count">'+clientProjects.filter(p=>p.category===c).length+'</span></button>').join('')+'</div><p class="filter-status" id="filter-status" aria-live="polite"></p><div class="project-grid work-grid" aria-live="polite"></div></section>'+contactCTA();
+ updateGrid();
+}
+function capabilitiesPage(){
+ root.innerHTML=pageIntro('More than web design.','I connect audience needs, practical technology and business goals.','Capabilities')+positioningSection()+disciplineSection()+toolkitSection()+processSection()+contactCTA();
+ wirePositioning();
+}
+function labPage(){
+ root.innerHTML=pageIntro('The creative lab.','An original CSS motion study exploring dimensional design, layering and interaction.','Creative experiments')+'<section class="shell lab-page">'+motionStudy()+'</section>'+contactCTA();
  const motion=root.querySelector('.motion-lab'),button=root.querySelector('.motion-toggle');
  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){motion.classList.add('paused');button.textContent='Motion disabled';button.disabled=true;}
  button.addEventListener('click',()=>{const paused=motion.classList.toggle('paused');button.setAttribute('aria-pressed',String(paused));button.textContent=paused?'Play motion':'Pause motion';});
+}
+function aboutPage(){
+ root.innerHTML=pageIntro('Design meets problem-solving.','My background in client-facing technology, web design and software engineering.','About me')+aboutSection()+experienceSection()+contactCTA();
+}
+function contactPage(){
+ root.innerHTML=contactSection(); wireContact();
 }
 function designFrames(p,view){
  const group=view.kind==='grid';
@@ -79,7 +108,7 @@ function wireCreativeDesign(p){
    nav.querySelectorAll('[data-design-view]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
    panel.innerHTML=designFrames(p,view);
    panel.setAttribute('aria-label',view.label);
-   nav.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
+   const stage=nav.closest('.preview-scroll'); if(stage)stage.scrollTop=0; else nav.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
  });
 }
 function originalExperience(p){
@@ -104,16 +133,68 @@ function projectTechnologies(p){
 }
 function caseSummary(p){
  const d=p.caseStudy;
- return '<div class="case-summary"><div><span>'+(window.PORTFOLIO_REVAMPS[p.slug]?'My contribution to the earlier project':'My contribution')+'</span><strong>'+esc(d.role)+'</strong></div><div><span>'+(window.PORTFOLIO_REVAMPS[p.slug]?'Earlier project scope':'Project scope')+'</span><strong>'+esc(d.scope)+'</strong></div><div class="case-actions"><button type="button" id="read-study" class="text-link">Read case study ↓</button>'+(window.WIREFRAME_STUDIES[p.slug]?'<button type="button" id="read-wireframes" class="text-link">Wireframe study</button>':'')+(window.PORTFOLIO_UX_DOSSIERS[p.slug]?'<button type="button" id="read-ux-dossier" class="text-link">'+(window.PORTFOLIO_REVAMPS[p.slug]?'Redesign UX foundations':'UX foundations')+'</button>':'')+(window.PORTFOLIO_REVAMPS[p.slug]?'<button type="button" id="read-revamp" class="text-link">Redesign case study</button>':'')+(window.PORTFOLIO_TYPOGRAPHY?.[p.slug]?'<button type="button" id="read-typography" class="text-link">Typography</button>':'')+'</div></div>';
+ return '<dl class="case-facts"><div><dt>My contribution'+(hasRedesign(p)?' to earlier project':'')+'</dt><dd>'+esc(d.role)+'</dd></div><div><dt>Project scope</dt><dd>'+esc(d.scope)+'</dd></div>'+(p.year?'<div><dt>Year</dt><dd>'+esc(p.year)+'</dd></div>':'')+'<div><dt>Industry</dt><dd>'+esc(p.type)+'</dd></div></dl>';
+}
+function casePreview(p){
+ const redesign=hasRedesign(p);
+ return '<section class="case-preview" id="project-preview" aria-label="'+esc(p.name)+' design preview"><div class="case-preview-head"><div><h2>Design preview</h2><p>'+ (redesign?'Independent redesign concept · earlier design also available':p.kind==='creative'?'Original design presentation':'Original website capture')+'</p></div>'+(redesign?'<div class="case-version-switch" role="group" aria-label="Choose project design"><button type="button" data-preview-version="redesign" aria-pressed="true">New redesign</button><button type="button" data-preview-version="original" aria-pressed="false">Earlier design</button></div>':'')+'</div><div class="preview-frame"><div class="preview-toolbar"><span>'+esc(p.name)+'</span><button type="button" class="preview-toggle" id="preview-toggle" aria-expanded="false" aria-controls="preview-content">Explore complete '+(p.kind==='creative'&&!redesign?'design':'website')+'</button></div><div id="preview-cover" class="preview-cover"><img src="'+img(p,previewFile(p))+'" alt="'+esc(p.name)+' '+(redesign?'redesign concept':'original design')+' preview" width="'+(redesign?'1348':'1800')+'" height="'+(redesign?'870':'1170')+'"></div><div id="preview-content" hidden></div></div><div class="preview-caption"><span id="preview-note">'+(redesign?'A portfolio-led proposal; not a live or commissioned client website.':'Preserved original design. External client navigation and submissions are disabled.')+'</span>'+(redesign?'<a class="text-link" id="open-concept" href="concepts/'+encodeURIComponent(p.slug)+'.html">View full redesign</a>':'')+'</div></section>';
+}
+function wireCasePreview(p){
+ const panel=root.querySelector('#preview-content'),cover=root.querySelector('#preview-cover'),toggle=root.querySelector('#preview-toggle'),note=root.querySelector('#preview-note');
+ if(!panel)return;
+ let version=hasRedesign(p)?'redesign':'original',expanded=false;
+ const openLabel=()=> 'Explore complete '+(p.kind==='creative'&&version==='original'?'design':'website');
+ const paint=()=>{
+  const concept=version==='redesign';
+  cover.hidden=expanded;
+  panel.hidden=!expanded;
+  toggle.setAttribute('aria-expanded',String(expanded));
+  toggle.textContent=expanded?'Close preview':openLabel();
+  cover.querySelector('img').src=img(p,concept?'redesign-cover.jpg':'cover.webp');
+  cover.querySelector('img').alt=p.name+' '+(concept?'redesign concept':'original design')+' preview';
+  note.textContent=concept?'A portfolio-led proposal; not a live or commissioned client website.':'Preserved original design. External client navigation and submissions are disabled.';
+  const conceptLink=root.querySelector('#open-concept');if(conceptLink)conceptLink.hidden=!concept;
+  if(!expanded){panel.innerHTML='';return;}
+  if(concept){
+   panel.innerHTML='<iframe class="case-concept-frame" title="'+esc(p.name)+' — complete independent redesign concept" src="concepts/'+encodeURIComponent(p.slug)+'.html?embed=1" allow="fullscreen"></iframe>';
+  }else{
+   panel.innerHTML='<div class="preview-scroll" tabindex="0" role="region" aria-label="Scroll through the original design">'+originalExperience(p)+'</div>';
+   wireCreativeDesign(p);
+  }
+ };
+ toggle.addEventListener('click',()=>{expanded=!expanded;paint();if(!expanded)toggle.focus();});
+ root.querySelectorAll('[data-preview-version]').forEach(b=>b.addEventListener('click',()=>{
+  if(version===b.dataset.previewVersion)return;
+  version=b.dataset.previewVersion;
+  root.querySelectorAll('[data-preview-version]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  paint();
+ }));
+}
+const disclosure=(title,subtitle,content,id='')=>content?'<details class="case-disclosure"'+(id?' id="'+esc(id)+'"':'')+'><summary><span><strong>'+esc(title)+'</strong><small>'+esc(subtitle)+'</small></span><i class="disclosure-icon" aria-hidden="true"></i></summary><div class="disclosure-body">'+content+'</div></details>':'';
+function storyTimeline(p){
+ const d=p.caseStudy;
+ const phases=p.kind==='creative'?['Brief','Design','Review','Design handoff']:['Brief','Design & implementation','Review & refinement','Delivery'];
+ const body=[d.challenge,d.approach,d.validation,d.outcome];
+ return '<section class="project-journey" aria-label="Project journey"><h3>Project journey</h3><ol class="story-timeline">'+phases.map((phase,i)=>'<li class="story-step"><div class="story-phase"><span>'+esc(phase)+'</span></div><div class="story-content"><h4>'+esc(d.timelineTitles?.[i]||phase)+'</h4><p>'+esc(body[i])+'</p></div></li>').join('')+'</ol></section>';
+}
+function earlierDetails(p){
+ const d=p.caseStudy;
+ const decisions=p.decisions.map(v=>'<div class="decision">'+esc(v)+'</div>').join('');
+ return storyTimeline(p)+'<div class="case-details study-decisions"><h2>Key design decisions</h2><div class="decisions">'+decisions+'</div></div>'+(d.engagement?'<aside class="engagement-note"><h3>Working within the original scope</h3><p>'+esc(d.engagement)+'</p></aside>':'')+'<div class="study-grid study-future"><article class="study-part"><h3>What I would improve next</h3><p>'+esc(d.next)+'</p></article><article class="study-part"><h3>Focus & capabilities</h3>'+chips(d.tools)+'</article></div>';
 }
 function caseStudy(p){
- const d=p.caseStudy;
- const part=(title,body,extra='')=>'<article class="study-part '+extra+'"><h3>'+esc(title)+'</h3><p>'+esc(body)+'</p></article>';
- const decisions=p.decisions.map(d=>'<div class="decision">'+esc(d)+'</div>').join('');
- const phases=p.kind==='creative'?['Brief','Design','Review','Design handoff']:['Brief','Design & implementation','Review & refinement','Delivery'];
- const text=[d.challenge,d.approach,d.validation,d.outcome];
- const timeline='<section class="project-journey" aria-label="Project journey"><h3>Project journey</h3><ol class="story-timeline">'+phases.map((phase,i)=>'<li class="story-step"><div class="story-phase"><span>'+esc(phase)+'</span></div><div class="story-content"><h4>'+esc(d.timelineTitles?.[i]||phase)+'</h4><p>'+esc(text[i])+'</p></div></li>').join('')+'</ol></section>';
- return '<section id="case-study" class="case-story" aria-label="Case study"><div class="study-heading"><div><span class="kicker">'+(window.PORTFOLIO_REVAMPS[p.slug]?'Earlier project / original scope':'Case study')+'</span><h2>'+esc(d.storyTitle||'From challenge to delivery.')+'</h2></div><div class="study-tools"><h3>Focus & capabilities</h3>'+chips(d.tools)+'</div></div>'+timeline+wireframeStudy(p)+(window.PORTFOLIO_REVAMPS[p.slug]?'':uxDossier(p))+'<div class="case-details study-decisions"><h2>'+(window.PORTFOLIO_REVAMPS[p.slug]?'Earlier design decisions':'Key design decisions')+'</h2><div class="decisions">'+decisions+'</div></div>'+(d.engagement?'<aside class="engagement-note"><h3>Working within the original scope</h3><p>'+esc(d.engagement)+'</p></aside>':'')+'<div class="study-grid study-future">'+part(window.PORTFOLIO_REVAMPS[p.slug]?'Earlier improvement opportunities':'What I would improve next',d.next)+part('My role & attribution',p.roleNote)+'</div>'+revampStudy(p)+(window.PORTFOLIO_REVAMPS[p.slug]?uxDossier(p):'')+typographyStudy(p)+'</section>';
+ const d=p.caseStudy,redesign=hasRedesign(p),r=window.PORTFOLIO_REVAMPS[p.slug];
+ const overview=redesign?
+ '<div class="case-overview"><article><h3>The challenge</h3><p>'+esc(d.challenge)+'</p></article><article><h3>The redesign approach</h3><p>'+esc(r.strategy)+'</p></article><article><h3>Intended outcomes</h3><ul>'+r.measures.slice(0,3).map(m=>'<li>'+esc(m)+'</li>').join('')+'</ul><p class="case-hypothesis">Proposed success criteria, not measured results.</p></article></div>'
+ :'<div class="case-overview"><article><h3>The challenge</h3><p>'+esc(d.challenge)+'</p></article><article><h3>My approach</h3><p>'+esc(d.approach)+'</p></article><article><h3>The outcome</h3><p>'+esc(d.outcome)+'</p></article></div>';
+ return '<section id="case-study" class="case-story refined-story" aria-label="Case study"><div class="case-story-head"><div><span class="kicker">'+(redesign?'Independent redesign concept':'Case study')+'</span><h2>'+esc(redesign?r.title:(d.storyTitle||'From challenge to delivery.'))+'</h2></div></div>'+overview+'<div class="case-attribution"><h3>My role & attribution</h3><p>'+esc(p.roleNote)+'</p></div><h2 class="case-depth-title">Explore the design process</h2><div class="case-disclosures">'+
+ (redesign?disclosure('Redesign strategy & audit','Problems identified, design responses and validation criteria',revampStudy(p,{includePreview:false}),'redesign-audit'):'')+
+ disclosure('UX strategy & audience','Personas and proposed user journeys',uxDossier(p,'people'))+
+ disclosure('Wireframes & design process','Retrospective sketches and annotated decisions',wireframeStudy(p))+
+ disclosure('Design system','Color palette, typography and responsive type scales',uxDossier(p,'color')+typographyStudy(p))+
+ disclosure('Technology & implementation','Tools and technical choices for the '+(redesign?'earlier project':'project'),projectTechnologies(p))+
+ disclosure(redesign?'Earlier project case study':'Project timeline & design decisions',redesign?'Original contribution, delivery and improvement opportunities':'Brief, review, delivery and next steps',earlierDetails(p))+
+ '</div></section>';
 }
 function wireStory(){
  storyObserver?.disconnect();storyObserver=null;
@@ -122,31 +203,36 @@ function wireStory(){
  root.querySelectorAll('.story-step').forEach(el=>storyObserver.observe(el));
 }
 function showCase(p){
- isHome=false;
  const index=projects.indexOf(p),next=projects[(index+1)%projects.length];
- root.innerHTML='<article class="shell case reveal"><a class="back" href="#work">← All projects</a><div class="case-head"><div><div class="kicker">'+esc(p.type)+'</div><h1>'+esc(p.name)+'</h1></div><h2>'+esc(p.headline)+'</h2></div>'+caseSummary(p)+(window.PORTFOLIO_REVAMPS[p.slug]?'<aside class="redesign-scope"><div><strong>Independent redesign concept</strong><p>Explore the new landing page and its UX rationale. The earlier project is preserved separately; the new design is a portfolio-led exploration, not a commissioned or live client website.</p></div><a class="pill" href="concepts/'+encodeURIComponent(p.slug)+'.html">View full redesign</a></aside>':'')+projectTechnologies(p)+originalExperience(p)+caseStudy(p)+'<a class="next-project" href="#project/'+encodeURIComponent(next.slug)+'"><div><span class="kicker">Next project</span><strong>'+esc(next.name)+'</strong></div><span class="arrow">↗</span></a></article>';
+ root.innerHTML='<article class="shell case reveal refined-case"><a class="back" href="#work">All projects</a><div class="case-head"><div><div class="kicker">'+esc(p.type)+'</div><h1>'+esc(p.name)+'</h1></div><h2>'+esc(p.headline)+'</h2></div>'+caseSummary(p)+casePreview(p)+caseStudy(p)+'<a class="next-project" href="#project/'+encodeURIComponent(next.slug)+'"><div><span class="kicker">Next project</span><strong>'+esc(next.name)+'</strong></div><span class="arrow" aria-hidden="true">↗</span></a></article>';
  document.title=p.name+' — '+profile.name;
- root.querySelector('#read-study').addEventListener('click',()=>root.querySelector('#case-study').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'}));
- wireCreativeDesign(p);
- wireStory();
- wireWireframe(p);
- wireUXDossier(p);
- wireTypography(p);
- wireRevamp(p);
- window.scrollTo({top:0,behavior:'instant'});
+ wireCasePreview(p);wireStory();wireWireframe(p);wireUXDossier(p);wireTypography(p);wireRevamp(p);
 }
 function route(){
  const hash=location.hash.slice(1)||'home';
- if(hash.startsWith('project/')){
-  const slug=hash.slice(8),canonical=projectAliases[slug]||slug;
-  if(canonical!==slug)history.replaceState(null,'','#project/'+canonical);
+ storyObserver?.disconnect();storyObserver=null;
+ const aliases={disciplines:'capabilities',tools:'capabilities',process:'capabilities',positioning:'capabilities',experience:'about','contact-sent':'contact','content':activePage||'home'};
+ const key=aliases[hash]||hash;
+ if(key.startsWith('project/')){
+  const slug=key.slice(8),canonical=projectAliases[slug]||slug;
   const p=projects.find(x=>x.slug===canonical);
-  if(p){showCase(p);return}
+  if(p){
+   activePage='project/'+canonical;filter=p.category;showCase(p);setNav('work');window.scrollTo({top:0,behavior:'instant'});return;
+  }
  }
- if(!isHome)home();
- if(hash==='contact-sent'){document.getElementById('contact').scrollIntoView({block:'start'});return;}
- const target=document.getElementById(hash==='lab'?'work':['home','work','about','positioning','disciplines','tools','process','experience','contact'].includes(hash)?hash:'home');
- if(target)requestAnimationFrame(()=>target.scrollIntoView({block:'start',behavior:'instant'}));
+ const pages={home,work:workPage,about:aboutPage,capabilities:capabilitiesPage,lab:labPage,contact:contactPage};
+ const page=pages[key]?key:'home';
+ if(page==='work'&&!activePage.startsWith('project/')&&activePage!=='work')filter='Corporate';
+ activePage=page;
+ pages[page]();
+ document.title=page==='home'?profile.name+' — '+profile.title:({work:'Work',about:'About',capabilities:'Capabilities',lab:'Creative Lab',contact:'Contact'}[page]+' — '+profile.name);
+ setNav(page);
+ window.scrollTo({top:0,behavior:'instant'});
+ if(hash!==page&&['tools','process','positioning','disciplines','experience'].includes(hash))requestAnimationFrame(()=>document.getElementById(hash)?.scrollIntoView({block:'start'}));
+}
+function setNav(page){
+ document.querySelectorAll('.header nav a').forEach(a=>{if(a.getAttribute('href')==='#'+page)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
 }
 root.addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(b){filter=b.dataset.filter;updateGrid()}});
+document.querySelector('.skip')?.addEventListener('click',e=>{e.preventDefault();root.focus();root.scrollIntoView({block:'start'});});
 window.addEventListener('hashchange',route);route();

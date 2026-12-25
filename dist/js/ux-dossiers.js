@@ -12,12 +12,12 @@
   const details=(label,value)=>'<div class="ux-person-detail"><dt>'+html(label)+'</dt><dd>'+html(value)+'</dd></div>';
   const personPanel=(persona,i)=>'<div class="ux-person-card"><div class="ux-person-intro"><div class="ux-person-mark">'+personIcon+'</div><div><span class="ux-overline">'+(i===0?'Primary audience':'Secondary audience')+'</span><h4>'+html(persona.role)+'</h4><p>'+html(persona.context)+'</p></div></div><dl class="ux-person-details">'+details('Goal',persona.goal)+details('Potential barrier',persona.barrier)+details('Decision factors',persona.decision)+'</dl></div>'+
     '<div class="ux-journey-head"><h4>User journey</h4><p>Proposed path · '+html(persona.role)+'</p></div><ol class="ux-journey">'+persona.journey.map((s,j)=>'<li class="ux-journey-step"><div class="ux-stage-head"><span class="ux-stage-number">'+String(j+1).padStart(2,'0')+'</span><h5>'+html(s.stage)+'</h5></div><p class="ux-action">'+html(s.action)+'</p><div class="ux-friction"><span>Potential friction</span><p>'+html(s.friction)+'</p></div><div class="ux-response"><span>Design response</span><p>'+html(s.response)+'</p></div></li>').join('')+'</ol>';
-  window.uxDossier=p=>{
+  window.uxDossier=(p,part='all')=>{
     const d=window.PORTFOLIO_UX_DOSSIERS[p.slug];
     if(!d)return '';
-    return '<section class="ux-dossier" id="ux-dossier" aria-labelledby="ux-dossier-title"><div class="ux-heading"><div><span class="kicker">'+(d.redesign?'Redesign UX foundations':'UX foundations')+'</span><h3 id="ux-dossier-title">People, color &amp; experience.</h3></div><p>'+(d.redesign?'Aligned to the new landing-page concept. Color values are taken from the implemented stylesheet; personas and journey maps are design hypotheses, not research findings or verified outcomes.':'Retrospective analysis of the supplied design. Colors are sampled approximations; personas and journey maps are illustrative hypotheses, not original user research or measured outcomes.')+'</p></div>'+
-      '<div class="ux-color-panel"><div class="ux-subhead"><h4>'+(d.redesign?'Redesign color system':'Color system')+'</h4><span class="ux-copy-status" role="status" aria-live="polite">Select a swatch to copy HEX</span></div>'+palette(d)+'<p class="ux-rationale">'+html(d.rationale)+'</p></div>'+
-      '<div class="ux-persona-panel"><div class="ux-subhead"><h4>'+(d.redesign?'Redesign audience personas':'Audience personas')+'</h4><span>Choose an audience to map their journey</span></div><div class="ux-persona-switch" role="group" aria-label="Choose an audience">'+d.personas.map((persona,i)=>'<button type="button" data-ux-persona="'+i+'" aria-pressed="'+String(i===0)+'" aria-controls="ux-persona-content">'+html(persona.role)+'</button>').join('')+'</div><div id="ux-persona-content" class="ux-persona-content" aria-live="polite">'+personPanel(d.personas[0],0)+'</div></div></section>';
+    const color='<section class="ux-dossier ux-color-only" id="ux-color-system" aria-label="Color system"><div class="ux-color-panel"><div class="ux-subhead"><h4>'+(d.redesign?'Redesign color system':'Color system')+'</h4><span class="ux-copy-status" role="status" aria-live="polite">Select a swatch to copy HEX</span></div>'+palette(d)+'<p class="ux-rationale">'+html(d.rationale)+'</p><p class="ux-rationale">'+(d.redesign?'Values taken from the implemented redesign stylesheet.':'Retrospective color samples; approximate values from the supplied design.')+'</p></div></section>';
+    const people='<section class="ux-dossier" id="ux-dossier" aria-labelledby="ux-dossier-title"><div class="ux-heading"><div><h3 id="ux-dossier-title">People &amp; experience.</h3></div><p>'+(d.redesign?'Aligned to the new landing-page concept. Personas and journey maps are design hypotheses, not research findings or verified outcomes.':'Retrospective analysis: personas and journey maps are illustrative hypotheses, not original user research or measured outcomes.')+'</p></div><div class="ux-persona-panel"><div class="ux-subhead"><h4>'+(d.redesign?'Redesign audience personas':'Audience personas')+'</h4><span>Choose an audience to map their journey</span></div><div class="ux-persona-switch" role="group" aria-label="Choose an audience">'+d.personas.map((persona,i)=>'<button type="button" data-ux-persona="'+i+'" aria-pressed="'+String(i===0)+'" aria-controls="ux-persona-content">'+html(persona.role)+'</button>').join('')+'</div><div id="ux-persona-content" class="ux-persona-content" aria-live="polite">'+personPanel(d.personas[0],0)+'</div></div></section>';
+    return part==='color'?color:part==='people'?people:color+people;
   };
   window.wireUXDossier=p=>{
     const d=window.PORTFOLIO_UX_DOSSIERS[p.slug],section=document.querySelector('#ux-dossier');
@@ -28,8 +28,9 @@
       section.querySelectorAll('[data-ux-persona]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
       section.querySelector('#ux-persona-content').innerHTML=personPanel(d.personas[i],i);
     }));
-    section.querySelectorAll('[data-ux-copy]').forEach(button=>button.addEventListener('click',async()=>{
-      const hex=button.dataset.uxCopy,status=section.querySelector('.ux-copy-status');
+    const colorSection=document.querySelector('#ux-color-system');
+    colorSection?.querySelectorAll('[data-ux-copy]').forEach(button=>button.addEventListener('click',async()=>{
+      const hex=button.dataset.uxCopy,status=colorSection.querySelector('.ux-copy-status');
       try{
         if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(hex);
         else{

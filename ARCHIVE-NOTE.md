@@ -1,9 +1,9 @@
-# Nexotrazo public-safe archive — v26
+# Nexotrazo public-safe archive — v27
 
-Project typography dossiers and updated concept thumbnails
+Information architecture refinement experiment
 
-Original source commit: `3c2c3b80ad55e161446e2ccaea4af7ab0a177d9e` (recorded 2026-12-25 07:50:25 -0600).
+Original source commit: `78cc7b09b009ad298cc3f07796915740a731b48d` (recorded 2026-12-25 08:19:14 -0600).
 
-Document type families and scale across projects and generate new thumbnails for the recent redesigns. Mark measured/observed values and estimates according to data provenance; do not substitute portfolio type for original project type.
+Test an alternate multipage information architecture and progressive disclosure to reduce clutter. Separate Work, About, Capabilities and Lab pages; reorganize projects and disclosure panels. The owner disliked the changed homepage.
 
 This branch snapshot is the historical portfolio-authored HTML/CSS/JS and Nexotrazo SVG identity, with contact details redacted. This is not a production mirror. Private original client HTML/CSS/font files, original captures, photos, PDF/resume and project image assets are intentionally excluded. See main README for recovery of the verified private Git bundle. Never republish historical code or enable client submissions without review.
