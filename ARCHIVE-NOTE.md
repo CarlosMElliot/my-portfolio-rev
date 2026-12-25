@@ -1,9 +1,9 @@
-# Nexotrazo public-safe archive — v27
+# Nexotrazo public-safe archive — v28
 
-Information architecture refinement experiment
+Restore original homepage; retain refined project views
 
-Original source commit: `78cc7b09b009ad298cc3f07796915740a731b48d` (recorded 2026-12-25 08:19:14 -0600).
+Original source commit: `974838e92e35d5b4d037517f5ddbe618470ef79d` (recorded 2026-12-25 08:26:59 -0600).
 
-Test an alternate multipage information architecture and progressive disclosure to reduce clutter. Separate Work, About, Capabilities and Lab pages; reorganize projects and disclosure panels. The owner disliked the changed homepage.
+Rollback the homepage/navigation to the approved single-page hero and sections while retaining the improved case-study views: summary, controlled preview, attribution and expandable design process. Preserve Corporate default.
 
 This branch snapshot is the historical portfolio-authored HTML/CSS/JS and Nexotrazo SVG identity, with contact details redacted. This is not a production mirror. Private original client HTML/CSS/font files, original captures, photos, PDF/resume and project image assets are intentionally excluded. See main README for recovery of the verified private Git bundle. Never republish historical code or enable client submissions without review.
