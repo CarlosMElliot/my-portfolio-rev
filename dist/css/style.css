@@ -138,3 +138,8 @@
 .engagement-note h3{font-size:20px}
 .study-future{margin-top:24px}
 @media(max-width:760px){.case-summary,.study-heading,.study-grid{grid-template-columns:1fr}.case-summary{gap:15px;padding-bottom:24px}.study-heading{align-items:start}.case-story{padding-top:46px}.study-part{padding:24px}.engagement-note{padding:20px}}
+
+/* High-resolution, undistorted project previews. */
+.project-visual .browser{transform:none;will-change:auto}.project-card:hover .project-visual .browser{transform:none}.project-visual .browser img,.artwork-preview img{display:block;image-rendering:auto;filter:none}.contact-form button:disabled{opacity:.45;cursor:not-allowed;pointer-events:none}
+
+.artwork-preview{transform:none!important}

@@ -18,9 +18,7 @@ window.PORTFOLIO_PROJECTS = [
     "mobile": true,
     "roleNote": "Corporate redesign and front-end implementation. Designed and delivered within the project’s agreed scope; no claim to ownership of the platform or third-party components.",
     "demo": true,
-    "originalUrl": "https://workcorp-nicaragua-v3.vercel.app/",
     "originalArchive": true,
-    "originalNote": "The external original site may have changed since this capture.",
     "caseStudy": {
       "role": "Corporate redesign and front-end implementation",
       "scope": "Corporate website redesign",
@@ -93,9 +91,7 @@ window.PORTFOLIO_PROJECTS = [
     "mobile": false,
     "roleNote": "I designed and implemented the website within the agency’s Duda-based delivery workflow. My contribution is the website experience and its implementation, rather than ownership of the underlying platform, third-party components or all agency work.",
     "demo": true,
-    "originalUrl": "https://www.barryhelm.com/",
     "originalArchive": true,
-    "originalNote": "The external original site may have changed since this capture.",
     "caseStudy": {
       "role": "Web design & website implementation",
       "scope": "Personal brand · Duda",
@@ -132,9 +128,7 @@ window.PORTFOLIO_PROJECTS = [
     "mobile": false,
     "roleNote": "I designed and implemented the website within the agency’s Duda-based delivery workflow. My contribution is the website experience and its implementation, rather than ownership of the underlying platform, third-party components or all agency work.",
     "demo": true,
-    "originalUrl": "https://www.territoryfencellc.com/",
     "originalArchive": true,
-    "originalNote": "The external original site may have changed since this capture.",
     "caseStudy": {
       "role": "Web design & website implementation",
       "scope": "Local service business · Duda",
@@ -171,9 +165,7 @@ window.PORTFOLIO_PROJECTS = [
     "mobile": false,
     "roleNote": "I designed and implemented the website within the agency’s Duda-based delivery workflow. My contribution is the website experience and its implementation, rather than ownership of the underlying platform, third-party components or all agency work.",
     "demo": true,
-    "originalUrl": "https://www.table4one-ca.com/",
     "originalArchive": true,
-    "originalNote": "The external original site may have changed since this capture.",
     "caseStudy": {
       "role": "Web design & website implementation",
       "scope": "Local wellness practice · Duda",
@@ -209,10 +201,8 @@ window.PORTFOLIO_PROJECTS = [
     ],
     "mobile": false,
     "roleNote": "Collaborative web design contribution. Design On My Mind receives the original website credit; showcased with permission.",
-    "originalUrl": "https://ceramicenthusiasts.com/",
     "demo": true,
     "originalArchive": true,
-    "originalNote": "The external original site may have changed since this capture.",
     "caseStudy": {
       "role": "Collaborative web design contribution",
       "scope": "Premium automotive brand · existing site",
@@ -284,10 +274,8 @@ window.PORTFOLIO_PROJECTS = [
     ],
     "mobile": false,
     "roleNote": "I designed and implemented the website within the agency’s Duda-based delivery workflow. My contribution is the website experience and its implementation, rather than ownership of the underlying platform, third-party components or all agency work.",
-    "originalUrl": "https://www.aaatree-tn.com/",
     "demo": true,
     "originalArchive": true,
-    "originalNote": "The external original site may have changed since this capture.",
     "caseStudy": {
       "role": "Web design & website implementation",
       "scope": "Local service business · Duda",
@@ -307,35 +295,45 @@ window.PORTFOLIO_PROJECTS = [
   },
   {
     "slug": "creative-portfolio",
-    "name": "María — Creative portfolio",
+    "name": "María — Portfolio redesign",
     "type": "Personal branding & editorial design",
     "category": "Creative",
     "year": "2024",
     "featured": false,
     "color": "#a34ce1",
-    "tag": "Freelance design · Figma",
-    "headline": "An expressive visual identity for an independent graphic designer.",
-    "context": "An independent graphic designer needed a portfolio presentation that could communicate her personality, diverse creative capabilities and professional experience. The design puts her identity first through a bold editorial composition.",
+    "tag": "Freelance redesign · Figma",
+    "headline": "A personal-brand portfolio redesigned for an independent graphic designer.",
+    "context": "A freelance personal-portfolio redesign that reframes María’s creative identity through an expressive editorial composition.",
     "decisions": [
       "Pair a monochrome portrait with saturated purple and orange so the identity reads immediately without competing with skin tones.",
       "Use oversized typography, illustrated accents and expressive compositions to make the portfolio feel personal rather than like a corporate résumé.",
       "Organize the introduction and creative story into distinct full-width spreads that can be presented as a continuous visual narrative."
     ],
     "mobile": false,
-    "roleNote": "Freelance visual design and Figma collaboration. Design scope only; selected client-owned content displayed with permission.",
+    "roleNote": "Freelance portfolio redesign and Figma collaboration. Selected client-owned design excerpts are displayed with permission; María’s artwork, experience and credentials are not my authorship.",
     "kind": "creative",
     "gallery": [
       {
         "file": "about.webp",
-        "caption": "Editorial introduction — a distinct narrative spread using the same purple-and-orange identity.",
-        "alt": "Cropped editorial introduction with a purple background, orange emphasis and two-column Spanish copy."
+        "caption": "Editorial introduction",
+        "alt": "Spanish editorial introduction"
+      },
+      {
+        "file": "capabilities.webp",
+        "caption": "Creative capabilities and service hierarchy",
+        "alt": "Creative capabilities spread"
+      },
+      {
+        "file": "tools.webp",
+        "caption": "Tools and project presentation",
+        "alt": "Software proficiency and client artwork displayed as part of the layout"
       }
     ],
     "demo": true,
     "pdf": "assets/projects/creative-portfolio/creative-portfolio-excerpts.pdf",
     "caseStudy": {
-      "role": "Freelance visual design and Figma collaboration",
-      "scope": "Personal-brand portfolio design",
+      "role": "Freelance portfolio redesign · Figma",
+      "scope": "Personal portfolio redesign",
       "tools": [
         "Figma",
         "Visual identity",
@@ -343,9 +341,9 @@ window.PORTFOLIO_PROJECTS = [
         "Portfolio storytelling"
       ],
       "challenge": "The client needed a portfolio presentation that represented her identity, range of creative work and experience in a distinctive way. The visual challenge was to establish a recognizable brand while allowing the client’s actual artwork and narrative to remain the focus.",
-      "approach": "I worked on the presentation design and visual direction in Figma, using a monochrome portrait, saturated purple and orange, oversized type and illustrated accents. A consistent composition across the introduction and editorial spreads supports a coherent personal narrative.",
+      "approach": "I redesigned the visual presentation in Figma using a monochrome portrait, saturated purple and orange, oversized type and expressive illustrated accents. The editorial system progresses from personal introduction to capabilities and tool-specific project presentations, making the client’s creative range easier to understand.",
       "validation": "The design review centered on hierarchy, readability, consistency and whether the layouts communicate the intended personal identity. The work was a design collaboration rather than the independent programming of a complete production application.",
-      "outcome": "Selected original Figma spreads are included with the client’s permission. My contribution is the portfolio design presentation, not authorship of her artwork, credentials or professional achievements. No client lead or business performance result is claimed.",
+      "outcome": "Selected original redesign spreads from the supplied PDF are displayed with the client’s permission. The presentation design is my contribution; the artwork, credentials and professional experience are María’s. No lead or business performance result is claimed.",
       "next": "A potential next phase would adapt the selected spreads to a responsive web experience, establish shared typography and components, refine mobile reading order and validate the experience with the audience. This would be additional scope beyond my design contribution."
     }
   }
