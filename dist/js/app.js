@@ -46,6 +46,7 @@ function wireContact(){
  copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(profile.email);status.textContent='Email address copied.'}catch{status.textContent='Copy this email address manually: '+profile.email}});
 }
 function home(){
+ disposeWebsite?.();disposeWebsite=null;
  const top=projects.filter(p=>p.featured).slice(0,3);
  root.innerHTML='<section id="home" class="shell hero reveal"><div><div class="kicker">'+esc(profile.name)+' / '+esc(profile.location)+'</div><h1>Design with purpose.<br><em>Build with care.</em></h1><p class="hero-role">'+esc(profile.title)+'</p><p>'+esc(profile.description)+'</p><div class="hero-actions"><a href="#work" class="pill">Explore selected work <span aria-hidden="true">↘</span></a><a class="text-link" href="'+esc(profile.resume)+'" download>Download résumé ↓</a></div></div><div class="hero-art" aria-label="Featured website projects"><span class="stack-label">Selected digital experiences</span><div class="orbit"></div><div class="orbit second"></div>'+top.map((p,i)=>mock(p,['one','two','three'][i])).join('')+'<span class="stack-foot">Explore a project ↗</span></div></section>'
  +'<section id="work" class="shell section"><div class="section-head"><div><div class="kicker">Selected work</div><h2>Built for real<br>businesses.</h2></div><p>Selected web experiences, visual identity projects and creative design across multiple industries.</p></div><div class="filters" role="group" aria-label="Filter projects">'+categories.map(c=>'<button type="button" class="filter" data-filter="'+esc(c)+'" aria-pressed="'+String(c===filter)+'">'+esc(c)+'</button>').join('')+'</div><p class="filter-status" id="filter-status" aria-live="polite"></p><div class="project-grid" aria-live="polite"></div></section>'
@@ -59,17 +60,118 @@ function home(){
 }
 function interactiveExperience(p){
  if(p.originalArchive){
-   const note='Original design in an interactive portfolio preview. Navigation stays within the available sections; client submissions and external services are inactive.';
-   return '<div class="interactive-experience"><div class="interactive-head"><div><span class="kicker">Original website</span><h2>Explore the original design.</h2><p>Explore the original layout, content and website journey.</p></div><div class="experience-actions"><a class="pill" href="'+demoUrl(p)+'" target="_blank" rel="noopener">Open full preview</a></div></div><div class="interactive-frame"><div class="interactive-toolbar"><div class="frame-lights" aria-hidden="true"><i></i><i></i><i></i></div><span>'+esc(p.name)+' · Original website</span>'+(p.mobile?'<div class="device-controls" role="group" aria-label="Preview device"><button type="button" data-device="desktop" aria-pressed="true">Desktop</button><button type="button" data-device="mobile" aria-pressed="false">Mobile</button></div>':'')+'</div><div class="device-stage original-stage"><iframe title="'+esc(p.name)+' original website preview" src="'+demoUrl(p,true)+'" sandbox="allow-same-origin" loading="eager" referrerpolicy="no-referrer"></iframe></div></div><p class="case-note">'+esc(note)+'</p></div>';
+   const captures=p.showcase||[];
+   return '<section class="website-experience" aria-label="'+esc(p.name)+' original website design"><div class="website-presentation creative-canvas">'+captures.map((item,i)=>'<img class="website-capture" src="'+img(p,item.file)+'" alt="'+esc(i===0?p.name+' original website and hero design':p.name+' — continuation of the original website')+'" width="'+item.width+'" height="'+item.height+'" loading="'+(i===0?'eager':'lazy')+'" decoding="async">').join('')+'</div><div class="website-interactive" hidden></div><p class="case-note">Original website design, presented from the captured design. The local interactive layout is available without navigating to an external site.</p></section>';
  }
  if(p.kind==='creative'){
    return '<section class="creative-experience" aria-label="Full original portfolio redesign"><div class="creative-canvas">'+p.gallery.map((item,i)=>'<img class="creative-spread" src="'+img(p,item.file)+'" alt="'+esc(item.alt)+'" width="3845" height="'+(i===0?2145:2160)+'" loading="'+(i<2?'eager':'lazy')+'" decoding="async">').join('')+'</div><p class="case-note">Original freelance portfolio redesign. María’s artwork is shown in context; private contact details are withheld.</p></section>';
  }
  return '';
 }
+// Use one main-page scrollbar. Preserve the original desktop proportions and
+// live local HTML, instead of reducing the website to a compressed screenshot.
+let disposeWebsite=null;
+function mountWebsite(){
+ const stage=root.querySelector('.website-canvas'),frame=root.querySelector('.website-embed');
+ if(!stage||!frame)return;
+ const desktopWidth=1440,desktopHeight=900;
+ let doc=null,observer=null,scheduled=0,disposed=false,scale=1,fullHeight=desktopHeight;
+ function layout(){
+   if(disposed||!stage.isConnected)return;
+   scale=Math.min(1,stage.clientWidth/desktopWidth);
+   frame.style.width=desktopWidth+'px';
+   frame.style.height=fullHeight+'px';
+   frame.style.transform='scale('+scale+')';
+   stage.style.height=Math.ceil(fullHeight*scale)+'px';
+ }
+ function freezeViewport(){
+   // Full-page iframes would otherwise inflate original 100vh hero screens.
+   // Keep their original 900px viewport geometry while allowing outer scrolling.
+   function freezeStyle(style){
+     if(!style)return;
+     for(const name of [...style]){
+       const val=style.getPropertyValue(name);
+       if(/-?[\d.]+(?:dvh|svh|lvh|vh)\b/i.test(val)){
+         style.setProperty(name,val.replace(/(-?[\d.]+)(?:dvh|svh|lvh|vh)\b/gi,(_,v)=>Number(v)*desktopHeight/100+'px'),style.getPropertyPriority(name));
+       }
+     }
+   }
+   function walk(rules){for(const rule of rules){if(rule.style)freezeStyle(rule.style);if(rule.cssRules)walk(rule.cssRules);}}
+   for(const sheet of doc.styleSheets){try{walk(sheet.cssRules)}catch{}}
+   for(const el of doc.querySelectorAll('[style]'))freezeStyle(el.style);
+   const style=doc.createElement('style');
+   style.textContent='html,body{overflow:hidden!important;min-height:0!important;height:auto!important}';
+   doc.head.appendChild(style);
+ }
+ function measure(){
+   if(disposed||!doc||!stage.isConnected)return;
+   const body=doc.body,el=doc.documentElement;
+   // With root minimum heights neutralized, measure the actual inner content.
+   const height=Math.max(desktopHeight,body.scrollHeight,el.scrollHeight,Math.ceil(body.getBoundingClientRect().bottom));
+   if(Number.isFinite(height)&&height<38000){
+     fullHeight=height;
+     layout();
+     stage.classList.add('is-ready');
+   }
+ }
+ function queueMeasure(){if(disposed)return;cancelAnimationFrame(scheduled);scheduled=requestAnimationFrame(measure);}
+ function ready(){
+   if(disposed||!stage.isConnected)return;
+   try{
+     doc=frame.contentDocument;
+     if(!doc||doc.readyState==='loading'||!doc.body)return;
+     freezeViewport();
+     doc.querySelectorAll('img[loading=lazy]').forEach(el=>el.loading='eager');
+     // Keep anchor navigation functional in the parent scrolling document.
+     doc.addEventListener('click',e=>{
+       const a=e.target.closest?.('a[href^="#"]');if(!a)return;
+       const fragment=a.getAttribute('href').slice(1);
+       let dest;try{dest=doc.getElementById(decodeURIComponent(fragment));}catch{}
+       if(!fragment||!dest)return;
+       e.preventDefault();
+       const top=window.scrollY+stage.getBoundingClientRect().top+dest.getBoundingClientRect().top*scale-92;
+       window.scrollTo({top:Math.max(0,top),behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+     });
+     // Wheel and section navigation continue to operate on the containing case study.
+     doc.addEventListener('wheel',e=>{
+       if(e.ctrlKey||!e.deltaY)return;
+       if(e.target.closest?.('textarea,select'))return;
+       e.preventDefault();
+       const delta=e.deltaMode===1?e.deltaY*16:e.deltaMode===2?e.deltaY*window.innerHeight:e.deltaY;
+       window.scrollBy({top:delta,behavior:'instant'});
+     },{passive:false});
+     doc.addEventListener('load',queueMeasure,true);
+     if(doc.fonts)doc.fonts.ready.then(queueMeasure);
+     observer=new ResizeObserver(queueMeasure);observer.observe(doc.body);
+     measure();
+   }catch(e){stage.classList.add('is-unavailable');}
+ }
+ layout();
+ frame.addEventListener('load',ready,{once:true});
+ if(frame.contentDocument?.readyState==='complete'&&frame.contentDocument?.body?.children.length)ready();
+ const stageObserver=new ResizeObserver(layout);stageObserver.observe(stage);
+ disposeWebsite=()=>{disposed=true;cancelAnimationFrame(scheduled);stageObserver.disconnect();observer?.disconnect();};
+}
+function wireWebsiteMode(p){
+ const btn=root.querySelector('#interact-site'),holder=root.querySelector('.website-interactive'),visual=root.querySelector('.website-presentation');
+ if(!btn||!holder||!visual)return;
+ btn.addEventListener('click',()=>{
+   const isInteractive=btn.getAttribute('aria-pressed')==='true';
+   if(isInteractive){
+     disposeWebsite?.();disposeWebsite=null;
+     holder.replaceChildren();holder.hidden=true;visual.hidden=false;
+   }else{
+     visual.hidden=true;holder.hidden=false;
+     holder.innerHTML='<div class="website-canvas"><img class="website-loading" src="'+img(p)+'" width="1800" height="1170" alt="'+esc(p.name)+' original website"><iframe class="website-embed" title="'+esc(p.name)+' local interactive website" src="'+demoUrl(p,true)+'" sandbox="allow-same-origin" loading="eager" referrerpolicy="no-referrer" scrolling="no"></iframe></div>';
+     mountWebsite();
+   }
+   btn.setAttribute('aria-pressed',String(!isInteractive));
+   btn.textContent=isInteractive?'Interactive layout':'Original presentation';
+ });
+}
 function caseSummary(p){
  const d=p.caseStudy;
- return '<div class="case-summary"><div><span>My contribution</span><strong>'+esc(d.role)+'</strong></div><div><span>Project scope</span><strong>'+esc(d.scope)+'</strong></div><button type="button" id="read-study" class="text-link">Read case study ↓</button></div>';
+ return '<div class="case-summary"><div><span>My contribution</span><strong>'+esc(d.role)+'</strong></div><div><span>Project scope</span><strong>'+esc(d.scope)+'</strong></div><div class="case-actions">'+(p.originalArchive?'<button type="button" id="interact-site" aria-pressed="false" class="text-link">Interactive layout</button>':'')+'<button type="button" id="read-study" class="text-link">Read case study ↓</button></div></div>';
 }
 function caseStudy(p){
  const d=p.caseStudy;
@@ -78,12 +180,13 @@ function caseStudy(p){
  return '<section id="case-study" class="case-story" aria-label="Case study"><div class="study-heading"><div><span class="kicker">Case study</span><h2>From challenge<br>to delivery.</h2></div><div class="study-tools"><h3>Focus & capabilities</h3>'+chips(d.tools)+'</div></div><div class="study-grid">'+part('The business challenge',d.challenge)+part('Approach & execution',d.approach)+'</div><div class="case-details study-decisions"><h2>Key design decisions</h2><div class="decisions">'+decisions+'</div></div><div class="study-grid">'+part('Testing & validation',d.validation)+part('Completion & handoff',d.outcome,'study-outcome')+'</div>'+(d.engagement?'<aside class="engagement-note"><h3>Engagement model</h3><p>'+esc(d.engagement)+'</p></aside>':'')+'<div class="study-grid study-future">'+part('What I would improve next',d.next)+part('My role & attribution',p.roleNote)+'</div></section>';
 }
 function showCase(p){
+ disposeWebsite?.();disposeWebsite=null;
  isHome=false;
  const index=projects.indexOf(p),next=projects[(index+1)%projects.length];
  root.innerHTML='<article class="shell case reveal"><a class="back" href="#work">← All projects</a><div class="case-head"><div><div class="kicker">'+esc(p.type)+'</div><h1>'+esc(p.name)+'</h1></div><h2>'+esc(p.headline)+'</h2></div>'+caseSummary(p)+interactiveExperience(p)+caseStudy(p)+'<a class="next-project" href="#project/'+encodeURIComponent(next.slug)+'"><div><span class="kicker">Next project</span><strong>'+esc(next.name)+'</strong></div><span class="arrow">↗</span></a></article>';
  document.title=p.name+' — '+profile.name;
  root.querySelector('#read-study').addEventListener('click',()=>root.querySelector('#case-study').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'}));
- root.querySelectorAll('[data-device]').forEach(b=>b.addEventListener('click',()=>{const stage=root.querySelector('.device-stage');stage.classList.toggle('device-mobile',b.dataset.device==='mobile');root.querySelectorAll('[data-device]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}));
+ wireWebsiteMode(p);
  window.scrollTo({top:0,behavior:'instant'});
 }
 function route(){

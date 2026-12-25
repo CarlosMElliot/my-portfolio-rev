@@ -33,7 +33,29 @@ window.PORTFOLIO_PROJECTS = [
       "validation": "The revision process included checking navigation consistency, mobile layouts, typography, FAQ readability and the contact journey. Feedback informed adjustments to the hero, spacing and responsive hierarchy. I distinguish these design and usability checks from commercial performance measurement.",
       "outcome": "A redesigned multi-page corporate experience was produced with clearer service discovery and a defined inquiry path. A customer acquisition or revenue improvement is not claimed because verified before-and-after analytics are unavailable.",
       "next": "After launch, I would establish a search and analytics baseline, measure diagnostic inquiries, evaluate service-page engagement and prioritize improvements from the data. Continued optimization is a separate engagement, not a completed outcome."
-    }
+    },
+    "showcase": [
+      {
+        "file": "showcase/section-00.webp",
+        "width": 1800,
+        "height": 2160
+      },
+      {
+        "file": "showcase/section-01.webp",
+        "width": 1800,
+        "height": 2160
+      },
+      {
+        "file": "showcase/section-02.webp",
+        "width": 1800,
+        "height": 2160
+      },
+      {
+        "file": "showcase/section-03.webp",
+        "width": 1800,
+        "height": 1095
+      }
+    ]
   },
   {
     "slug": "loud-looks-studio",
@@ -70,7 +92,34 @@ window.PORTFOLIO_PROJECTS = [
       "outcome": "The website provides a digital introduction to the studio, its specialist services and a route to contact. This is part of a series of initial business-presence projects, some of which received early inquiries. No project-specific lead count or sustained conversion improvement is available.",
       "next": "I would shorten repeated content, verify the mobile appointment flow, review local-search visibility and use actual customer questions to improve service copy. Ongoing SEO and journey optimization were outside the initial delivery scope.",
       "engagement": "For this series of small-business engagements, the initial goal was an affordable online presence rather than an extended sales-optimization program. We tested the early inquiry experience; some clients received leads. Several chose to purchase and retain their designs instead of continuing with SEO, analytics-led UX and conversion optimization. Individual lead counts and attribution are not documented."
-    }
+    },
+    "showcase": [
+      {
+        "file": "showcase/section-00.webp",
+        "width": 1800,
+        "height": 2160
+      },
+      {
+        "file": "showcase/section-01.webp",
+        "width": 1800,
+        "height": 2160
+      },
+      {
+        "file": "showcase/section-02.webp",
+        "width": 1800,
+        "height": 2160
+      },
+      {
+        "file": "showcase/section-03.webp",
+        "width": 1800,
+        "height": 2160
+      },
+      {
+        "file": "showcase/section-04.webp",
+        "width": 1800,
+        "height": 1843
+      }
+    ]
   },
   {
     "slug": "barry-helm",
@@ -107,7 +156,54 @@ window.PORTFOLIO_PROJECTS = [
       "outcome": "The delivered design establishes a distinctive personal-brand presence and makes the service offering accessible online. It reflects the initial design and inquiry objectives, not a verified increase in appointments or wellness outcomes.",
       "next": "If continued, I would use analytics to identify high-exit sections, simplify repetitive copy, group offerings by intent and test a shorter path to consultations. This kind of iterative CRO and ongoing SEO was not part of the documented original scope.",
       "engagement": "For this series of small-business engagements, the initial goal was an affordable online presence rather than an extended sales-optimization program. We tested the early inquiry experience; some clients received leads. Several chose to purchase and retain their designs instead of continuing with SEO, analytics-led UX and conversion optimization. Individual lead counts and attribution are not documented."
-    }
+    },
+    "showcase": [
+      {
+        "file": "showcase/section-00.webp",
+        "width": 1800,
+        "height": 2160
+      },
+      {
+        "file": "showcase/section-01.webp",
+        "width": 1800,
+        "height": 2160
+      },
+      {
+        "file": "showcase/section-02.webp",
+        "width": 1800,
+        "height": 2160
+      },
+      {
+        "file": "showcase/section-03.webp",
+        "width": 1800,
+        "height": 2160
+      },
+      {
+        "file": "showcase/section-04.webp",
+        "width": 1800,
+        "height": 2160
+      },
+      {
+        "file": "showcase/section-05.webp",
+        "width": 1800,
+        "height": 2160
+      },
+      {
+        "file": "showcase/section-06.webp",
+        "width": 1800,
+        "height": 2160
+      },
+      {
+        "file": "showcase/section-07.webp",
+        "width": 1800,
+        "height": 2160
+      },
+      {
+        "file": "showcase/section-08.webp",
+        "width": 1800,
+        "height": 2123
+      }
+    ]
   },
   {
     "slug": "territory-fence",
@@ -144,7 +240,39 @@ window.PORTFOLIO_PROJECTS = [
       "outcome": "The result is a complete lead-oriented presence the company could use independently after the initial engagement. The service content and quote path are the design deliverables; the exact number of inquiries or sales attributable to this site is not documented.",
       "next": "With an extended engagement, I would track quote-button and form events, compare service-page search queries, test CTA placement, validate the reviews widget and refine the mobile conversion path. These are improvement opportunities rather than completed optimization claims.",
       "engagement": "For this series of small-business engagements, the initial goal was an affordable online presence rather than an extended sales-optimization program. We tested the early inquiry experience; some clients received leads. Several chose to purchase and retain their designs instead of continuing with SEO, analytics-led UX and conversion optimization. Individual lead counts and attribution are not documented."
-    }
+    },
+    "showcase": [
+      {
+        "file": "showcase/section-00.webp",
+        "width": 1800,
+        "height": 2160
+      },
+      {
+        "file": "showcase/section-01.webp",
+        "width": 1800,
+        "height": 2160
+      },
+      {
+        "file": "showcase/section-02.webp",
+        "width": 1800,
+        "height": 2160
+      },
+      {
+        "file": "showcase/section-03.webp",
+        "width": 1800,
+        "height": 2160
+      },
+      {
+        "file": "showcase/section-04.webp",
+        "width": 1800,
+        "height": 2160
+      },
+      {
+        "file": "showcase/section-05.webp",
+        "width": 1800,
+        "height": 963
+      }
+    ]
   },
   {
     "slug": "table4one",
@@ -181,7 +309,29 @@ window.PORTFOLIO_PROJECTS = [
       "outcome": "The business received a usable service presentation and straightforward appointment inquiry route. The design supports the initial objective of establishing a web presence; verified bookings, revenue and conversion improvements are not available for this case.",
       "next": "I would review the treatment descriptions for clarity, measure clicks to booking and contact, reduce repetition and assess whether a dedicated booking integration would be worthwhile. Those longer-term optimizations would be a separate scope agreed with the owner.",
       "engagement": "For this series of small-business engagements, the initial goal was an affordable online presence rather than an extended sales-optimization program. We tested the early inquiry experience; some clients received leads. Several chose to purchase and retain their designs instead of continuing with SEO, analytics-led UX and conversion optimization. Individual lead counts and attribution are not documented."
-    }
+    },
+    "showcase": [
+      {
+        "file": "showcase/section-00.webp",
+        "width": 1800,
+        "height": 2160
+      },
+      {
+        "file": "showcase/section-01.webp",
+        "width": 1800,
+        "height": 2160
+      },
+      {
+        "file": "showcase/section-02.webp",
+        "width": 1800,
+        "height": 2160
+      },
+      {
+        "file": "showcase/section-03.webp",
+        "width": 1800,
+        "height": 1440
+      }
+    ]
   },
   {
     "slug": "ceramic-enthusiasts",
@@ -217,7 +367,44 @@ window.PORTFOLIO_PROJECTS = [
       "validation": "The design can be reviewed in terms of visual hierarchy, service discoverability and movement from introduction to a quote or appointment action. I do not have project-specific analytics or evidence that my contribution independently changed inquiry performance.",
       "outcome": "The original published design is shown with permission as evidence of collaborative design work. Credit remains with Design On My Mind, the creator named on the website. I do not claim sole authorship, the implementation of the entire site, or a measurable sales outcome.",
       "next": "An extended engagement could assess mobile inquiry paths, readability of muted text, service-specific search intent and actual quote completion events. These opportunities are recommendations, not changes made to the original client design."
-    }
+    },
+    "showcase": [
+      {
+        "file": "showcase/section-00.webp",
+        "width": 1800,
+        "height": 2160
+      },
+      {
+        "file": "showcase/section-01.webp",
+        "width": 1800,
+        "height": 2160
+      },
+      {
+        "file": "showcase/section-02.webp",
+        "width": 1800,
+        "height": 2160
+      },
+      {
+        "file": "showcase/section-03.webp",
+        "width": 1800,
+        "height": 2160
+      },
+      {
+        "file": "showcase/section-04.webp",
+        "width": 1800,
+        "height": 2160
+      },
+      {
+        "file": "showcase/section-05.webp",
+        "width": 1800,
+        "height": 2160
+      },
+      {
+        "file": "showcase/section-06.webp",
+        "width": 1800,
+        "height": 733
+      }
+    ]
   },
   {
     "slug": "3d-kingdom-services",
@@ -254,7 +441,29 @@ window.PORTFOLIO_PROJECTS = [
       "outcome": "The project produced an original service website that introduced the business and helped establish its online presence. The website design and initial delivery were the agreed value of the engagement; an ongoing sales-optimization program is not claimed.",
       "next": "With more time and approval, I would refine placeholder or repetitive messaging, verify prices and review content, clarify service categories, add inquiry event measurement and test the mobile path. These improvements remain separate from the original design presented here.",
       "engagement": "For this series of small-business engagements, the initial goal was an affordable online presence rather than an extended sales-optimization program. We tested the early inquiry experience; some clients received leads. Several chose to purchase and retain their designs instead of continuing with SEO, analytics-led UX and conversion optimization. Individual lead counts and attribution are not documented."
-    }
+    },
+    "showcase": [
+      {
+        "file": "showcase/section-00.webp",
+        "width": 1800,
+        "height": 2160
+      },
+      {
+        "file": "showcase/section-01.webp",
+        "width": 1800,
+        "height": 2160
+      },
+      {
+        "file": "showcase/section-02.webp",
+        "width": 1800,
+        "height": 2160
+      },
+      {
+        "file": "showcase/section-03.webp",
+        "width": 1800,
+        "height": 1044
+      }
+    ]
   },
   {
     "slug": "aaa-tree-service",
@@ -273,7 +482,7 @@ window.PORTFOLIO_PROJECTS = [
       "Service and contact calls to action guide users toward the next step."
     ],
     "mobile": false,
-    "roleNote": "I designed and implemented the website within the agency’s Duda-based delivery workflow. My contribution is the website experience and its implementation, rather than ownership of the underlying platform, third-party components or all agency work.",
+    "roleNote": "I designed and implemented the website as part of ZING Web Design Company’s Duda-based delivery workflow. The website experience and implementation are my contribution; the underlying platform and third-party components are not my ownership. Original agency credit retained in this case study.",
     "demo": true,
     "originalArchive": true,
     "caseStudy": {
@@ -291,7 +500,29 @@ window.PORTFOLIO_PROJECTS = [
       "outcome": "The business received a website presenting its identity and service breadth. The delivery addressed the initial digital-presence objective; the archived material does not establish project-level lead numbers or long-term commercial performance.",
       "next": "I would validate all testimonial copy, group services into clearer categories, strengthen readability and use local-search and inquiry analytics to prioritize changes. This is the next iteration I would propose if the client wanted to move from online presence toward ongoing lead optimization.",
       "engagement": "For this series of small-business engagements, the initial goal was an affordable online presence rather than an extended sales-optimization program. We tested the early inquiry experience; some clients received leads. Several chose to purchase and retain their designs instead of continuing with SEO, analytics-led UX and conversion optimization. Individual lead counts and attribution are not documented."
-    }
+    },
+    "showcase": [
+      {
+        "file": "showcase/section-00.webp",
+        "width": 1800,
+        "height": 2160
+      },
+      {
+        "file": "showcase/section-01.webp",
+        "width": 1800,
+        "height": 2160
+      },
+      {
+        "file": "showcase/section-02.webp",
+        "width": 1800,
+        "height": 2160
+      },
+      {
+        "file": "showcase/section-03.webp",
+        "width": 1800,
+        "height": 341
+      }
+    ]
   },
   {
     "slug": "creative-portfolio",
