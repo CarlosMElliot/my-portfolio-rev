@@ -85,8 +85,8 @@ function wireCreativeDesign(p){
 function originalExperience(p){
  if(p.designViews)return creativeDesignExperience(p);
  if(p.originalArchive){
-   const captures=p.showcase||[];
-   return '<section class="website-experience" aria-label="'+esc(p.name)+' original website design"><div class="website-presentation creative-canvas">'+captures.map((item,i)=>'<img class="website-capture" src="'+img(p,item.file)+'" alt="'+esc(i===0?p.name+' original website and hero design':p.name+' — continuation of the original website')+'" width="'+item.width+'" height="'+item.height+'" loading="'+(i===0?'eager':'lazy')+'" decoding="async">').join('')+'</div><p class="case-note">Original website design, preserved as a full-page visual capture. No external navigation or client submissions.</p></section>';
+   const captures=p.showcase||[], label=p.baseline?'delivered website redesign':'original website design';
+   return '<section class="website-experience" aria-label="'+esc(p.name)+' '+label+'"><div class="website-presentation creative-canvas">'+captures.map((item,i)=>'<img class="website-capture" src="'+img(p,item.file)+'" alt="'+esc(i===0?p.name+' '+label+' and hero':p.name+' — continuation of the '+label)+'" width="'+item.width+'" height="'+item.height+'" loading="'+(i===0?'eager':'lazy')+'" decoding="async">').join('')+'</div><p class="case-note">'+(p.baseline?'Client website redesign, preserved as a full-page visual capture.':'Original website design, preserved as a full-page visual capture.')+' No external navigation or client submissions.</p></section>';
  }
  if(p.kind==='creative'){
    return '<section class="creative-experience" aria-label="Full original portfolio redesign"><div class="creative-canvas">'+p.gallery.map((item,i)=>'<img class="creative-spread" src="'+img(p,item.file)+'" alt="'+esc(item.alt)+'" width="3845" height="'+(i===0?2145:2160)+'" loading="'+(i<2?'eager':'lazy')+'" decoding="async">').join('')+'</div><p class="case-note">Original freelance portfolio redesign. María’s artwork is shown in context; private contact details are withheld.</p></section>';
@@ -107,29 +107,37 @@ function caseSummary(p){
  return '<dl class="case-facts"><div><dt>My contribution'+(hasRedesign(p)?' to earlier project':'')+'</dt><dd>'+esc(d.role)+'</dd></div><div><dt>Project scope</dt><dd>'+esc(d.scope)+'</dd></div>'+(p.year?'<div><dt>Year</dt><dd>'+esc(p.year)+'</dd></div>':'')+'<div><dt>Industry</dt><dd>'+esc(p.type)+'</dd></div></dl>';
 }
 function casePreview(p){
- const redesign=hasRedesign(p);
- return '<section class="case-preview" id="project-preview" aria-label="'+esc(p.name)+' design preview"><div class="case-preview-head"><div><h2>Design preview</h2><p>'+ (redesign?'Independent redesign concept · earlier design also available':p.kind==='creative'?'Original design presentation':'Original website capture')+'</p></div>'+(redesign?'<div class="case-version-switch" role="group" aria-label="Choose project design"><button type="button" data-preview-version="redesign" aria-pressed="true">New redesign</button><button type="button" data-preview-version="original" aria-pressed="false">Earlier design</button></div>':'')+'</div><div class="preview-frame"><div class="preview-toolbar"><span>'+esc(p.name)+'</span><button type="button" class="preview-toggle" id="preview-toggle" aria-expanded="false" aria-controls="preview-content">Explore complete '+(p.kind==='creative'&&!redesign?'design':'website')+'</button></div><div id="preview-cover" class="preview-cover"><img src="'+img(p,previewFile(p))+'" alt="'+esc(p.name)+' '+(redesign?'redesign concept':'original design')+' preview" width="'+(redesign?'1348':'1800')+'" height="'+(redesign?'870':'1170')+'"></div><div id="preview-content" hidden></div></div><div class="preview-caption"><span id="preview-note">'+(redesign?'A portfolio-led proposal; not a live or commissioned client website.':'Preserved original design. External client navigation and submissions are disabled.')+'</span>'+(redesign?'<a class="text-link" id="open-concept" href="concepts/'+encodeURIComponent(p.slug)+'.html">View full redesign</a>':'')+'</div></section>';
+ const redesign=hasRedesign(p),client=Boolean(p.baseline);
+ const versionSwitch=client?'<div class="case-version-switch" role="group" aria-label="Compare original and redesigned website"><button type="button" data-preview-version="delivered" aria-pressed="true">My redesign</button><button type="button" data-preview-version="baseline" aria-pressed="false">Original website</button></div>':redesign?'<div class="case-version-switch" role="group" aria-label="Choose project design"><button type="button" data-preview-version="redesign" aria-pressed="true">New redesign</button><button type="button" data-preview-version="original" aria-pressed="false">Earlier design</button></div>':'';
+ return '<section class="case-preview" id="project-preview" aria-label="'+esc(p.name)+' design preview"><div class="case-preview-head"><div><h2>Design preview</h2><p>'+(client?'Client website redesign · before & after':redesign?'Independent redesign concept · earlier design also available':p.kind==='creative'?'Original design presentation':'Original website capture')+'</p></div>'+versionSwitch+'</div><div class="preview-frame"><div class="preview-toolbar"><span>'+esc(p.name)+'</span><button type="button" class="preview-toggle" id="preview-toggle" aria-expanded="false" aria-controls="preview-content">Explore complete '+(p.kind==='creative'&&!redesign?'design':'website')+'</button></div><div id="preview-cover" class="preview-cover"><img src="'+img(p,previewFile(p))+'" alt="'+esc(p.name)+' '+(client?'delivered redesign':redesign?'redesign concept':'original design')+' preview" width="'+(redesign?'1348':'1800')+'" height="'+(redesign?'870':'1170')+'"></div><div id="preview-content" hidden></div></div><div class="preview-caption"><span id="preview-note">'+(client?'My delivered redesign, preserved as a visual capture.':redesign?'A portfolio-led proposal; not a live or commissioned client website.':'Preserved original design. External client navigation and submissions are disabled.')+'</span>'+(redesign?'<a class="text-link" id="open-concept" href="concepts/'+encodeURIComponent(p.slug)+'.html">View full redesign</a>':'')+'</div></section>';
+}
+function baselineExperience(p){
+ const b=p.baseline;
+ return '<section class="website-experience" aria-label="'+esc(p.name)+' original website reference"><div class="website-presentation creative-canvas"><img class="website-capture" src="'+img(p,b.full)+'" alt="'+esc(p.name)+' original homepage before my redesign" width="'+b.width+'" height="'+b.height+'" decoding="async"></div><p class="case-note">Original client homepage — reference from '+esc(b.source)+', captured '+esc(b.captured)+'. Not my design.</p></section>';
 }
 function wireCasePreview(p){
  const panel=root.querySelector('#preview-content'),cover=root.querySelector('#preview-cover'),toggle=root.querySelector('#preview-toggle'),note=root.querySelector('#preview-note');
  if(!panel)return;
- let version=hasRedesign(p)?'redesign':'original',expanded=false;
+ let version=p.baseline?'delivered':hasRedesign(p)?'redesign':'original',expanded=false;
  const openLabel=()=> 'Explore complete '+(p.kind==='creative'&&version==='original'?'design':'website');
  const paint=()=>{
-  const concept=version==='redesign';
+  const concept=version==='redesign',baseline=version==='baseline',delivered=version==='delivered';
   cover.hidden=expanded;
   panel.hidden=!expanded;
   toggle.setAttribute('aria-expanded',String(expanded));
   toggle.textContent=expanded?'Close preview':openLabel();
-  cover.querySelector('img').src=img(p,concept?'redesign-cover.jpg':'cover.webp');
-  cover.querySelector('img').alt=p.name+' '+(concept?'redesign concept':'original design')+' preview';
-  note.textContent=concept?'A portfolio-led proposal; not a live or commissioned client website.':'Preserved original design. External client navigation and submissions are disabled.';
+  const coverImage=cover.querySelector('img');
+  coverImage.src=img(p,baseline?p.baseline.cover:concept?'redesign-cover.jpg':'cover.webp');
+  coverImage.alt=p.name+' '+(baseline?'original website reference':delivered?'delivered redesign':concept?'redesign concept':'original design')+' preview';
+  coverImage.width=baseline?p.baseline.coverWidth:concept?1348:1800;
+  coverImage.height=baseline?p.baseline.coverHeight:concept?870:1170;
+  note.textContent=baseline?'Original client website — '+p.baseline.source+' · captured '+p.baseline.captured+'. Not my design.':delivered?'My delivered redesign, preserved as a visual capture.':concept?'A portfolio-led proposal; not a live or commissioned client website.':'Preserved original design. External client navigation and submissions are disabled.';
   const conceptLink=root.querySelector('#open-concept');if(conceptLink)conceptLink.hidden=!concept;
   if(!expanded){panel.innerHTML='';return;}
   if(concept){
    panel.innerHTML='<iframe class="case-concept-frame" title="'+esc(p.name)+' — complete independent redesign concept" src="concepts/'+encodeURIComponent(p.slug)+'.html?embed=1" allow="fullscreen"></iframe>';
   }else{
-   panel.innerHTML='<div class="preview-scroll" tabindex="0" role="region" aria-label="Scroll through the original design">'+originalExperience(p)+'</div>';
+   panel.innerHTML='<div class="preview-scroll" tabindex="0" role="region" aria-label="Scroll through the '+(baseline?'original website reference':delivered?'delivered redesign':'original design')+'">'+(baseline?baselineExperience(p):originalExperience(p))+'</div>';
    wireCreativeDesign(p);
   }
  };
@@ -153,12 +161,16 @@ function earlierDetails(p){
  const decisions=p.decisions.map(v=>'<div class="decision">'+esc(v)+'</div>').join('');
  return storyTimeline(p)+'<div class="case-details study-decisions"><h2>Key design decisions</h2><div class="decisions">'+decisions+'</div></div>'+(d.engagement?'<aside class="engagement-note"><h3>Working within the original scope</h3><p>'+esc(d.engagement)+'</p></aside>':'')+'<div class="study-grid study-future"><article class="study-part"><h3>What I would improve next</h3><p>'+esc(d.next)+'</p></article><article class="study-part"><h3>Focus & capabilities</h3>'+chips(d.tools)+'</article></div>';
 }
+function baselineRationale(p){
+ return '<div class="baseline-comparison">'+p.baseline.comparison.map(item=>'<article class="baseline-comparison-item"><h3>'+esc(item.topic)+'</h3><div><div><strong>Before</strong><p>'+esc(item.before)+'</p></div><div><strong>After</strong><p>'+esc(item.after)+'</p></div></div></article>').join('')+'</div><p class="case-note">Design rationale based on the original client homepage and my delivered redesign. The comparisons describe design changes, not measured performance gains.</p>';
+}
 function caseStudy(p){
  const d=p.caseStudy,redesign=hasRedesign(p),r=window.PORTFOLIO_REVAMPS[p.slug];
  const overview=redesign?
  '<div class="case-overview"><article><h3>The challenge</h3><p>'+esc(d.challenge)+'</p></article><article><h3>The redesign approach</h3><p>'+esc(r.strategy)+'</p></article><article><h3>Intended outcomes</h3><ul>'+r.measures.slice(0,3).map(m=>'<li>'+esc(m)+'</li>').join('')+'</ul><p class="case-hypothesis">Proposed success criteria, not measured results.</p></article></div>'
  :'<div class="case-overview"><article><h3>The challenge</h3><p>'+esc(d.challenge)+'</p></article><article><h3>My approach</h3><p>'+esc(d.approach)+'</p></article><article><h3>The outcome</h3><p>'+esc(d.outcome)+'</p></article></div>';
- return '<section id="case-study" class="case-story refined-story" aria-label="Case study"><div class="case-story-head"><div><span class="kicker">'+(redesign?'Independent redesign concept':'Case study')+'</span><h2>'+esc(redesign?r.title:(d.storyTitle||'From challenge to delivery.'))+'</h2></div></div>'+overview+'<div class="case-attribution"><h3>My role & attribution</h3><p>'+esc(p.roleNote)+'</p></div><h2 class="case-depth-title">Explore the design process</h2><div class="case-disclosures">'+
+ return '<section id="case-study" class="case-story refined-story" aria-label="Case study"><div class="case-story-head"><div><span class="kicker">'+(p.baseline?'Client website redesign':redesign?'Independent redesign concept':'Case study')+'</span><h2>'+esc(redesign?r.title:(d.storyTitle||'From challenge to delivery.'))+'</h2></div></div>'+overview+'<div class="case-attribution"><h3>My role & attribution</h3><p>'+esc(p.roleNote)+'</p></div><h2 class="case-depth-title">Explore the design process</h2><div class="case-disclosures">'+
+ (p.baseline?disclosure('Before & after design rationale','Original website audit and redesign responses',baselineRationale(p),'client-redesign-audit'):'')+
  (redesign?disclosure('Redesign strategy & audit','Problems identified, design responses and validation criteria',revampStudy(p,{includePreview:false}),'redesign-audit'):'')+
  disclosure('UX strategy & audience','Personas and proposed user journeys',uxDossier(p,'people'))+
  disclosure('Wireframes & design process','Retrospective sketches and annotated decisions',wireframeStudy(p))+
@@ -199,10 +211,17 @@ function route(){
  }
  if(!isHome)home();
  if(hash==='contact-sent'){document.getElementById('contact').scrollIntoView({block:'start'});return;}
+ if(hash==='home'){window.scrollTo({top:0,left:0,behavior:'instant'});requestAnimationFrame(()=>{if(isHome&&(!location.hash||location.hash==='#home'))window.scrollTo({top:0,left:0,behavior:'instant'});});return;}
  const target=document.getElementById(hash==='lab'?'work':['home','work','about','positioning','disciplines','tools','process','experience','contact'].includes(hash)?hash:'home');
  if(target)requestAnimationFrame(()=>target.scrollIntoView({block:'start',behavior:'instant'}));
 }
 root.addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(b){filter=b.dataset.filter;updateGrid()}});
 document.querySelector('.skip')?.addEventListener('click',e=>{e.preventDefault();root.focus();root.scrollIntoView({block:'start'});});
 if('scrollRestoration' in history)history.scrollRestoration='manual';
+// Refreshing the homepage always returns to its hero. Preserve direct project URLs,
+ // normal anchor navigation, and the back-to-gallery link.
+const isReload=performance.getEntriesByType('navigation')[0]?.type==='reload';
+if(isReload&&!location.hash.startsWith('#project/')&&location.hash!=='#contact-sent'){
+ history.replaceState(history.state,'',location.pathname+location.search+'#home');
+}
 window.addEventListener('hashchange',route);route();

@@ -7,31 +7,46 @@ window.PORTFOLIO_PROJECTS = [
     "year": "2026",
     "featured": true,
     "color": "#1465ce",
-    "tag": "Corporate redesign",
-    "headline": "Making critical infrastructure feel clear, credible and modern.",
-    "context": "An engineering company needed to communicate technical services and real-world project experience in a more cohesive digital presence.",
+    "tag": "Client website redesign",
+    "headline": "Redesigning an existing engineering website around credibility and clearer inquiries.",
+    "context": "A commissioned redesign of WORKCORP Nicaragua’s existing corporate website, with a clearer focus on engineering services, credibility and lead inquiries.",
     "decisions": [
       "A restrained blue and graphite palette connects the visual identity to enterprise technology.",
       "Real project imagery, technology partners and sector-specific layouts establish a credible evidence-led hierarchy.",
       "A prominent diagnostic CTA gives visitors a clear route from exploration to inquiry."
     ],
     "mobile": true,
-    "roleNote": "Corporate redesign and front-end implementation. Designed and delivered within the project’s agreed scope; no claim to ownership of the platform or third-party components.",
+    "roleNote": "I redesigned WORKCORP’s existing corporate website and implemented the front-end within the agreed client scope. The original website is presented solely as the pre-redesign reference; I do not claim authorship of it. The project documentation, including the personas, user journey, palette and typography, refers to my redesign.",
     "demo": true,
     "originalArchive": true,
+    "baseline": {
+      "cover": "before-cover.jpg",
+      "coverWidth": 1348,
+      "coverHeight": 926,
+      "full": "before-homepage.jpg",
+      "width": 1358,
+      "height": 6113,
+      "captured": "December 25, 2026",
+      "source": "workcorpnicaragua.com",
+      "comparison": [
+        {"topic": "Brand & positioning", "before": "A rotating hero and broad intelligent-technology message introduce the company.", "after": "A brand-first hero with specific engineering positioning gives visitors a clearer idea of what WORKCORP does."},
+        {"topic": "Inquiry journey", "before": "The hero sends visitors to a general services page. The contact prompt is farther down the homepage.", "after": "A prominent free diagnostic call to action gives prospective clients a direct next step while they explore the services."},
+        {"topic": "Trust & service discovery", "before": "Partner logos, company statements, service cards and the blog provide useful information across several sections.", "after": "A consistent blue-and-graphite system organizes the services, project imagery, technology ecosystem and credentials around the customer’s evaluation process."}
+      ]
+    },
     "caseStudy": {
       "role": "Corporate redesign and front-end implementation",
-      "scope": "Corporate website redesign",
+      "scope": "Client website redesign & implementation",
       "tools": [
         "Responsive UI",
         "HTML / CSS / JavaScript",
         "Content structure",
         "Technical services"
       ],
-      "challenge": "WORKCORP does technically complex work, from data centers and telecommunications to critical infrastructure. The challenge was explaining that expertise to a potential customer without drowning them in technical information. The existing website needed a stronger identity and a more obvious path to its services.",
+      "challenge": "WORKCORP already had a corporate website with a rotating hero, a broad technology message, service cards and company credentials. My challenge was to make its engineering services easier to understand, bring its existing brand and proof of expertise into focus, and turn a general browsing experience into a clearer path to an inquiry.",
       "approach": "I reorganized the experience around the brand, services and real project evidence. I chose a dark, restrained visual system with blue accents, engineering imagery and animated details, then made the free diagnostic the primary next step. The idea was to make the company feel credible before asking someone to contact it.",
       "validation": "I went through several rounds of revisions to the navigation, responsive layouts, headings, mobile spacing and FAQ. The focus was on making the experience consistent and readable on different screens, not adding animation for the sake of it.",
-      "outcome": "The result was a redesigned corporate website with a more coherent identity, organized service content and a clearer inquiry journey. It gives WORKCORP a stronger way to present its engineering capabilities. I do not have verified before-and-after conversion data.",
+      "outcome": "I delivered a redesigned corporate website with a coherent visual identity, organized service content, visible proof of expertise and a direct diagnostic inquiry path. The original site and my redesign are shown separately. I do not have verified before-and-after conversion data and do not claim that the redesign replaced the public website.",
       "next": "If I took this further, I would establish an SEO and analytics baseline, track diagnostic inquiries and use actual service-page engagement to decide which parts of the journey to improve.",
       "storyTitle": "Making a complex company easier to understand.",
       "timelineTitles": [

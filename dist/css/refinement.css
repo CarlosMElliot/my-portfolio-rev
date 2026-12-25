@@ -65,3 +65,13 @@
 @media(max-width:460px){.case-facts{grid-template-columns:1fr 1fr}.case-facts>div:first-child{grid-column:1/-1}.case-version-switch button{font-size:13px;padding:9px 12px}}
 @media(prefers-reduced-motion:reduce){.disclosure-icon{transition:none}}
 @media(max-width:460px){.case-facts>div:last-child{grid-column:1/-1}}
+
+/* Client redesign: a concise, responsive before/after audit. */
+.baseline-comparison{display:grid;gap:18px}
+.baseline-comparison-item{padding:18px;border:1px solid var(--line);border-radius:12px}
+.baseline-comparison-item h3{font-size:18px;margin:0 0 13px}
+.baseline-comparison-item>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.baseline-comparison-item strong{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.baseline-comparison-item>div>div:last-child strong{color:var(--acid)}
+.baseline-comparison-item p{margin:7px 0 0;line-height:1.55;font-size:14px;color:var(--ink)}
+@media(max-width:600px){.baseline-comparison-item>div{grid-template-columns:1fr;gap:17px}}
